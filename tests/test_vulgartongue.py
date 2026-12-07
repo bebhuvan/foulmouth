@@ -56,6 +56,11 @@ class VulgarTongueTests(unittest.TestCase):
         self.assertTrue(any("field_guide=null" in e for e in errs))
         self.assertTrue(any("escalation_ladder=[]" in e for e in errs))
 
+        bad_hm = copy.deepcopy(slur)
+        bad_hm["harm_and_marginalization"] = None
+        errs, _ = validate_entry(bad_hm)
+        self.assertTrue(any("harm_and_marginalization object is required" in e for e in errs))
+
         wrong_folder = ROOT / "entries" / "open" / "en" / "kike.json"
         errs, _ = validate_entry(slur, source_path=wrong_folder)
         self.assertTrue(any("segregation mismatch" in e for e in errs))
@@ -177,10 +182,15 @@ class VulgarTongueTests(unittest.TestCase):
             self.assertIn("<table class='dl'>", meth_html)
             self.assertNotIn("**", meth_html)
 
-            # Verify standalone survival handbook & scrubbed meta description on gated slur
+            # Verify standalone survival handbook, traffic-light badges, trajectory, & scrubbed meta on gated slur
             self.assertTrue((site_dir / "survival.html").is_file())
+            index_html = (site_dir / "index.html").read_text(encoding="utf-8")
+            self.assertIn("sig-amber", index_html)
+            self.assertIn("sig-red", index_html)
             kike_html = (site_dir / "entry" / "en" / "kike.html").read_text(encoding="utf-8")
             self.assertIn("Gated sociolinguistic reference entry", kike_html)
+            self.assertIn("Mechanics of Targeting, Insult &amp; Marginalization", kike_html)
+            self.assertIn("Historical Mutation Trajectory", kike_html)
             self.assertNotIn("kike (English)", kike_html.split("</head>")[0].lower())
 
 

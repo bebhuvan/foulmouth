@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.1.0",
+  "schema_version": "2.2.0",
   "id": "es-AR:boludo",
   "license": "CC0-1.0",
   "headword": {
@@ -290,5 +290,27 @@
       "romanization": null,
       "vibe": "Friendship officially cancelled"
     }
-  ]
+  ],
+  "status_trajectory": {
+    "direction": "insult_to_affectionate",
+    "summary": "Bleached from a coarse anatomical insult for a sluggish fool into the defining Rioplatense vocative of friendship and everyday conversation.",
+    "stages": [
+      {
+        "era": "19th–early 20th c.",
+        "status": "Anatomical Insult",
+        "note": "Pejorative '-udo' formation ('heavy-balled') mocking slowness or stupidity."
+      },
+      {
+        "era": "Mid-20th c.",
+        "status": "Youth & Street Banter",
+        "note": "Adopted among Buenos Aires and Montevideo peers as rough-affectionate teasing."
+      },
+      {
+        "era": "Late 20th–21st c.",
+        "status": "Universal Porteño Vocative",
+        "note": "Default marker of peer closeness ('che, boludo') while retaining sharp sting toward strangers."
+      }
+    ]
+  },
+  "harm_and_marginalization": null
 }

@@ -27,6 +27,8 @@ CSV_COLUMNS = [
     "unit_type",
     "lect_register",
     "access_tier",
+    "signal_band",
+    "trajectory_direction",
     "primary_category",
     "categories",
     "taboo_domains",
@@ -120,6 +122,16 @@ def export_corpus(out_dir: Path | None = None) -> dict[str, Any]:
 
         cls = entry["classification"]
         safety = entry["safety"]
+        traj = entry["status_trajectory"]
+        if tier == "gated_slur":
+            signal_band = "red_gated_slur"
+        elif tier == "contextual_reclaimed":
+            signal_band = "orange_speaker_gated"
+        elif int(cls["taboo_score"]) >= 3:
+            signal_band = "amber_high_voltage"
+        else:
+            signal_band = "green_casual"
+
         csv_rows.append(
             {
                 "id": entry["id"],
@@ -137,6 +149,8 @@ def export_corpus(out_dir: Path | None = None) -> dict[str, Any]:
                 "unit_type": entry["headword"]["unit_type"],
                 "lect_register": entry["headword"].get("lect_register") or "",
                 "access_tier": tier,
+                "signal_band": signal_band,
+                "trajectory_direction": traj["direction"],
                 "primary_category": cls["primary_category"],
                 "categories": "|".join(cls["categories"]),
                 "taboo_domains": "|".join(cls["taboo_domains"]),

@@ -1,0 +1,400 @@
+{
+  "schema_version": "2.2.0",
+  "id": "en-US-x-aave:nigga",
+  "license": "CC0-1.0",
+  "headword": {
+    "lemma": "nigga",
+    "bcp47": "en-US-x-aave",
+    "iso639_3": "eng",
+    "script": "Latn",
+    "romanization": null,
+    "unit_type": "simplex_word",
+    "lect_register": "street_colloquial",
+    "root_lemma_id": "en:nigger",
+    "literal_gloss": "non-rhotic AAVE descendant of 'nigger'; fellow, brother, peer",
+    "orthographic_variants": [
+      {
+        "form": "nigg-a",
+        "script": "Latn",
+        "romanization": null,
+        "note": "Syllable-split spelling used in print and song lyrics to mark the stressed first syllable and the reduced vowel of the second."
+      },
+      {
+        "form": "niggah",
+        "script": "Latn",
+        "romanization": null,
+        "note": "Eye-dialect spelling favored in some hip-hop writing and informal online posts to signal a broader, more relaxed vowel in the final syllable."
+      },
+      {
+        "form": "nigg",
+        "script": "Latn",
+        "romanization": null,
+        "note": "Clipped written shorthand found in some online posts, texts, and song transcriptions. It typically stands for the monosyllabic clipped form /nɪɡ/ of 'nigga' or 'nigger' and carries a stronger in-group feel where it appears."
+      }
+    ]
+  },
+  "classification": {
+    "primary_category": "reclaimed_term",
+    "categories": [
+      "reclaimed_term",
+      "slur_and_epithet",
+      "slang",
+      "affectionate_profanity"
+    ],
+    "taboo_domains": [
+      "group_identity_and_bigotry",
+      "kinship_and_honor"
+    ],
+    "formation_mechanisms": [
+      "inherited_root",
+      "clipping_or_apocope",
+      "semantic_inversion"
+    ],
+    "polarity_profile": "in_group_reclaimed_asymmetric",
+    "directionality": [
+      "second_person_targeted",
+      "third_person_referential",
+      "non_directed_exclamatory",
+      "discourse_filler"
+    ],
+    "in_group_constraint": "targeted_identity_in_group_only",
+    "vitality": "active_ubiquitous",
+    "taboo_score": 5
+  },
+  "safety": {
+    "access_tier": "contextual_reclaimed",
+    "target_axes": [
+      "race"
+    ],
+    "targeted_groups": [
+      "Black people"
+    ],
+    "reclamation_status": "contested_partial"
+  },
+  "status_trajectory": {
+    "direction": "contested_split",
+    "summary": "Descends from the dehumanizing slur 'nigger', which was weaponized across slavery, Jim Crow, and mid-century segregation. Within African American Vernacular English, a reworked form emerged as an in-group term of solidarity, humor, and address, while the older form stayed a fighting word in outsider mouths. The two are now recorded as separate entries linked by root_lemma_id.",
+    "stages": [
+      {
+        "era": "17th–19th c.",
+        "status": "Dehumanizing Racial Slur",
+        "note": "The root form was used across the Atlantic slave system and in racist literature and law to mark Black people as subhuman property."
+      },
+      {
+        "era": "Early–mid 20th c.",
+        "status": "Hardened Segregation-Era Epithet",
+        "note": "Jim Crow violence, workplace exclusion, and media caricature gave the root form its most brutal and widespread sting across America."
+      },
+      {
+        "era": "Late 20th c. onward",
+        "status": "Contested In-Group Vernacular Term",
+        "note": "Black artists, comedians, and everyday speakers developed the reworked form as an in-group term. Its use is restricted to Black speakers in most contexts and remains contested even within the community."
+      }
+    ]
+  },
+  "upfront": {
+    "one_liner": "A reworked in-group term from African American Vernacular English, used among Black speakers as a warm address, a shared joke, or a flat-voiced sign of skepticism, and a live source of debate about who may say it.",
+    "plain_english": "Walk into a Black barbershop on a Saturday morning and you will hear the word within two minutes: a laugh over a bad call on the television, a clipper buzz, a hand on a shoulder, and somebody saying 'nigga, please' to a man who has just claimed he never missed a payment. The meaning shifts with the face and the tone. It can mean 'brother,' 'friend,' 'man,' or 'you're full of it,' and in the middle of an argument it can mean nothing at all, just rhythm carried over from the last clause.\n\nOutside those rooms the same word is a different thing. For Black speakers the reworked form is a badge of kinship, but it sits on top of a root that was used to degrade Black people for centuries. Non-Black speakers who copy it, even in a song or a joke, are reaching for a term whose boundary they did not help draw. That is why the word causes arguments in classrooms, newsrooms, and on stage, and why many Black speakers keep their own rules about who gets to say it and when."
+  },
+  "senses": [
+    {
+      "sense_id": "s1",
+      "pos": "noun",
+      "register_tags": [
+        "reclaimed_insider",
+        "warm_affectionate",
+        "solidarity_banter"
+      ],
+      "definition": "A friend, peer, or fellow Black man, used with warmth and camaraderie. It is common in the speech of men who know each other well and often marks loyalty or shared experience.",
+      "examples": [
+        {
+          "text": "That's my nigga from the eighth grade. He still knows my mama's birthday.",
+          "romanization": null,
+          "english_gloss": null,
+          "tone_note": "Affectionate and proud, with a loose laugh. Its use here marks a long-standing bond rather than any hostility."
+        }
+      ]
+    },
+    {
+      "sense_id": "s2",
+      "pos": "vocative / interjection",
+      "register_tags": [
+        "reclaimed_insider",
+        "exclamatory_awe_or_pain",
+        "humorous"
+      ],
+      "definition": "An address term or exclamation used to get someone's attention, express surprise, or react to a joke or a shock. It works like 'man,' 'bro,' or 'dude' in other varieties.",
+      "examples": [
+        {
+          "text": "Nigga, did you see that three-pointer? Nobody saw that coming.",
+          "romanization": null,
+          "english_gloss": null,
+          "tone_note": "A rising, delighted vocative in a crowded room. It carries the energy of a shared moment more than any particular addressee."
+        }
+      ]
+    },
+    {
+      "sense_id": "s3",
+      "pos": "interjection / discourse marker",
+      "register_tags": [
+        "reclaimed_insider",
+        "dismissive_apathy",
+        "humorous"
+      ],
+      "definition": "A marker of wry skepticism, disbelief, or mock disapproval, often in the phrase 'nigga, please' or 'nigga, stop.' The speaker signals that a claim or request is not credible and expects the listener to recognize the joke.",
+      "examples": [
+        {
+          "text": "Nigga, please. You didn't 'accidentally' eat the last of the wings.",
+          "romanization": null,
+          "english_gloss": null,
+          "tone_note": "Flat, deadpan, and a little theatrical. The tone is the joke, and the listener is expected to enjoy the bluntness."
+        }
+      ]
+    },
+    {
+      "sense_id": "s4",
+      "pos": "noun / adjective (attributive)",
+      "register_tags": [
+        "reclaimed_insider",
+        "literal"
+      ],
+      "definition": "Used to describe a group of Black men or a style of Black masculine culture, often within the phrase 'the niggas' or in attributive uses such as 'nigga shit' meaning 'the things we do.' Use of this sense is strongly tied to in-group identity and often appears in hip-hop and comedy.",
+      "examples": [
+        {
+          "text": "The niggas on that block still run the Saturday cookout every single summer.",
+          "romanization": null,
+          "english_gloss": null,
+          "tone_note": "Plural and communal, with pride in the group. Outside speakers would find it jarring."
+        }
+      ]
+    }
+  ],
+  "social_life_and_register": "The strongest rule of this word is the speaker's identity, and it governs everything else. When Black speakers use it with one another, the word tends to mark trust, humor, and kinship, and its tone can range from tender to combative depending on the room. When non-Black speakers use it, including in music, comedy, classrooms, and online spaces, the word lands as an outsider reaching across a line that was drawn against them, and many Black speakers say so plainly. Prosody carries much of the social meaning. Reduced final vowels and a softened ending mark casual intimacy, while a hard stop on the last syllable can signal anger. Generation and region shape the word as well. Older Black speakers, many of whom remember the root form in segregation-era speech, often avoid the reworked form entirely, while younger speakers in urban and online settings use it freely among peers. The word also appears in algospeak and substitution tactics on social platforms, where respelling and asterisks are used to avoid moderation filters.",
+  "harm_and_marginalization": {
+    "mechanism_of_harm": "The reworked form inherits the full dehumanizing force of the root slur. It treats Black people as a single undifferentiated category and reduces them to a crude, contemptuous label. Even in the reclaimed sense, the form keeps a sharp edge, which is why its use by outsiders is heard as a reminder of that older contempt rather than as neutral slang.",
+    "historical_and_institutional_use": "The root form appeared in slave-era records, in the justifications for chattel slavery, in lynching and terror campaigns, and in the everyday vocabulary of Jim Crow segregation. It was used to deny Black people employment, housing, and legal standing and to frame racial violence as deserved. Its place in those systems is the reason its reworked descendant carries so much weight today.",
+    "contemporary_manifestations": "The root form still appears in hate speech, harassment, vandalism, and threats directed at Black people, and it is a recurring feature of racist online abuse. The reworked form is more contested. It appears in music, comedy, and everyday speech among Black peers, but it also gets used by non-Black speakers in ways that reproduce the old hierarchy, and it is sometimes used to mock Black speech as a whole. Debates about who may say it and where continue inside and outside the community."
+  },
+  "field_guide": {
+    "how_to_pull_it_off": "Use it only if you are Black and speaking with someone who knows you, or if the room is already full of people who share that experience. Let the vowel drop and keep the tone loose and warm, with the laugh coming first. In a joke, let the punchline do the work rather than leaning on the word itself.",
+    "how_to_get_punched": "Say the word as a non-Black speaker, in any context, and especially in a crowd or on a recording, and you may get an immediate reaction. Say it at a Black person to make a point, to mock them, or to close a dispute, and the conversation is effectively over. Repeating a lyric in front of Black peers after they have just objected is a fast route to the same result.",
+    "emergency_swerve": "'Ni—nja!' (widespread Black radio, comedy, and TikTok clean substitute: 'my ninja') or 'Ne—gro, please!'"
+  },
+  "escalation_ladder": [
+    {
+      "rung": 1,
+      "expression": "bruh",
+      "romanization": null,
+      "vibe": "A relaxed, friendly address used among peers in almost any setting."
+    },
+    {
+      "rung": 2,
+      "expression": "man, please",
+      "romanization": null,
+      "vibe": "A dry reply to an obvious lie, with no edge."
+    },
+    {
+      "rung": 3,
+      "expression": "nigga, please",
+      "romanization": null,
+      "vibe": "The reworked term used for flat, affectionate skepticism between Black friends."
+    },
+    {
+      "rung": 4,
+      "expression": "nigga, I will fight you",
+      "romanization": null,
+      "vibe": "The reworked term at a heated pitch, with the stakes raised to a real threat between peers."
+    },
+    {
+      "rung": 5,
+      "expression": "nigga, don't play with me",
+      "romanization": null,
+      "vibe": "The reworked term at its hardest in-group pitch, a cold warning among intimates that a joke has become a real grievance. Its force depends entirely on the shared history between speakers."
+    }
+  ],
+  "etymology_and_history": {
+    "earliest_attestation": "Orthographic forms of the slur (e.g., 'neger', 'nigor', 'nigger') appear in English print and manuscripts as early as the 17th century, borrowed from Spanish and Portuguese 'negro' through colonial and slaveholder speech. The reworked 'nigga' appears in Black vernacular speech by the early twentieth century and is widely documented in mid-century Black urban speech.",
+    "story": "The root form derives from the Spanish and Portuguese 'negro,' meaning 'black,' which entered English as 'negro' and was then altered in the mouths of English speakers into a derisive form. In the American slave system and the segregation that followed, the root word became one of the most degrading terms for Black people. Its reworked descendant emerged inside Black communities through a combination of r-vocalization and vowel reduction. Non-rhotic coda r-vocalization across AAVE and Southern American English regularly shifts the historical /-ɚ/ of 'nigger' to /-ə/, and the reduced ending softened the form until speakers no longer heard the same contemptuous sense in their own mouths. The reworked form is therefore best described as the product of in-group semantic reappropriation of the root, with the phonological reduction following the regular pattern of the dialect. Its spread through Black music, comedy, and everyday speech followed from that reappropriation. Popular accounts that derive the reworked term from a Swahili or Arabic word for 'friend' or 'brother' are not supported by evidence and should be treated as folk etymology."
+  },
+  "expressions_and_innovations": [
+    {
+      "expression": "nigga, please",
+      "romanization": null,
+      "literal_gloss": null,
+      "kind": "idiom",
+      "meaning_and_craft": "A clipped, flat-voiced expression of disbelief used to dismiss a claim or request. The phrase works through prosody, with the drop in pitch on 'please' turning a plea into a verdict."
+    },
+    {
+      "expression": "nigga stop",
+      "romanization": null,
+      "literal_gloss": null,
+      "kind": "idiom",
+      "meaning_and_craft": "A stern but affectionate command, roughly 'cut that out,' used when a friend is being ridiculous. Its rhythm is quick and falling, with the stop landing as a clean end to the matter."
+    },
+    {
+      "expression": "nigga shit",
+      "romanization": null,
+      "literal_gloss": null,
+      "kind": "subcultural_coinage",
+      "meaning_and_craft": "A phrase meaning 'the things we do,' used to describe habits, customs, or jokes specific to Black peer groups. It works as an attributive noun phrase and often appears in comedy and hip-hop lyrics."
+    }
+  ],
+  "grammar_and_pronunciation": {
+    "parts_of_speech": [
+      "noun",
+      "vocative / interjection",
+      "discourse marker",
+      "attributive noun / adjective"
+    ],
+    "grammar_notes": "The reworked form inflects productively as a standard count noun. It takes the regular plural in -s ('niggas') and the regular possessive in -'s ('my nigga's car'), like any ordinary English noun. It frequently appears as a bare vocative or a discourse marker that does not take a determiner. Its syntactic freedom is one way it differs from the root form, which in outsider mouths is almost always used as a countable noun with an article or in a derogatory predicate. The final vowel is usually reduced in casual speech, following the regular r-vocalization and schwa-neutralization patterns of Southern and African American phonology.",
+    "pronunciations": [
+      {
+        "region": "AAVE, general (en-US-x-aave)",
+        "ipa": "/ˈnɪɡə/",
+        "say_it": "NIG-uh",
+        "prosody_note": "Heavy stress on the first syllable. The final vowel is a schwa, and in casual speech the second syllable is often shortened to a breath."
+      },
+      {
+        "region": "AAVE, casual open-vowel realization",
+        "ipa": "[ˈnɪɡɐ]",
+        "say_it": "NIG-uh (relaxed open-central final vowel)",
+        "prosody_note": "Open-central realization of the final vowel common in rapid conversational camaraderie."
+      },
+      {
+        "region": "Southern US English (in-group use)",
+        "ipa": "/ˈnɪɡə/",
+        "say_it": "NIG-uh",
+        "prosody_note": "The first vowel is slightly longer. Non-rhotic speech removes any following /r/, so the form is unaffected by rhoticity but shares the same reduction tendencies as other Southern vowels."
+      }
+    ]
+  },
+  "regional_notes": [
+    {
+      "bcp47": "en-US-x-aave",
+      "note": "The reworked form is strongest in urban AAVE communities, where it functions as an in-group term across generations, and in hip-hop and comedy as a performed register."
+    },
+    {
+      "bcp47": "en-GB",
+      "note": "British and Caribbean-influenced speakers may use the reworked form in music and online speech. Its acceptability varies sharply by speaker identity, and it can be treated as an outsider-marked borrowing."
+    }
+  ],
+  "cross_linguistic_cousins": [
+    {
+      "bcp47": "fr-FR",
+      "target_entry_id": null,
+      "term": "rebeu",
+      "romanization": null,
+      "literal_gloss": "a verlan reversal of 'beur,' the slang term for second-generation North African French people",
+      "contrast_note": "Like the reworked English form, 'rebeu' takes an ethnic label and remakes it through slang inversion, with the term circulating most freely inside the community it names. It differs in that its source label is itself largely an in-group self-designation, while the English form descends from a slur that was turned inward by its targets."
+    }
+  ],
+  "extensions": {},
+  "provenance": {
+    "methodology_version": "1.0",
+    "evidence_mode": "clean_room_parametric",
+    "pd_witness_ids": [],
+    "entry_revision": 3,
+    "created_at": "2026-12-07T03:52:23Z",
+    "updated_at": "2026-12-07T03:53:17Z",
+    "generation": {
+      "provider": "openrouter",
+      "model_id": "anthropic/claude-haiku-5.5",
+      "model_family": "anthropic",
+      "skill_id": "write-entry",
+      "skill_sha256": "4fcf293a1e55ced5",
+      "thinking_mode": "disabled",
+      "run_id": "nword-wave-2",
+      "usage": {
+        "input_tokens": 86861,
+        "cached_tokens": 71469,
+        "output_tokens": 19568,
+        "reasoning_tokens": 0
+      }
+    },
+    "audits": [
+      {
+        "stage": "deterministic_validator",
+        "model_id": "vulgartongue.validate/2.0",
+        "model_family": "deterministic",
+        "skill_sha256": null,
+        "verdict": "pass",
+        "usage": null,
+        "audited_at": "2026-12-07T03:52:23Z"
+      },
+      {
+        "stage": "cross_family_critic",
+        "model_id": "google/gemini-3.8-flash",
+        "model_family": "google",
+        "skill_sha256": "144f4efb4ce001da",
+        "verdict": "revise",
+        "usage": {
+          "input_tokens": 12782,
+          "cached_tokens": 8105,
+          "output_tokens": 726,
+          "reasoning_tokens": 0
+        },
+        "audited_at": "2026-12-07T03:52:31Z"
+      },
+      {
+        "stage": "deterministic_validator",
+        "model_id": "vulgartongue.validate/2.0",
+        "model_family": "deterministic",
+        "skill_sha256": null,
+        "verdict": "pass",
+        "usage": null,
+        "audited_at": "2026-12-07T03:52:51Z"
+      },
+      {
+        "stage": "cross_family_critic",
+        "model_id": "google/gemini-3.8-flash",
+        "model_family": "google",
+        "skill_sha256": "144f4efb4ce001da",
+        "verdict": "revise",
+        "usage": {
+          "input_tokens": 12874,
+          "cached_tokens": 8105,
+          "output_tokens": 635,
+          "reasoning_tokens": 0
+        },
+        "audited_at": "2026-12-07T03:52:58Z"
+      },
+      {
+        "stage": "deterministic_validator",
+        "model_id": "vulgartongue.validate/2.0",
+        "model_family": "deterministic",
+        "skill_sha256": null,
+        "verdict": "pass",
+        "usage": null,
+        "audited_at": "2026-12-07T03:53:17Z"
+      },
+      {
+        "stage": "cross_family_critic",
+        "model_id": "google/gemini-3.8-flash",
+        "model_family": "google",
+        "skill_sha256": "144f4efb4ce001da",
+        "verdict": "revise",
+        "usage": {
+          "input_tokens": 12894,
+          "cached_tokens": 8105,
+          "output_tokens": 410,
+          "reasoning_tokens": 0
+        },
+        "audited_at": "2026-12-07T03:53:22Z"
+      },
+      {
+        "stage": "cross_family_critic",
+        "model_id": "google/gemini-3.8-flash",
+        "model_family": "google",
+        "skill_sha256": "144f4efb4ce001da",
+        "verdict": "pass_with_notes",
+        "usage": {
+          "input_tokens": 12820,
+          "cached_tokens": 8105,
+          "output_tokens": 248,
+          "reasoning_tokens": 0
+        },
+        "audited_at": "2026-12-07T03:54:46Z"
+      }
+    ]
+  }
+}

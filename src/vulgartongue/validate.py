@@ -156,6 +156,14 @@ def _iter_prose_strings(entry: dict[str, Any]) -> list[tuple[str, str]]:
         for k in ("how_to_pull_it_off", "how_to_get_punched", "emergency_swerve"):
             if isinstance(fg.get(k), str):
                 out.append((f"field_guide.{k}", fg[k]))
+    hm = entry.get("harm_and_marginalization")
+    if isinstance(hm, dict):
+        for k in ("mechanism_of_harm", "historical_and_institutional_use", "contemporary_manifestations"):
+            if isinstance(hm.get(k), str):
+                out.append((f"harm_and_marginalization.{k}", hm[k]))
+    st = entry.get("status_trajectory")
+    if isinstance(st, dict) and isinstance(st.get("summary"), str):
+        out.append(("status_trajectory.summary", st["summary"]))
     return out
 
 
@@ -244,6 +252,8 @@ def validate_entry(
             errors.append(f"safety.targeted_groups must be non-empty when access_tier={tier!r}")
         if not safety.get("reclamation_status") or safety.get("reclamation_status") == "not_applicable":
             errors.append(f"safety.reclamation_status must be specific when access_tier={tier!r}")
+        if not isinstance(entry.get("harm_and_marginalization"), dict):
+            errors.append(f"harm_and_marginalization object is required when access_tier={tier!r}")
 
     if "slur_and_epithet" in cats and tier == "open":
         errors.append("entry tagged 'slur_and_epithet' cannot have safety.access_tier='open'")

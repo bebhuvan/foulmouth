@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.1.0",
+  "schema_version": "2.2.0",
   "id": "en:queer",
   "license": "CC0-1.0",
   "headword": {
@@ -243,5 +243,31 @@
     "how_to_get_punched": "Stick an 'a' or 'that' in front of it as a countable noun ('look at that queer') from outside the community. One tiny article flips fifty years of reclamation straight back into a 1958 alley.",
     "emergency_swerve": null
   },
-  "escalation_ladder": []
+  "escalation_ladder": [],
+  "status_trajectory": {
+    "direction": "slur_to_reclaimed",
+    "summary": "Mutated from an eccentric/counterfeit adjective into a brutal twentieth-century anti-gay slur before late-1980s activists reclaimed it as a mainstream community and scholarly umbrella.",
+    "stages": [
+      {
+        "era": "16th–18th c.",
+        "status": "Non-Slur Adjective & Cant",
+        "note": "Meant 'oblique, odd, counterfeit' ('Queer Street' in Grose 1785) with zero sexual sense."
+      },
+      {
+        "era": "1890s–1980s",
+        "status": "Weaponized Homophobic Slur",
+        "note": "Hardened from Queensberry's 1894 slur and mid-century police raids into street abuse."
+      },
+      {
+        "era": "1990–present",
+        "status": "Widely Reclaimed Identity & Verb",
+        "note": "Transformed via ACT UP / Queer Nation into proud adjectival self-description while nominal 'a queer' retains outsider sting."
+      }
+    ]
+  },
+  "harm_and_marginalization": {
+    "mechanism_of_harm": "Frames same-sex desire and gender nonconformity as crooked, counterfeit, or pathological—marking targets as socially defective outsiders.",
+    "historical_and_institutional_use": "Accompanied twentieth-century vice-squad entrapments, McCarthy-era 'Lavender Scare' civil-service purges, psychiatric pathologization, and street bashings.",
+    "contemporary_manifestations": "While adjectival 'queer' thrives as proud self-identification, hostile speakers still deploy countable nominal 'a queer' or snarled schoolyard 'queer!' in anti-LGBTQ+ bullying and assault."
+  }
 }

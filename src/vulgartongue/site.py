@@ -87,6 +87,15 @@ HUMAN_LABELS: dict[str, str] = {
     "sacred_or_kinship_stacking": "Liturgical / Kinship Stacking",
     "subcultural_coinage": "Subcultural Coinage",
     "algospeak_evasion": "Algospeak Evasion",
+    # Trajectory directions
+    "stable_vernacular": "Stable Vernacular",
+    "neutral_to_slur": "Neutral / Descriptive → Slur",
+    "honorific_to_insult": "Honorific → Insult",
+    "slur_to_reclaimed": "Slur → Reclaimed Pride",
+    "slur_to_bleached_neutral": "Former Slur → Bleached Casual",
+    "insult_to_affectionate": "Taboo Curse → Peer Affection",
+    "sacred_to_expletive": "Sacred Object → Secular Expletive",
+    "contested_split": "Bifurcated Twin Trajectory",
 }
 
 SITE_CSS = """
@@ -161,6 +170,38 @@ label.gate-toggle { display: flex; align-items: center; gap: 0.4rem; font-size: 
 }
 .pill.tier-contextual_reclaimed { background: var(--ctx-bg); border: 1px solid var(--ctx-border); }
 .pill.tier-gated_slur { background: #f3dede; border: 1px solid #b55454; color: #691919; }
+.sig-badge {
+  display: inline-flex; align-items: center; gap: 0.38rem; padding: 0.16rem 0.56rem;
+  border-radius: 999px; font-family: system-ui, sans-serif; font-size: 0.74rem; font-weight: 700;
+  margin: 0.12rem 0.3rem 0.12rem 0; border: 1px solid transparent;
+}
+.sig-dot { width: 0.55rem; height: 0.55rem; border-radius: 50%; display: inline-block; }
+.sig-green { background: #e6f4ea; color: #1b5e20; border-color: #a8dab5; }
+.sig-green .sig-dot { background: #2e7d32; }
+.sig-amber { background: #fef7e0; color: #7a4f01; border-color: #f6d365; }
+.sig-amber .sig-dot { background: #d97706; }
+.sig-orange { background: #fff0e5; color: #8c3400; border-color: #f3b07c; }
+.sig-orange .sig-dot { background: #ea580c; }
+.sig-red { background: #fce8e6; color: #7f1d1d; border-color: #f28b82; }
+.sig-red .sig-dot { background: #dc2626; }
+.legend-bar {
+  display: flex; flex-wrap: wrap; gap: 0.55rem; align-items: center; margin: 0 0 1.25rem;
+  padding: 0.6rem 0.85rem; background: var(--paper-card); border: 1px solid var(--border); border-radius: 5px;
+  font-family: system-ui, sans-serif; font-size: 0.79rem; color: var(--ink-muted);
+}
+.traj-flow {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.75rem; margin: 0.85rem 0;
+}
+.traj-step {
+  background: var(--paper-card); border: 1px solid var(--border); border-left: 3px solid var(--ink);
+  border-radius: 5px; padding: 0.75rem 0.9rem; position: relative;
+}
+.traj-era { font-family: system-ui, sans-serif; font-size: 0.75rem; text-transform: uppercase; color: var(--ink-muted); font-weight: 700; }
+.traj-status { font-weight: 700; font-size: 0.96rem; margin: 0.15rem 0 0.3rem; }
+.harm-box {
+  background: #faf5f3; border: 1px solid #dcc7c0; border-left: 4px solid #8f2d1e;
+  border-radius: 5px; padding: 1rem 1.25rem; margin: 1rem 0;
+}
 .entry-head { border-bottom: 2px solid var(--ink); padding-bottom: 1.1rem; margin-bottom: 1.4rem; }
 .entry-lemma { font-size: 2.8rem; margin: 0; line-height: 1.12; }
 .entry-rom { font-size: 1.15rem; color: var(--ink-muted); font-style: italic; }
@@ -222,6 +263,61 @@ def _esc(val: Any) -> str:
 
 def _hlabel(slug: str) -> str:
     return HUMAN_LABELS.get(slug, slug.replace("_", " ").title())
+
+
+def _signal_info(entry: dict[str, Any]) -> tuple[str, str]:
+    """Return (css_class, human_label) for the 4-band visual hazard indicator."""
+    tier = entry["safety"]["access_tier"]
+    score = int(entry["classification"]["taboo_score"])
+    if tier == "gated_slur":
+        return ("sig-red", "Targeted Slur (Gated)")
+    if tier == "contextual_reclaimed":
+        return ("sig-orange", "Speaker-Gated / Reclaimed")
+    if score >= 3:
+        return ("sig-amber", "High-Voltage Profanity")
+    return ("sig-green", "Casual Vernacular")
+
+
+def _render_signal_badge(entry: dict[str, Any]) -> str:
+    cls_name, label = _signal_info(entry)
+    return f'<span class="sig-badge {cls_name}"><span class="sig-dot"></span>{_esc(label)}</span>'
+
+
+def _render_trajectory(entry: dict[str, Any]) -> str:
+    traj = entry.get("status_trajectory")
+    if not isinstance(traj, dict):
+        return ""
+    dir_label = _hlabel(traj.get("direction", ""))
+    steps_html = []
+    for idx, st in enumerate(traj.get("stages") or [], 1):
+        steps_html.append(
+            f"""<div class="traj-step">
+              <div class="traj-era">Stage {idx} · {_esc(st['era'])}</div>
+              <div class="traj-status">{_esc(st['status'])}</div>
+              <div style="font-size:0.89rem">{_esc(st['note'])}</div>
+            </div>"""
+        )
+    return f"""
+    <section class="block">
+      <h3>Historical Mutation Trajectory · <span class="pill">{_esc(dir_label)}</span></h3>
+      <p style="margin:0.4rem 0 0.8rem"><strong>Arc:</strong> {_esc(traj.get('summary', ''))}</p>
+      <div class="traj-flow">{''.join(steps_html)}</div>
+    </section>"""
+
+
+def _render_harm_block(entry: dict[str, Any]) -> str:
+    hm = entry.get("harm_and_marginalization")
+    if not isinstance(hm, dict):
+        return ""
+    return f"""
+    <section class="block">
+      <h3>Mechanics of Targeting, Insult &amp; Marginalization</h3>
+      <div class="harm-box">
+        <p style="margin:0 0 0.65rem"><strong>Linguistic Mechanism of Harm:</strong> {_esc(hm['mechanism_of_harm'])}</p>
+        <p style="margin:0 0 0.65rem"><strong>Historical &amp; Institutional Subordination:</strong> {_esc(hm['historical_and_institutional_use'])}</p>
+        <p style="margin:0"><strong>Contemporary Manifestations:</strong> {_esc(hm['contemporary_manifestations'])}</p>
+      </div>
+    </section>"""
 
 
 def _inline_md(text: str) -> str:
@@ -455,6 +551,7 @@ def _render_entry_page(
       {_render_specimen_card(entry, typ)}
       <div class="entry-head">
         <div class="meta-row">
+          {_render_signal_badge(entry)}
           {_esc(typ['variety_name'])} · <code>{_esc(head['bcp47'])}</code> / <code>{_esc(head['iso639_3'])}</code> ·
           {_esc(typ['family'])} ({_esc(typ['branch'])}) · Taboo Score {cls['taboo_score']}/5 · {_esc(_hlabel(cls['vitality']))}
         </div>
@@ -479,6 +576,8 @@ def _render_entry_page(
         {_paras(entry['social_life_and_register'])}
       </section>
 
+      {_render_harm_block(entry)}
+      {_render_trajectory(entry)}
       {_render_field_guide(entry)}
       {_render_escalation_ladder(entry)}
 
@@ -686,9 +785,19 @@ def build_site(site_dir: Path | None = None) -> dict[str, Any]:
         id_to_href[entry["id"]] = (rel_html, entry["headword"]["lemma"])
         term_lookup[(bcp47.split("-")[0], entry["headword"]["lemma"].lower())] = entry["id"]
 
-    # Build bidirectional Cousin Web backlinks
+    # Build bidirectional Cousin Web backlinks (including root_lemma_id splits like nigger <-> nigga)
     backlinks_map: dict[str, list[tuple[str, str, str]]] = {e["id"]: [] for e, _, _, _ in loaded_entries}
     for entry, _, src_href, _ in loaded_entries:
+        root_id = entry["headword"].get("root_lemma_id")
+        if root_id and root_id in id_to_href and root_id != entry["id"]:
+            r_href, r_lemma = id_to_href[root_id]
+            r_lang = root_id.split(":", 1)[0]
+            tup_fwd = (r_href, r_lemma, r_lang)
+            if tup_fwd not in backlinks_map[entry["id"]]:
+                backlinks_map[entry["id"]].append(tup_fwd)
+            tup_rev = (src_href, entry["headword"]["lemma"], entry["headword"]["bcp47"])
+            if tup_rev not in backlinks_map[root_id]:
+                backlinks_map[root_id].append(tup_rev)
         if entry["safety"]["access_tier"] == "gated_slur":
             continue
         for c in entry.get("cross_linguistic_cousins") or []:
@@ -717,6 +826,7 @@ def build_site(site_dir: Path | None = None) -> dict[str, Any]:
 
         tier = entry["safety"]["access_tier"]
         bcp47 = entry["headword"]["bcp47"]
+        sig_cls, sig_label = _signal_info(entry)
         index_cards.append(
             {
                 "id": entry["id"],
@@ -727,6 +837,10 @@ def build_site(site_dir: Path | None = None) -> dict[str, Any]:
                 "variety": typ["variety_name"],
                 "tier": tier,
                 "tier_label": _hlabel(tier),
+                "sig_cls": sig_cls,
+                "sig_label": sig_label,
+                "traj_dir": entry["status_trajectory"]["direction"],
+                "traj_label": _hlabel(entry["status_trajectory"]["direction"]),
                 "categories": entry["classification"]["categories"],
                 "category_labels": [_hlabel(c) for c in entry["classification"]["categories"]],
                 "taboo_domains": entry["classification"]["taboo_domains"],
@@ -772,11 +886,19 @@ def build_site(site_dir: Path | None = None) -> dict[str, Any]:
           <p>Words built for collapsed ceilings, missed last trains, and sunsets too huge for polite adjectives.</p>
         </div>
         <div class="folio-card" data-folio="reclaimed">
-          <h3>Linguistic Judo (Reclaimed)</h3>
-          <p>Stigmatizing sneers seized by the blade and turned inside out into banners of solidarity, art, and self-definition.</p>
+          <h3>Linguistic Judo &amp; Chameleons</h3>
+          <p>Words that mutated across centuries: medieval slurs bleached into grandma-safe banter, or sneers reclaimed as pride.</p>
         </div>
       </div>
     </section>
+
+    <div class="legend-bar">
+      <strong>Traffic-Light Signal Guide:</strong>
+      <span class="sig-badge sig-green"><span class="sig-dot"></span>Casual Vernacular</span>
+      <span class="sig-badge sig-amber"><span class="sig-dot"></span>High-Voltage Profanity (Context/Intimacy)</span>
+      <span class="sig-badge sig-orange"><span class="sig-dot"></span>Speaker-Gated / Reclaimed</span>
+      <span class="sig-badge sig-red"><span class="sig-dot"></span>Targeted Slur (Click-Through Gated)</span>
+    </div>
 
     <div class="fun-bar">
       <button class="btn-fun" type="button" id="rollWordBtn">Deal a Random Word</button>
@@ -875,7 +997,7 @@ def build_site(site_dir: Path | None = None) -> dict[str, Any]:
         if (activeFolio === 'kinship' && e.polarity !== 'bipolar_intimacy_dependent') return false;
         if (activeFolio === 'sacred' && !e.taboo_domains.includes('sacred_and_liturgical')) return false;
         if (activeFolio === 'doom' && !(e.polarity === 'bipolar_context_dependent' || e.register_tags.includes('exclamatory_awe_or_pain'))) return false;
-        if (activeFolio === 'reclaimed' && e.tier !== 'contextual_reclaimed') return false;
+        if (activeFolio === 'reclaimed' && !['slur_to_reclaimed', 'slur_to_bleached_neutral', 'contested_split'].includes(e.traj_dir)) return false;
         if (q) {{
           const hay = [e.raw_lemma, e.romanization, e.variety, e.one_liner, ...e.category_labels, ...e.mechanisms].join(' ').toLowerCase();
           if (!hay.includes(q)) return false;
@@ -888,15 +1010,16 @@ def build_site(site_dir: Path | None = None) -> dict[str, Any]:
         const rom = e.romanization ? `<div class="meta-row"><em>${{esc(e.romanization)}}</em></div>` : '';
         const pills = e.category_labels.slice(0, 2).map(c => `<span class="pill">${{esc(c)}}</span>`).join('');
         const polBadge = POLARITY_LABELS[e.polarity] ? `<span class="pill">${{esc(POLARITY_LABELS[e.polarity])}}</span>` : '';
-        const tierBadge = e.tier !== 'open' ? `<span class="pill tier-${{esc(e.tier)}}">${{esc(e.tier_label)}}</span>` : '';
+        const sigBadge = `<span class="sig-badge ${{esc(e.sig_cls)}}"><span class="sig-dot"></span>${{esc(e.sig_label)}}</span>`;
+        const trajBadge = `<span class="pill">${{esc(e.traj_label)}}</span>`;
         return `<article class="card">
           <div>
-            <div class="meta-row">${{esc(e.variety)}} · <code>${{esc(e.bcp47)}}</code> · Taboo ${{e.taboo_score}}/5</div>
+            <div class="meta-row">${{sigBadge}} ${{esc(e.variety)}} · <code>${{esc(e.bcp47)}}</code></div>
             <h2><a href="${{esc(e.href)}}">${{esc(e.raw_lemma)}}</a></h2>
             ${{rom}}
             <p style="font-size:0.95rem;margin:0.6rem 0">${{esc(e.one_liner)}}</p>
           </div>
-          <div>${{tierBadge}}${{polBadge}}${{pills}}</div>
+          <div>${{trajBadge}}${{polBadge}}${{pills}}</div>
         </article>`;
       }}).join('');
     }}

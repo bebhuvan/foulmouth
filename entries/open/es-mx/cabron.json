@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.1.0",
+  "schema_version": "2.2.0",
   "id": "es-MX:cabron",
   "license": "CC0-1.0",
   "headword": {
@@ -416,5 +416,27 @@
       "role": "mexican_spanish_flagship_profanity",
       "note": "Goat-horned cuckold insult bleached into an all-purpose Mexican particle of insult, awe, solidarity, and admiration."
     }
-  }
+  },
+  "status_trajectory": {
+    "direction": "insult_to_affectionate",
+    "summary": "Traveled from Golden Age Spanish cuckoldry abuse ('horned billy-goat') into Mexico's most elastic word for villainy, toughness, awe, and brotherhood.",
+    "stages": [
+      {
+        "era": "16th–18th c.",
+        "status": "Cuckold & Honor Insult",
+        "note": "Golden Age Spanish insult comparing a deceived husband to a horned he-goat ('cabrón')."
+      },
+      {
+        "era": "19th–20th c.",
+        "status": "General Mexican Vulgarity",
+        "note": "Shed literal marital horns in Mexico to mean ' ruthless bastard' or 'formidable'."
+      },
+      {
+        "era": "Late 20th–21st c.",
+        "status": "Elastic Particle, Insult & Praise",
+        "note": "Swings by tone alone between fighting insult, 'está cabrón' intensity, and warm '¡qué onda, cabrón!'."
+      }
+    ]
+  },
+  "harm_and_marginalization": null
 }

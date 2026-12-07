@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.1.0",
+  "schema_version": "2.2.0",
   "id": "en:wetback",
   "license": "CC0-1.0",
   "headword": {
@@ -169,5 +169,31 @@
   },
   "extensions": {},
   "field_guide": null,
-  "escalation_ladder": []
+  "escalation_ladder": [],
+  "status_trajectory": {
+    "direction": "neutral_to_slur",
+    "summary": "Formed along the Rio Grande border as a literal crossing descriptor, elevated into official 1954 federal deportation policy, and condemned into an unambiguous anti-Mexican ethnic slur.",
+    "stages": [
+      {
+        "era": "1920s–1940s",
+        "status": "Border Labor Slur-Descriptor",
+        "note": "Applied in Texas agricultural corridors to Mexican workers wading or swimming the Rio Grande."
+      },
+      {
+        "era": "1954",
+        "status": "State-Sanctioned Deportation Label",
+        "note": "Adopted officially by the U.S. INS for 'Operation Wetback' mass expulsions."
+      },
+      {
+        "era": "1960s–present",
+        "status": "Condemned Nativist Slur",
+        "note": "Driven out of government and press stylebooks by Mexican-American civil-rights advocacy; strictly abusive today."
+      }
+    ]
+  },
+  "harm_and_marginalization": {
+    "mechanism_of_harm": "Reduces Mexican and Latino people to the bodily condition of soaked river-crossing clothes, equating brown skin and Spanish surnames with permanent illegality and disposable labor.",
+    "historical_and_institutional_use": "Reinforced segregated Southwestern 'Juan Crow' labor camps, wage theft against agricultural braceros, and the 1954 federal 'Operation Wetback' dragnet that swept up U.S. citizens alongside migrants.",
+    "contemporary_manifestations": "Wielded in xenophobic street harassment, workplace intimidation against Latino laborers, and anti-immigrant extremist rhetoric."
+  }
 }

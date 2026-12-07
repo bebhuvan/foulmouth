@@ -116,7 +116,7 @@ def cmd_promote(args: argparse.Namespace) -> int:
 
 
 def cmd_produce(args: argparse.Namespace) -> int:
-    """End-to-end: draft -> validate -> cross-family audit -> 1-turn revise if needed -> promote."""
+    """End-to-end: draft -> validate -> cross-family audit -> up to N revisions -> promote."""
     run_id = args.run_id or f"prod-{uuid.uuid4().hex[:8]}"
     est = estimate_cost_usd(args.provider, args.writer_model) + estimate_cost_usd(
         args.provider, args.critic_model, 9800, 500
@@ -136,14 +136,26 @@ def cmd_produce(args: argparse.Namespace) -> int:
         run_id=run_id,
         max_usd=args.max_usd,
     )
+    lang_dir, slug = slugify_entry_id(entry["id"])
+    draft_path = project_root() / "drafts" / run_id / f"{lang_dir}_{slug}.json"
+    draft_path.parent.mkdir(parents=True, exist_ok=True)
+    draft_path.write_text(json.dumps(entry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
     errs, _ = validate_entry(entry)
     report: dict[str, Any] | None = None
     if not errs:
         report, _ = audit_entry_cross_family(
             entry, provider=args.provider, critic_model_id=args.critic_model, run_id=run_id, max_usd=args.max_usd
         )
-    if errs or (report and report.get("verdict") == "revise"):
-        print(f"  running 1-turn revision on {entry['id']} (val_errors={len(errs)}, critic={report.get('verdict') if report else None})...")
+        draft_path.write_text(json.dumps(entry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    for rev_turn in range(1, args.max_revisions + 1):
+        if not errs and report and report.get("verdict") in ("pass", "pass_with_notes"):
+            break
+        print(
+            f"  revision {rev_turn}/{args.max_revisions} on {entry['id']} "
+            f"(val_errors={len(errs)}, critic={report.get('verdict') if report else None})..."
+        )
         entry, _ = revise_entry_from_feedback(
             entry,
             validation_errors=errs,
@@ -153,15 +165,20 @@ def cmd_produce(args: argparse.Namespace) -> int:
             run_id=run_id,
             max_usd=args.max_usd,
         )
+        draft_path.write_text(json.dumps(entry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         errs, _ = validate_entry(entry)
-        if errs:
-            print(f"FAIL after revision: {errs}", file=sys.stderr)
-            return 1
-        report, _ = audit_entry_cross_family(
-            entry, provider=args.provider, critic_model_id=args.critic_model, run_id=run_id, max_usd=args.max_usd
-        )
+        report = None
+        if not errs:
+            report, _ = audit_entry_cross_family(
+                entry, provider=args.provider, critic_model_id=args.critic_model, run_id=run_id, max_usd=args.max_usd
+            )
+            draft_path.write_text(json.dumps(entry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
+    if errs:
+        print(f"FAIL validation after revisions ({draft_path}): {errs}", file=sys.stderr)
+        return 1
     if not report or report.get("verdict") not in ("pass", "pass_with_notes"):
-        print(f"Critic rejected {entry['id']}: {report}", file=sys.stderr)
+        print(f"Critic held {entry['id']} ({draft_path}): {report}", file=sys.stderr)
         return 1
     dest = promote_entry_to_canonical(entry)
     spent = cumulative_run_spend(run_id)
@@ -228,6 +245,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_pd.add_argument("--writer-model", default="anthropic/claude-haiku-5.5")
     p_pd.add_argument("--critic-model", default="google/gemini-3.8-flash")
     p_pd.add_argument("--max-usd", type=float, required=True)
+    p_pd.add_argument("--max-revisions", type=int, default=2)
     p_pd.add_argument("--run-id", default=None)
     p_pd.set_defaults(func=cmd_produce)
 

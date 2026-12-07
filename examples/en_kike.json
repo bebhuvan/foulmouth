@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.1.0",
+  "schema_version": "2.2.0",
   "id": "en:kike",
   "license": "CC0-1.0",
   "headword": {
@@ -167,5 +167,31 @@
     }
   },
   "field_guide": null,
-  "escalation_ladder": []
+  "escalation_ladder": [],
+  "status_trajectory": {
+    "direction": "neutral_to_slur",
+    "summary": "Coined around 1900 as an intra-communal class sneer toward Yiddish-speaking immigrants before hardening rapidly into an external, unreclaimed antisemitic slur.",
+    "stages": [
+      {
+        "era": "1880s–1910s",
+        "status": "Intra-Communal Class Sneer",
+        "note": "Used along Lower East Side and Vaudeville corridors by assimilated Jews to mock newly arrived '-ki/-ky' Eastern European immigrants."
+      },
+      {
+        "era": "1920s–1940s",
+        "status": "Blanket Antisemitic Slur",
+        "note": "Seized by nativists, quota-enforcing institutions, and fascist agitators against all Jewish people."
+      },
+      {
+        "era": "Late 20th–21st c.",
+        "status": "Marginalized Hate Speech",
+        "note": "Absent from benign conversation; confined to overt antisemitic harassment and coded online extremism."
+      }
+    ]
+  },
+  "harm_and_marginalization": {
+    "mechanism_of_harm": "Caricatures Jewish people as permanently foreign, conspiratorial, or socially inferior, collapsing diverse Jewish communities into a single target of ethnic contempt.",
+    "historical_and_institutional_use": "Deployed alongside early-twentieth-century university and country-club quotas, restrictive housing covenants, workplace exclusion, and interwar Silver Shirt / Bundist street agitation.",
+    "contemporary_manifestations": "Appears today in synagogue and cemetery vandalism, physical intimidation, doxxing, and extremist forums using leet-speak or triple-parentheses evasions."
+  }
 }

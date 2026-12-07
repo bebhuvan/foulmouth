@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.1.0",
+  "schema_version": "2.2.0",
   "id": "fr-CA:tabarnak",
   "license": "CC0-1.0",
   "headword": {
@@ -341,5 +341,27 @@
       "romanization": null,
       "vibe": "Full cathedral organ solo—clear the blast radius"
     }
-  ]
+  ],
+  "status_trajectory": {
+    "direction": "sacred_to_expletive",
+    "summary": "Turned nineteenth-century Catholic altar reverence inside out, surviving post-1960s secularization as Québec's flagship non-sexual intensifier and oath.",
+    "stages": [
+      {
+        "era": "Pre-19th c.",
+        "status": "Sacred Liturgical Noun",
+        "note": "Standard French 'tabernacle' denoting the locked Eucharistic receptacle on the altar."
+      },
+      {
+        "era": "Mid-19th–mid-20th c.",
+        "status": "Transgressive Clerical Blasphemy",
+        "note": "Reshaped to 'tabarnak' in rebellion against intense parish clerical control."
+      },
+      {
+        "era": "Post-1960s Quiet Revolution",
+        "status": "Secular Cultural Signature",
+        "note": "Detached from active churchgoing to function as pure emotional and syntactic voltage."
+      }
+    ]
+  },
+  "harm_and_marginalization": null
 }

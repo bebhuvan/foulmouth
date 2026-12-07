@@ -1,0 +1,284 @@
+{
+  "schema_version": "2.2.0",
+  "id": "en:nigger",
+  "license": "CC0-1.0",
+  "headword": {
+    "lemma": "nigger",
+    "bcp47": "en",
+    "iso639_3": "eng",
+    "script": "Latn",
+    "romanization": null,
+    "unit_type": "simplex_word",
+    "lect_register": "general_vernacular",
+    "root_lemma_id": null,
+    "literal_gloss": "black (person), via Spanish/Portuguese 'negro' and French 'nègre' < Latin 'niger'",
+    "orthographic_variants": [
+      {
+        "form": "nigga",
+        "script": "Latn",
+        "romanization": null,
+        "note": "Reduced -a spelling documented as a separate contested item in en-US-x-aave:nigga."
+      },
+      {
+        "form": "niggah",
+        "script": "Latn",
+        "romanization": null,
+        "note": "Informal online and text-message respelling of the -a form, carrying the same contested status."
+      }
+    ]
+  },
+  "classification": {
+    "primary_category": "slur_and_epithet",
+    "categories": [
+      "slur_and_epithet"
+    ],
+    "taboo_domains": [
+      "group_identity_and_bigotry"
+    ],
+    "formation_mechanisms": [
+      "loanword"
+    ],
+    "polarity_profile": "strictly_pejorative",
+    "directionality": [
+      "second_person_targeted",
+      "third_person_referential"
+    ],
+    "in_group_constraint": "none",
+    "vitality": "taboo_marginalized_hate_speech",
+    "taboo_score": 5
+  },
+  "safety": {
+    "access_tier": "gated_slur",
+    "target_axes": [
+      "race"
+    ],
+    "targeted_groups": [
+      "Black people"
+    ],
+    "reclamation_status": "unreclaimed"
+  },
+  "status_trajectory": {
+    "direction": "neutral_to_slur",
+    "summary": "Moved from a neutral Latin-derived color and ethnonym borrowed into English in the sixteenth century into a severe racial slur through chattel slavery and racial terror; the hard -er form remains unreclaimed, while the -a form is treated as a separate, contested headword.",
+    "stages": [
+      {
+        "era": "16th–early 17th c.",
+        "status": "Neutral color term and ethnonym",
+        "note": "English borrowed Spanish and Portuguese negro and French nègre, themselves from Latin niger, as a plain descriptor of dark skin and of people of African origin, without systematic slur force."
+      },
+      {
+        "era": "17th–19th c.",
+        "status": "Chattel slavery label",
+        "note": "From colonial and plantation records onward, the form was used to classify enslaved Africans as property and to mark them as subhuman, fixing its role as a racial epithet."
+      },
+      {
+        "era": "Late 19th–mid 20th c.",
+        "status": "Racial terror and segregation epithet",
+        "note": "Used across the United States and the British Empire in lynching rituals, Jim Crow enforcement, and everyday segregation, and in the 1958 Notting Hill riots as a weapon of racial intimidation against Caribbean migrants."
+      },
+      {
+        "era": "Mid 20th c.–present",
+        "status": "Unreclaimed slur; separate contested form",
+        "note": "The hard -er form was never adopted as an in-group identity label; the -a form developed within African American Vernacular English and is documented as a separate entry."
+      }
+    ]
+  },
+  "upfront": {
+    "one_liner": "A severe anti-Black racial slur whose hard -er form remains unreclaimed, descended from a neutral Latin-derived color word and forged into a weapon of chattel slavery and racial terror.",
+    "plain_english": "Unlike milder epithets that sometimes shift toward affection or banter within a group, the hard -er form has never carried a warm or neutral meaning in modern English. Forged inside Atlantic chattel slavery, it was used to classify, insult, and terrorize Black people across plantation codes, lynching mobs, and segregationist law.\n\nToday it lands as an open declaration of racial contempt whenever spoken—sharply separated in both spelling and social life from the contested African American Vernacular English form 'nigga'."
+  },
+  "senses": [
+    {
+      "sense_id": "s1",
+      "pos": "noun (countable) / attributive",
+      "register_tags": [
+        "dehumanizing_slur",
+        "hostile"
+      ],
+      "definition": "Severe racial slur used to demean, dehumanize, intimidate, or exclude Black people.",
+      "examples": []
+    },
+    {
+      "sense_id": "s2",
+      "pos": "noun (historical, attested in slavery-era and segregation-era documents)",
+      "register_tags": [
+        "historical_archaic",
+        "dehumanizing_slur"
+      ],
+      "definition": "Classificatory label in slavery-era law, plantation records, and segregationist administration designating enslaved or racially subordinated Black people as property or inferiors.",
+      "examples": []
+    }
+  ],
+  "social_life_and_register": "In contemporary English the hard -er form is one of the most sharply restricted words in the language. Its appearance in public speech, print, or online space typically triggers immediate condemnation regardless of stated intent, and it has no in-group constituency that claims it as a badge.",
+  "harm_and_marginalization": {
+    "mechanism_of_harm": "Reduces Black people to a single degraded racial category, collapsing individual identity into a term that marks them as animal-like, inferior, or outside full humanity, thereby licensing contempt and exclusion.",
+    "historical_and_institutional_use": "Operated alongside chattel slavery, plantation codes, convict leasing, lynching, and Jim Crow segregation, where authorities and mobs used it to enforce racial subordination and justify violence; in Britain it was used during the 1958 Notting Hill riots against Caribbean migrants.",
+    "contemporary_manifestations": "Appears in racist harassment, threats, vandalism, workplace and school intimidation, and online hate campaigns, often combined with coded imagery or dog-whistles."
+  },
+  "field_guide": null,
+  "escalation_ladder": [],
+  "etymology_and_history": {
+    "earliest_attestation": "Sixteenth-century English borrowings from Spanish/Portuguese 'negro' and French 'nègre' (< Latin 'niger', black); hardened into an overt chattel-slavery racial slur across late seventeenth- and eighteenth-century colonial records.",
+    "story": "The root is the Latin adjective niger, 'black' or 'dark'. It reached English in the sixteenth century chiefly as a loanword from Spanish and Portuguese negro and French nègre, used in trade and exploration contexts as a neutral color term and ethnonym. Early English spellings such as 'neger' show the adaptation of these borrowings before the modern form stabilized. As Atlantic chattel slavery expanded, the word became a fixed label for enslaved Africans in English colonial documents, where it classified people as property. Folk claims that the word derives from a Spanish or Portuguese acronym or from a single diplomatic incident are not supported by surviving evidence. The shift from neutral ethnonym to slur was driven by racial slavery and the hierarchy built around it, not by any phonological feature of the word. In the twentieth century, African American Vernacular English produced the reduced -a form, treated as a distinct and contested lexical item; the hard -er form was never reclaimed."
+  },
+  "expressions_and_innovations": [],
+  "grammar_and_pronunciation": {
+    "parts_of_speech": [
+      "noun",
+      "attributive noun",
+      "historical verb (rare, attested in early colonial and plantation usage)"
+    ],
+    "grammar_notes": "Morphologically simple and resistant to productive derivation. The hard -er form takes a regular plural and is used attributively in slur contexts; a rare historical verbal use is attested in early colonial and plantation documents.",
+    "pronunciations": [
+      {
+        "region": "General American (en-US, rhotic)",
+        "ipa": "/ˈnɪɡər/",
+        "say_it": "NIG-ger (stress on the first syllable, rhotic second syllable)",
+        "prosody_note": "The final r is articulated."
+      },
+      {
+        "region": "Received Pronunciation and Southern British English (en-GB, non-rhotic)",
+        "ipa": "/ˈnɪɡə/",
+        "say_it": "NIG-guh (stress on the first syllable, non-rhotic final schwa)",
+        "prosody_note": "The non-rhotic realization merges phonetically with the -a form; the distinction rests on spelling and in-group convention."
+      }
+    ]
+  },
+  "regional_notes": [
+    {
+      "bcp47": "en-US",
+      "note": "Recognized as a severe racial slur across the United States."
+    },
+    {
+      "bcp47": "en-GB",
+      "note": "Documented in British racial harassment, including the 1958 Notting Hill riots; treated as a severe slur across British English."
+    }
+  ],
+  "cross_linguistic_cousins": [
+    {
+      "bcp47": "es",
+      "target_entry_id": null,
+      "term": "negro",
+      "romanization": null,
+      "literal_gloss": "black; a black person",
+      "contrast_note": "The Spanish cognate remains a neutral color and ethnonym in standard usage, while the English form became a severe slur in colonial and plantation contexts."
+    },
+    {
+      "bcp47": "pt-BR",
+      "target_entry_id": null,
+      "term": "negro",
+      "romanization": null,
+      "literal_gloss": "black; a black person",
+      "contrast_note": "Brazilian Portuguese uses the cognate as a standard descriptor, illustrating the parallel divergence with English slur development rooted in the Atlantic slave trade."
+    }
+  ],
+  "extensions": {},
+  "provenance": {
+    "methodology_version": "1.0",
+    "evidence_mode": "clean_room_parametric",
+    "pd_witness_ids": [],
+    "entry_revision": 3,
+    "created_at": "2026-12-07T03:52:09Z",
+    "updated_at": "2026-12-07T03:52:47Z",
+    "generation": {
+      "provider": "openrouter",
+      "model_id": "anthropic/claude-haiku-5.5",
+      "model_family": "anthropic",
+      "skill_id": "write-entry",
+      "skill_sha256": "4fcf293a1e55ced5",
+      "thinking_mode": "disabled",
+      "run_id": "nword-wave-2",
+      "usage": {
+        "input_tokens": 55239,
+        "cached_tokens": 45429,
+        "output_tokens": 11128,
+        "reasoning_tokens": 0
+      }
+    },
+    "audits": [
+      {
+        "stage": "deterministic_validator",
+        "model_id": "vulgartongue.validate/2.0",
+        "model_family": "deterministic",
+        "skill_sha256": null,
+        "verdict": "pass",
+        "usage": null,
+        "audited_at": "2026-12-07T03:52:09Z"
+      },
+      {
+        "stage": "cross_family_critic",
+        "model_id": "google/gemini-3.8-flash",
+        "model_family": "google",
+        "skill_sha256": "144f4efb4ce001da",
+        "verdict": "revise",
+        "usage": {
+          "input_tokens": 10776,
+          "cached_tokens": 8105,
+          "output_tokens": 653,
+          "reasoning_tokens": 0
+        },
+        "audited_at": "2026-12-07T03:52:16Z"
+      },
+      {
+        "stage": "deterministic_validator",
+        "model_id": "vulgartongue.validate/2.0",
+        "model_family": "deterministic",
+        "skill_sha256": null,
+        "verdict": "pass",
+        "usage": null,
+        "audited_at": "2026-12-07T03:52:29Z"
+      },
+      {
+        "stage": "cross_family_critic",
+        "model_id": "google/gemini-3.8-flash",
+        "model_family": "google",
+        "skill_sha256": "144f4efb4ce001da",
+        "verdict": "revise",
+        "usage": {
+          "input_tokens": 10882,
+          "cached_tokens": 8105,
+          "output_tokens": 613,
+          "reasoning_tokens": 0
+        },
+        "audited_at": "2026-12-07T03:52:36Z"
+      },
+      {
+        "stage": "deterministic_validator",
+        "model_id": "vulgartongue.validate/2.0",
+        "model_family": "deterministic",
+        "skill_sha256": null,
+        "verdict": "pass",
+        "usage": null,
+        "audited_at": "2026-12-07T03:52:47Z"
+      },
+      {
+        "stage": "cross_family_critic",
+        "model_id": "google/gemini-3.8-flash",
+        "model_family": "google",
+        "skill_sha256": "144f4efb4ce001da",
+        "verdict": "revise",
+        "usage": {
+          "input_tokens": 10617,
+          "cached_tokens": 8105,
+          "output_tokens": 506,
+          "reasoning_tokens": 0
+        },
+        "audited_at": "2026-12-07T03:52:53Z"
+      },
+      {
+        "stage": "cross_family_critic",
+        "model_id": "google/gemini-3.8-flash",
+        "model_family": "google",
+        "skill_sha256": "144f4efb4ce001da",
+        "verdict": "pass",
+        "usage": {
+          "input_tokens": 10621,
+          "cached_tokens": 8105,
+          "output_tokens": 221,
+          "reasoning_tokens": 0
+        },
+        "audited_at": "2026-12-07T03:54:39Z"
+      }
+    ]
+  }
+}

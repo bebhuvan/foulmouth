@@ -88,7 +88,7 @@ def draft_entry(
 
     hint_line = f"\nEditorial scope note: {context_hint}\n" if context_hint else ""
     user_prompt = (
-        f"Draft a complete Vulgar Tongue v2.1.0 JSON entry for:\n"
+        f"Draft a complete Vulgar Tongue v2.2.0 JSON entry for:\n"
         f"- Canonical ID: `{target_id}`\n"
         f"- Headword (`lemma`): `{lemma}`\n"
         f"- Language / Variety (`bcp47`): `{bcp47}` ({variety_label}, `iso639_3`: `{iso639_3}`, default `script`: `{script}`)\n"
@@ -112,7 +112,7 @@ def draft_entry(
 
     entry = extract_json_object(resp.content)
     now = _utc_now()
-    entry["schema_version"] = "2.1.0"
+    entry["schema_version"] = "2.2.0"
     entry["id"] = target_id
     entry["license"] = "CC0-1.0"
     actual_thinking = "disabled" if resp.reasoning_tokens == 0 else "minimal"
@@ -183,7 +183,7 @@ def audit_entry_cross_family(
     # Strip provenance tokens so critic focuses purely on linguistic & editorial content
     inspect_copy = {k: v for k, v in entry.items() if k != "provenance"}
     user_prompt = (
-        f"Audit this candidate Vulgar Tongue v2.1.0 entry (`{entry['id']}`). "
+        f"Audit this candidate Vulgar Tongue v2.2.0 entry (`{entry['id']}`). "
         f"(Note: `provenance` is stripped here for blind content review and verified deterministically by the runner—do not flag missing `provenance`.)\n\n"
         f"```json\n{json.dumps(inspect_copy, ensure_ascii=False, indent=2)}\n```"
     )
@@ -257,7 +257,7 @@ def revise_entry_from_feedback(
             feedback_lines.append(f"- [NOTE] {n}")
 
     user_prompt = (
-        f"Revise this Vulgar Tongue v2.1.0 entry (`{entry['id']}`) to resolve every linguistic, phonetic, and schema issue below while preserving its vivid voice:\n\n"
+        f"Revise this Vulgar Tongue v2.2.0 entry (`{entry['id']}`) to resolve every linguistic, phonetic, and schema issue below while preserving its vivid voice:\n\n"
         + "\n".join(feedback_lines)
         + f"\n\n### Current Draft JSON\n```json\n{json.dumps(clean_draft, ensure_ascii=False, indent=2)}\n```"
     )
@@ -278,7 +278,7 @@ def revise_entry_from_feedback(
     revised = extract_json_object(resp.content)
     now = _utc_now()
     prev_usage = prior_prov["generation"]["usage"]
-    revised["schema_version"] = "2.1.0"
+    revised["schema_version"] = "2.2.0"
     revised["id"] = entry["id"]
     revised["license"] = "CC0-1.0"
     total_reas = prev_usage.get("reasoning_tokens", 0) + resp.reasoning_tokens

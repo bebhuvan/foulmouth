@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.1.0",
+  "schema_version": "2.2.0",
   "id": "hi:bhenchod",
   "license": "CC0-1.0",
   "headword": {
@@ -291,5 +291,27 @@
       "romanization": "bahanchod!",
       "vibe": "Fender-bender at Mahipalpur flyover; roll your window up"
     }
-  ]
+  ],
+  "status_trajectory": {
+    "direction": "insult_to_affectionate",
+    "summary": "Forged as a severe kinship-honor violation, borrowed by colonial troops as 'banchoot', and bleached inside urban North Indian peer speech into an exclamation and affectionate greeting.",
+    "stages": [
+      {
+        "era": "Pre-modern Hindustani",
+        "status": "Severe Honor Violation",
+        "note": "Direct incest accusation striking at household 'izzat'."
+      },
+      {
+        "era": "18th–19th c.",
+        "status": "Bazaar & Cantonment Staple",
+        "note": "Noted in Hobson-Jobson (1886) as both fighting insult and reflexive street expletive ('banchoot')."
+      },
+      {
+        "era": "Late 20th–21st c.",
+        "status": "Bipolar Insult / Best-Mate Comma",
+        "note": "Lethal toward strangers, yet apocopated 'bhencho!' and 'BC' express awe, cricket joy, and brotherhood."
+      }
+    ]
+  },
+  "harm_and_marginalization": null
 }

@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.1.0",
+  "schema_version": "2.2.0",
   "id": "en:fuck",
   "license": "CC0-1.0",
   "headword": {
@@ -370,5 +370,27 @@
       "romanization": null,
       "vibe": "Three departments shipped conflicting hotfixes on Friday at 4:55 p.m."
     }
-  ]
+  ],
+  "status_trajectory": {
+    "direction": "insult_to_affectionate",
+    "summary": "Shifted from a mechanical Germanic verb into an unprintable bedroom taboo, then bleached into English's primary intensifier and a high-sincerity marker of warmth and awe.",
+    "stages": [
+      {
+        "era": "14th–16th c.",
+        "status": "Coarse Bedroom Verb",
+        "note": "Physical 'strike/thrust' verb narrows onto copulation in court rolls and Scots verse."
+      },
+      {
+        "era": "17th–mid-20th c.",
+        "status": "Legally Suppressed Obscenity",
+        "note": "Driven out of mainstream print ('F—K' in Grose 1785) and prosecuted under Anglo-American obscenity statutes."
+      },
+      {
+        "era": "Late 20th–21st c.",
+        "status": "Elastic Intensifier & Warm Praise",
+        "note": "Bleached into syntax ('un-fucking-believable') and drafted into fierce affection ('I fucking love you')."
+      }
+    ]
+  },
+  "harm_and_marginalization": null
 }

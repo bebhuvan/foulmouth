@@ -1,5 +1,5 @@
 {
-  "schema_version": "2.1.0",
+  "schema_version": "2.2.0",
   "id": "ru:pizdets",
   "license": "CC0-1.0",
   "headword": {
@@ -288,5 +288,27 @@
       "romanization": "polnyy pizdets!",
       "vibe": "Total, unrecoverable operational collapse"
     }
-  ]
+  ],
+  "status_trajectory": {
+    "direction": "insult_to_affectionate",
+    "summary": "Derived from an ancient Slavic anatomical 'mat' root into a verdict of total doom, then extended in modern speech to stunned admiration.",
+    "stages": [
+      {
+        "era": "Pre-modern Slavic",
+        "status": "Anatomical Taboo Root",
+        "note": "Built on Proto-Slavic '*pьzda' (vulva) + abstract suffix '-ец'."
+      },
+      {
+        "era": "19th–20th c.",
+        "status": "Existential Catastrophe Noun",
+        "note": "Crystallized in barracks, gulag, and street speech as 'the absolute end'."
+      },
+      {
+        "era": "Late 20th–21st c.",
+        "status": "Bipolar Doom & Awe Exclamation",
+        "note": "Policed in public media while expressing both irreversible disaster and 'unreal!' wonder."
+      }
+    ]
+  },
+  "harm_and_marginalization": null
 }

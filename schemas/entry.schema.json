@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://vulgartongue.org/schemas/entry.schema.json",
-  "title": "Vulgar Tongue Dictionary Entry (v2.1.0)",
+  "title": "Vulgar Tongue Dictionary Entry (v2.2.0)",
   "description": "Unhobbled, researcher-grade, extensible multilingual schema for slang, vulgarities, obscenities, oaths, reclaimed terms, and gated sociolinguistic documentation of slurs.",
   "type": "object",
   "required": [
@@ -11,9 +11,11 @@
     "headword",
     "classification",
     "safety",
+    "status_trajectory",
     "upfront",
     "senses",
     "social_life_and_register",
+    "harm_and_marginalization",
     "etymology_and_history",
     "grammar_and_pronunciation",
     "provenance"
@@ -22,7 +24,7 @@
   "properties": {
     "schema_version": {
       "type": "string",
-      "const": "2.1.0"
+      "const": "2.2.0"
     },
     "id": {
       "type": "string",
@@ -222,7 +224,7 @@
       "type": "object",
       "required": ["access_tier"],
       "additionalProperties": false,
-      "description": "Compact machine-readable tier & target metadata. Warning banners and links to /editorial/why-we-document-slurs are rendered deterministically by UI/exporter without per-word prose boilerplate.",
+      "description": "Compact machine-readable tier & target metadata. Warning banners, color signals, and links to /editorial/why-we-document-slurs are rendered deterministically by UI/exporter.",
       "properties": {
         "access_tier": {
           "type": "string",
@@ -257,8 +259,49 @@
             "unreclaimed",
             "ironic_satirical_only",
             "contested_partial",
-            "widely_reclaimed"
+            "widely_reclaimed",
+            "historically_bleached_non_slur"
           ]
+        }
+      }
+    },
+    "status_trajectory": {
+      "type": "object",
+      "required": ["direction", "summary", "stages"],
+      "additionalProperties": false,
+      "description": "Tracks how a word's taboo or slur status mutated across centuries (e.g., neutral ethnonym/clinical term -> slur, or slur -> bleached everyday word / reclaimed badge).",
+      "properties": {
+        "direction": {
+          "type": "string",
+          "enum": [
+            "stable_vernacular",
+            "neutral_to_slur",
+            "honorific_to_insult",
+            "slur_to_reclaimed",
+            "slur_to_bleached_neutral",
+            "insult_to_affectionate",
+            "sacred_to_expletive",
+            "contested_split"
+          ]
+        },
+        "summary": {
+          "type": "string",
+          "description": "Crisp single-sentence arc of how the word's social status shifted."
+        },
+        "stages": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 5,
+          "items": {
+            "type": "object",
+            "required": ["era", "status", "note"],
+            "additionalProperties": false,
+            "properties": {
+              "era": { "type": "string" },
+              "status": { "type": "string" },
+              "note": { "type": "string" }
+            }
+          }
         }
       }
     },
@@ -341,6 +384,26 @@
     "social_life_and_register": {
       "type": "string",
       "description": "Unhobbled prose explaining how speaker identity, intimacy, vocal prosody, elders, workplaces, or media shape how the word lands in real life—focusing only on what is genuinely distinctive about this word."
+    },
+    "harm_and_marginalization": {
+      "type": ["object", "null"],
+      "description": "Required non-null on 'gated_slur' and 'contextual_reclaimed' entries (null on 'open' entries unless documenting a former slur). Explains soberly how the term is or was used to target, insult, dehumanize, and marginalize people.",
+      "required": ["mechanism_of_harm", "historical_and_institutional_use", "contemporary_manifestations"],
+      "additionalProperties": false,
+      "properties": {
+        "mechanism_of_harm": {
+          "type": "string",
+          "description": "How the slur operates linguistically to demean or dehumanize (e.g., animalization, criminalization, bodily caricature, caste pollution, pathology)."
+        },
+        "historical_and_institutional_use": {
+          "type": "string",
+          "description": "How it functioned alongside material subordination—slavery, pogroms, Jim Crow, colonial/caste hierarchy, workplace or legal exclusion."
+        },
+        "contemporary_manifestations": {
+          "type": "string",
+          "description": "How it is wielded today in harassment, hate crimes, intimidation, or coded online dog-whistles (and any asymmetry with insider reclamation)."
+        }
+      }
     },
     "field_guide": {
       "type": ["object", "null"],

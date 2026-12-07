@@ -1,0 +1,395 @@
+{
+  "schema_version": "2.2.0",
+  "id": "en-GB:bugger",
+  "license": "CC0-1.0",
+  "headword": {
+    "lemma": "bugger",
+    "bcp47": "en-GB",
+    "iso639_3": "eng",
+    "script": "Latn",
+    "romanization": null,
+    "unit_type": "simplex_word",
+    "lect_register": "general_vernacular",
+    "root_lemma_id": null,
+    "literal_gloss": "historically 'heretic' (< Medieval Latin 'Bulgarus', Bulgarian) and 'sodomite'; now a mild fellow or nuisance",
+    "orthographic_variants": [
+      {
+        "form": "bugga",
+        "script": "Latn",
+        "romanization": null,
+        "note": "Northern English and Midlands phonetic reduction of the final syllable, common in dialogue and casual writing."
+      }
+    ]
+  },
+  "classification": {
+    "primary_category": "vulgarity",
+    "categories": [
+      "vulgarity",
+      "slang",
+      "affectionate_profanity",
+      "intensifier_and_expletive",
+      "creative_insult_and_roast"
+    ],
+    "taboo_domains": [
+      "sex_and_genitalia",
+      "sacred_and_liturgical",
+      "group_identity_and_bigotry"
+    ],
+    "formation_mechanisms": [
+      "loanword",
+      "bleaching"
+    ],
+    "polarity_profile": "bipolar_context_dependent",
+    "directionality": [
+      "second_person_targeted",
+      "third_person_referential",
+      "self_directed",
+      "non_directed_exclamatory",
+      "discourse_filler"
+    ],
+    "in_group_constraint": "none",
+    "vitality": "active_ubiquitous",
+    "taboo_score": 2
+  },
+  "safety": {
+    "access_tier": "open",
+    "reclamation_status": "historically_bleached_non_slur"
+  },
+  "status_trajectory": {
+    "direction": "slur_to_bleached_neutral",
+    "summary": "Began as a medieval ethnonymic slur for heretics, was sharpened into a capital sodomy label by English statute, and has since bleached into a mild British and Australian exclamation, a fatigue marker, and an affectionate roast term.",
+    "stages": [
+      {
+        "era": "13th–14th c.",
+        "status": "Heretic Ethnonym and Insult",
+        "note": "Old French 'bougre' derives from Medieval Latin 'Bulgarus', the name of Bulgarians, whose association with Bogomil and Cathar dualist heresy made the word a pejorative for heretics."
+      },
+      {
+        "era": "1533–1861",
+        "status": "Sodomy Felony",
+        "note": "The Buggery Act of 1533 made buggery a capital offence in England; the term became a legal and moral label, and the statute persisted until its replacement in the Offences against the Person Act 1861."
+      },
+      {
+        "era": "19th–20th c.",
+        "status": "Mild Working-Class Expletive",
+        "note": "Circulated in barracks, workplaces, and fiction as a rough oath and vocative, its sexual sense steadily fading from ordinary use."
+      },
+      {
+        "era": "Late 20th–21st c.",
+        "status": "Bleached Exclamation and Affectionate Roast",
+        "note": "Now functions as a mild exclamation ('oh, bugger!'), a fatigue marker ('I'm buggered'), and an affectionate term ('you cheeky little bugger') with little or no sexual reference."
+      }
+    ]
+  },
+  "upfront": {
+    "one_liner": "Britain's most useful mild swear: a word once used to hang men for sodomy, now a shrug for a dropped mug, a knackered afternoon, or an affectionate jab at a mate.",
+    "plain_english": "Ask a British speaker to describe a bad afternoon and 'bugger' will turn up in the first sentence. The car won't start, the tea is cold, the grandchildren have pinched the last biscuit: 'Oh, bugger.' Nobody in a Leeds bus shelter or a Bristol kitchen pictures anything sexual. The word has become a verbal shrug, a lightly grumbling release valve that sits comfortably beside 'bloody' in the same breath.\n\nThe same word can also warm up a room. Say 'you cheeky little bugger' with a grin across the pub table and it lands as affection, a fond roast for someone who has just got away with something. Yet the older, harsher core is never far away, and the word's soft modern feel is built on a history of real legal violence that British speakers rarely think about while they use it."
+  },
+  "senses": [
+    {
+      "sense_id": "s1",
+      "pos": "interjection",
+      "register_tags": [
+        "exclamatory_awe_or_pain",
+        "dismissive_apathy"
+      ],
+      "definition": "Mild exclamation of frustration, dismay, or resignation at a minor setback or piece of bad luck.",
+      "examples": [
+        {
+          "text": "Oh, bugger, I've left my keys in the car again.",
+          "romanization": null,
+          "english_gloss": null,
+          "tone_note": "A sigh-like release with a falling pitch; a mild, unthreatening complaint to oneself rather than a hit at anyone."
+        }
+      ]
+    },
+    {
+      "sense_id": "s2",
+      "pos": "adjective",
+      "register_tags": [
+        "emphatic_intensifier",
+        "self_deprecating"
+      ],
+      "definition": "Exhausted, worn out, or ruined; used of a person who has run out of energy or of a broken object. Usually in the form 'buggered', from the verb 'bugger'.",
+      "examples": [
+        {
+          "text": "I've been up since five and I'm absolutely buggered.",
+          "romanization": null,
+          "english_gloss": null,
+          "tone_note": "Weary, self-pitying humour; the speaker is complaining about their own state, not offending anyone."
+        }
+      ]
+    },
+    {
+      "sense_id": "s3",
+      "pos": "noun",
+      "register_tags": [
+        "warm_affectionate",
+        "humorous",
+        "solidarity_banter"
+      ],
+      "definition": "Affectionate or teasing term for a person, especially a mischievous or cheeky one; often preceded by 'cheeky', 'little', or 'lucky'.",
+      "examples": [
+        {
+          "text": "Happy birthday, you lucky old bugger.",
+          "romanization": null,
+          "english_gloss": null,
+          "tone_note": "Fond, grinning address between friends; the insult is entirely performative and the warmth is in the delivery."
+        }
+      ]
+    },
+    {
+      "sense_id": "s4",
+      "pos": "noun",
+      "register_tags": [
+        "hostile"
+      ],
+      "definition": "A troublesome, irritating, or unpleasant person or thing; mildly pejorative when used without affection.",
+      "examples": [
+        {
+          "text": "That bugger from the council has cancelled the bin collection again.",
+          "romanization": null,
+          "english_gloss": null,
+          "tone_note": "Peevish, resentful complaint about an official or nuisance; no physical threat is implied, though it signals annoyance clearly."
+        }
+      ]
+    },
+    {
+      "sense_id": "s5",
+      "pos": "verb",
+      "register_tags": [
+        "literal",
+        "historical_archaic"
+      ],
+      "definition": "To commit buggery; in older legal and literary usage, to sodomise. Now largely confined to legal history and to the rare deliberate revival of an old sense.",
+      "examples": [
+        {
+          "text": "If thou bugger with thy neighbour's beast, the assize will hang thee at Tyburn.",
+          "romanization": null,
+          "english_gloss": null,
+          "tone_note": "Early modern statutory warning reflecting the capital-felony force of the 1533 Act."
+        }
+      ]
+    }
+  ],
+  "social_life_and_register": "Few British mild swears travel so easily between generations and social classes. A grandmother can say 'oh, bugger' over a spilt pot of jam and a barrister can mutter it over a failed printer without either sounding crude. Its register is set by stress and setting more than by vocabulary: a flat, rueful 'bugger' is a shrug, a stretched 'buuugger' is a mock-wail, and a clipped 'bugger off' is a rude dismissal. In formal settings, especially with children, in church, or in front of a headteacher, many speakers swerve to 'bother', 'blast', or 'dash' instead.\n\nRegionally the word is most at home in Northern England, the Midlands, and parts of Australia, where it operates as a casual, almost default mild swear. In Scotland and Ireland, close cousins are common too, though local preferences vary. The word's tone shifts quickly with the relationship between speakers, and the same syllables can wound or delight depending on whether the speaker is a close friend, a stranger, or an authority figure.",
+  "harm_and_marginalization": {
+    "mechanism_of_harm": "Medieval 'bougre' worked by attaching a foreign ethnonym to a heretical or sexually deviant identity, collapsing national origin, religious dissent, and sexual practice into a single insult. The word thus stigmatised a whole group of people as morally and sexually corrupt, and its later use as a term for sodomy confirmed that association in legal and everyday language.",
+    "historical_and_institutional_use": "The 1533 Buggery Act made the offence a capital felony in England, and the term was used in courts, parish records, and moral tracts to describe men accused of same-sex intimacy. Prosecutions carried the death penalty for much of the early modern period and continued under later statutes until the 1861 Offences against the Person Act reduced penalties and, in 1885 and 1967, further legislation narrowed and eventually decriminalised male homosexual conduct. The word thus served as a legal label as well as an insult, and its lethal history is part of why the sexual sense now sits so uneasily in modern British speech.",
+    "contemporary_manifestations": "Today the sexual sense is rarely used in ordinary conversation, but it is not entirely dead. Deliberate use in homophobic taunts or in the context of historic prosecutions can still carry that older charge, and speakers aware of the word's past may hear the sexual meaning even when none is intended. The bleached modern uses are clearly distinct, yet the older associations remain a reason some speakers avoid the word in front of gay colleagues or in formal settings."
+  },
+  "field_guide": {
+    "how_to_pull_it_off": "Keep it rueful and light: a dropped mug, a missed bus, a wet Tuesday, all met with an unbothered 'oh, bugger.' With friends, 'you cheeky little bugger' works best with a grin, a shoulder nudge, and a fond tone. Use 'buggered' for your own exhaustion rather than someone else's.",
+    "how_to_get_punched": "Do not aim 'bugger off' or 'you bugger' at a stranger, a colleague who is not a friend, or anyone whose sexuality is a live issue. In a homophobic context, or when a gay person is clearly the target, the older sexual sense will be heard and the reaction can be serious.",
+    "emergency_swerve": "'B—other!'"
+  },
+  "etymology_and_history": {
+    "earliest_attestation": "c. 1340 in Middle English ('bougre', heretic, in Dan Michel's 'Ayenbite of Inwyt') from Old French 'bougre' < Medieval Latin 'Bulgarus'; statutory sodomy sense codified in the 1533 Buggery Act.",
+    "story": "The word descends from Medieval Latin 'Bulgarus', literally 'a Bulgarian'. Bulgaria was associated in western European sources with the Bogomil dualist heresy, and the name was extended to Cathar and Albigensian heretics in France. In Old French 'bougre' thus meant 'heretic' before it took on the connotation of sexual deviance, through the medieval accusation that heretics practised sexual perversions. The sexual sense is attested in Latin sources before the heresy label became standard in French, so the heresy-to-sodomy pathway is a reconstruction rather than a documented sequence, and the surviving texts do not settle which sense came first in practice.\n\nIn English the sexual sense became entrenched with the 1533 Buggery Act, whose statutory language drew on the older continental terminology. Over the following centuries 'bugger' and 'buggery' were used in legal, moral, and clinical contexts to describe same-sex acts and, in some legal usage, bestiality. The popular claims that the word derives from a named English king or from a nineteenth-century arbitrator are false; the word's history is continental and medieval. A famous twentieth-century royal apocrypha holds that King George V's dying words in January 1936—when promised he would soon recuperate again at Bognor Regis—were 'Bugger Bognor!', though his physician Lord Dawson's diary makes the anecdote doubtful.\n\nAs the sexual sense faded in ordinary speech through the nineteenth and twentieth centuries, the word drifted into mild oath use. By the early twentieth century it appeared in military slang and the speech of the working classes; by the later twentieth century it was common across British and Australian speech as a near-default mild exclamation. The shift from a capital legal term to a mild British shrug is one of the most dramatic bleachings in the English lexicon."
+  },
+  "expressions_and_innovations": [
+    {
+      "expression": "bugger all",
+      "romanization": null,
+      "literal_gloss": null,
+      "kind": "idiom",
+      "meaning_and_craft": "Nothing at all; used for absence or zero quantity in British and Australian speech ('I've got bugger all to do this weekend')."
+    },
+    {
+      "expression": "bugger about / bugger around",
+      "romanization": null,
+      "literal_gloss": null,
+      "kind": "idiom",
+      "meaning_and_craft": "To mess about or waste time, often with an implication of inefficiency ('stop buggering about and get on with it')."
+    },
+    {
+      "expression": "bugger it",
+      "romanization": null,
+      "literal_gloss": null,
+      "kind": "idiom",
+      "meaning_and_craft": "A resigned or defiant verdict on a plan gone wrong ('bugger it, we'll get a takeaway'). Often delivered with a shrug, it marks a decision to abandon the original plan."
+    },
+    {
+      "expression": "bugger off",
+      "romanization": null,
+      "literal_gloss": null,
+      "kind": "idiom",
+      "meaning_and_craft": "Go away; a blunt imperative dismissal ('bugger off, I'm busy'). Lighter than its full sexual origin suggests, but still rude and not for use with strangers or authority figures."
+    }
+  ],
+  "grammar_and_pronunciation": {
+    "parts_of_speech": [
+      "noun",
+      "verb",
+      "adjective",
+      "interjection"
+    ],
+    "grammar_notes": "The verb inflects regularly ('bugger, buggers, buggered, buggering'). The past participle 'buggered' is used adjectivally for exhaustion or ruin. Phrasal uses ('bugger off', 'bugger about') and quantifier uses ('bugger all') are idiomatic and do not fully follow the verb's literal meaning. The vocative use with 'you' or as a stand-alone noun is common, especially with modifiers such as 'cheeky', 'lucky', or 'little'.",
+    "pronunciations": [
+      {
+        "region": "Northern England (en-GB-north)",
+        "ipa": "/ˈbʊɡə/",
+        "say_it": "bug-uh (vowel as in 'put' or 'book', final syllable reduced; rhymes with 'sugar' in many accents, never with 'booger')",
+        "prosody_note": "The stressed first syllable is short and clipped; the final vowel is often a weak schwa-like sound."
+      },
+      {
+        "region": "Standard Southern British (en-GB)",
+        "ipa": "/ˈbʌɡə/",
+        "say_it": "bugg-uh (vowel as in 'cup' or 'strut'; final syllable reduced)",
+        "prosody_note": "A fuller vowel in the first syllable is typical of Received Pronunciation and many Southern accents, with a softer final vowel."
+      }
+    ]
+  },
+  "regional_notes": [
+    {
+      "bcp47": "en-GB-north",
+      "note": "Widely used as an everyday mild exclamation and affectionate term, with the reduced form 'bugga' common in dialogue and informal speech."
+    },
+    {
+      "bcp47": "en-AU",
+      "note": "Enjoys a similarly broad mild usage, including in fixed phrases like 'poor bugger' (an unlucky person) and 'bugger me'."
+    }
+  ],
+  "cross_linguistic_cousins": [
+    {
+      "bcp47": "fr",
+      "target_entry_id": null,
+      "term": "bougre",
+      "romanization": null,
+      "literal_gloss": "heretic; sodomite; later a rough term for a fellow",
+      "contrast_note": "The direct ancestor of English 'bugger' followed a parallel path: a heresy label that became a sexual insult and later a mild colloquial term for a man or a nuisance."
+    },
+    {
+      "bcp47": "de",
+      "target_entry_id": null,
+      "term": "verdammt",
+      "romanization": null,
+      "literal_gloss": "damned",
+      "contrast_note": "A close functional match for the mild exclamatory use of 'bugger', covering frustration and dismay without any sexual or ethnic baggage."
+    },
+    {
+      "bcp47": "ru",
+      "target_entry_id": null,
+      "term": "хрен",
+      "romanization": "khren",
+      "literal_gloss": "horseradish",
+      "contrast_note": "A bleached mild oath that began as a taboo-adjacent noun for the penis and is now used as an exclamation and intensifier ('хрен его знает', 'I've no idea'), tracing the same euphemistic drift from sexual reference to general vexation."
+    },
+    {
+      "bcp47": "fr",
+      "target_entry_id": null,
+      "term": "con",
+      "romanization": null,
+      "literal_gloss": "cunt; idiot",
+      "contrast_note": "Parallel to 'bugger' as a pejorative for a foolish or irritating person, used with and without sexual reference; its range from insult to dismissive exclamation shows the same bleaching engine across a sexual root."
+    }
+  ],
+  "provenance": {
+    "methodology_version": "1.0",
+    "evidence_mode": "clean_room_parametric",
+    "pd_witness_ids": [],
+    "entry_revision": 3,
+    "created_at": "2026-12-07T03:52:21Z",
+    "updated_at": "2026-12-07T03:53:13Z",
+    "generation": {
+      "provider": "openrouter",
+      "model_id": "anthropic/claude-haiku-5.5",
+      "model_family": "anthropic",
+      "skill_id": "write-entry",
+      "skill_sha256": "4fcf293a1e55ced5",
+      "thinking_mode": "disabled",
+      "run_id": "nword-wave-2",
+      "usage": {
+        "input_tokens": 88615,
+        "cached_tokens": 74208,
+        "output_tokens": 18336,
+        "reasoning_tokens": 0
+      }
+    },
+    "audits": [
+      {
+        "stage": "deterministic_validator",
+        "model_id": "vulgartongue.validate/2.0",
+        "model_family": "deterministic",
+        "skill_sha256": null,
+        "verdict": "pass",
+        "usage": null,
+        "audited_at": "2026-12-07T03:52:21Z"
+      },
+      {
+        "stage": "cross_family_critic",
+        "model_id": "google/gemini-3.8-flash",
+        "model_family": "google",
+        "skill_sha256": "144f4efb4ce001da",
+        "verdict": "revise",
+        "usage": {
+          "input_tokens": 12400,
+          "cached_tokens": 8105,
+          "output_tokens": 663,
+          "reasoning_tokens": 0
+        },
+        "audited_at": "2026-12-07T03:52:28Z"
+      },
+      {
+        "stage": "deterministic_validator",
+        "model_id": "vulgartongue.validate/2.0",
+        "model_family": "deterministic",
+        "skill_sha256": null,
+        "verdict": "pass",
+        "usage": null,
+        "audited_at": "2026-12-07T03:52:45Z"
+      },
+      {
+        "stage": "cross_family_critic",
+        "model_id": "google/gemini-3.8-flash",
+        "model_family": "google",
+        "skill_sha256": "144f4efb4ce001da",
+        "verdict": "revise",
+        "usage": {
+          "input_tokens": 12398,
+          "cached_tokens": 8105,
+          "output_tokens": 823,
+          "reasoning_tokens": 0
+        },
+        "audited_at": "2026-12-07T03:52:53Z"
+      },
+      {
+        "stage": "deterministic_validator",
+        "model_id": "vulgartongue.validate/2.0",
+        "model_family": "deterministic",
+        "skill_sha256": null,
+        "verdict": "pass",
+        "usage": null,
+        "audited_at": "2026-12-07T03:53:13Z"
+      },
+      {
+        "stage": "cross_family_critic",
+        "model_id": "google/gemini-3.8-flash",
+        "model_family": "google",
+        "skill_sha256": "144f4efb4ce001da",
+        "verdict": "revise",
+        "usage": {
+          "input_tokens": 12762,
+          "cached_tokens": 8105,
+          "output_tokens": 708,
+          "reasoning_tokens": 0
+        },
+        "audited_at": "2026-12-07T03:53:22Z"
+      },
+      {
+        "stage": "cross_family_critic",
+        "model_id": "google/gemini-3.8-flash",
+        "model_family": "google",
+        "skill_sha256": "144f4efb4ce001da",
+        "verdict": "pass_with_notes",
+        "usage": {
+          "input_tokens": 12784,
+          "cached_tokens": 8105,
+          "output_tokens": 363,
+          "reasoning_tokens": 0
+        },
+        "audited_at": "2026-12-07T03:54:52Z"
+      }
+    ]
+  }
+}
