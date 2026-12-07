@@ -118,11 +118,13 @@ def cmd_promote(args: argparse.Namespace) -> int:
 def cmd_produce(args: argparse.Namespace) -> int:
     """End-to-end: draft -> validate -> cross-family audit -> up to N revisions -> promote."""
     run_id = args.run_id or f"prod-{uuid.uuid4().hex[:8]}"
-    est = estimate_cost_usd(args.provider, args.writer_model) + estimate_cost_usd(
-        args.provider, args.critic_model, 9800, 500
+    w_prov = args.writer_provider or args.provider
+    c_prov = args.critic_provider or args.provider
+    est = estimate_cost_usd(w_prov, args.writer_model) + estimate_cost_usd(
+        c_prov, args.critic_model, 9800, 500
     )
     print(
-        f"[cost-guard] End-to-end produce ({args.writer_model} + critic {args.critic_model}): "
+        f"[cost-guard] End-to-end produce ({w_prov}/{args.writer_model} + critic {c_prov}/{args.critic_model}): "
         f"est ~${est:.4f} (ceiling --max-usd=${args.max_usd:.2f})"
     )
     entry, _ = draft_entry(
@@ -131,7 +133,7 @@ def cmd_produce(args: argparse.Namespace) -> int:
         slug=args.slug,
         expected_tier=args.tier,
         context_hint=args.hint,
-        provider=args.provider,
+        provider=w_prov,
         model_id=args.writer_model,
         run_id=run_id,
         max_usd=args.max_usd,
@@ -145,7 +147,7 @@ def cmd_produce(args: argparse.Namespace) -> int:
     report: dict[str, Any] | None = None
     if not errs:
         report, _ = audit_entry_cross_family(
-            entry, provider=args.provider, critic_model_id=args.critic_model, run_id=run_id, max_usd=args.max_usd
+            entry, provider=c_prov, critic_model_id=args.critic_model, run_id=run_id, max_usd=args.max_usd
         )
         draft_path.write_text(json.dumps(entry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -160,7 +162,7 @@ def cmd_produce(args: argparse.Namespace) -> int:
             entry,
             validation_errors=errs,
             critic_report=report,
-            provider=args.provider,
+            provider=w_prov,
             model_id=args.writer_model,
             run_id=run_id,
             max_usd=args.max_usd,
@@ -170,7 +172,7 @@ def cmd_produce(args: argparse.Namespace) -> int:
         report = None
         if not errs:
             report, _ = audit_entry_cross_family(
-                entry, provider=args.provider, critic_model_id=args.critic_model, run_id=run_id, max_usd=args.max_usd
+                entry, provider=c_prov, critic_model_id=args.critic_model, run_id=run_id, max_usd=args.max_usd
             )
             draft_path.write_text(json.dumps(entry, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
@@ -242,6 +244,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_pd.add_argument("--tier", choices=["open", "contextual_reclaimed", "gated_slur"], default="open")
     p_pd.add_argument("--hint", default=None)
     p_pd.add_argument("--provider", choices=["openrouter", "openai_compat", "anthropic", "gemini", "opencode"], default="openrouter")
+    p_pd.add_argument("--writer-provider", choices=["openrouter", "openai_compat", "anthropic", "gemini", "opencode"], default=None)
+    p_pd.add_argument("--critic-provider", choices=["openrouter", "openai_compat", "anthropic", "gemini", "opencode"], default=None)
     p_pd.add_argument("--writer-model", default="anthropic/claude-haiku-5.5")
     p_pd.add_argument("--critic-model", default="google/gemini-3.8-flash")
     p_pd.add_argument("--max-usd", type=float, required=True)
