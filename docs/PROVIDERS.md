@@ -1,6 +1,8 @@
 # Native API, Caching & Reasoning-Token Configuration Guide (`v2026`)
 
-Configured in [`src/vulgartongue/providers.py`](../src/vulgartongue/providers.py) directly from Anthropic's `platform.claude.com/llms.txt` (`anthropic-version: 2026-10-21`), Google's `aistudio.google.com/llms.txt` (`Interactions API v1beta`, `Api-Revision: 2026-05-20`), OpenRouter prompt-caching specs, and DeepSeek V3.2/V4 docs.
+Configured in [`src/vulgartongue/providers.py`](../src/vulgartongue/providers.py) from the canonical upstream LLM documentation feeds (read these in full before modifying batch, caching, structured-output, or effort/thinking pipelines):
+- **Google Gemini:** `https://aistudio.google.com/llms.txt` (and Gemini Docs MCP `gemini_search_docs` / `gemini_get_doc` when installed)
+- **Anthropic Claude:** `https://platform.claude.com/llms-full.txt` (`anthropic-version: 2026-10-21`)
 
 ---
 
