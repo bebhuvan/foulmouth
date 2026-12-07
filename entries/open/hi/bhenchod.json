@@ -1,0 +1,295 @@
+{
+  "schema_version": "2.1.0",
+  "id": "hi:bhenchod",
+  "license": "CC0-1.0",
+  "headword": {
+    "lemma": "बहनचोद",
+    "bcp47": "hi",
+    "iso639_3": "hin",
+    "script": "Deva",
+    "romanization": "bahanchod (colloquial: bhenchod)",
+    "unit_type": "compound",
+    "lect_register": "street_colloquial",
+    "root_lemma_id": null,
+    "literal_gloss": "sister-fucker",
+    "orthographic_variants": [
+      {
+        "form": "भेनचोद",
+        "script": "Deva",
+        "romanization": "bhenchod",
+        "note": "Colloquial spelling matching North Indian vowel coalescence ('bahan-' -> 'bhen-')."
+      },
+      {
+        "form": "भेनचो",
+        "script": "Deva",
+        "romanization": "bhencho",
+        "note": "Apocopated exclamatory form dropping final dental '-d'—almost always signals amazement or banter rather than targeted abuse."
+      },
+      {
+        "form": "بہنچود",
+        "script": "Arab",
+        "romanization": "bahanchod / bhenchod",
+        "note": "Perso-Arabic (Nastaliq) spelling across the shared spoken Hindustani-Urdu continuum."
+      },
+      {
+        "form": "BC / बीसी",
+        "script": "Latn",
+        "romanization": "bīsī",
+        "note": "Ubiquitous two-letter spoken and texted initialism across urban India."
+      }
+    ]
+  },
+  "classification": {
+    "primary_category": "obscenity",
+    "categories": [
+      "obscenity",
+      "affectionate_profanity",
+      "intensifier_and_expletive",
+      "minced_oath_and_euphemism"
+    ],
+    "taboo_domains": [
+      "kinship_and_honor",
+      "sex_and_genitalia"
+    ],
+    "formation_mechanisms": [
+      "compounding",
+      "clipping_or_apocope",
+      "initialism_acronym",
+      "phonetic_mincing",
+      "bleaching",
+      "semantic_inversion"
+    ],
+    "polarity_profile": "bipolar_intimacy_dependent",
+    "directionality": [
+      "second_person_targeted",
+      "third_person_referential",
+      "non_directed_exclamatory",
+      "discourse_filler"
+    ],
+    "in_group_constraint": "peer_intimacy_required",
+    "vitality": "active_ubiquitous",
+    "taboo_score": 4
+  },
+  "safety": {
+    "access_tier": "open",
+    "reclamation_status": "not_applicable"
+  },
+  "upfront": {
+    "one_liner": "North India's heavyweight kinship curse—fighting words in a highway brawl with a stranger, yet effortlessly flipped into a comma, a boundary roar, and a bear-hug greeting among close friends.",
+    "plain_english": "Translate 'बहनचोद' morpheme for morpheme—'sister-fucker'—and an outsider expects bloodshed every time it leaves someone's mouth. Hurl it cold-eyed at a stranger at a Gurgaon toll plaza and you may very well get a tire iron through your windshield.\n\nYet sit twenty minutes at a late-night chai stall in Delhi, an engineering hostel in Kanpur, or in front of a television whenever India takes a crucial wicket, and you hear an altogether different creature. Stretched out with a grin and a dropped final consonant—'अरे भेनचो!' ('arey bhencho!')—nobody in the room pictures anyone's sister. It means 'no way!', 'what a shot!', 'get over here you glorious idiot!', or simply 'the power went out again'."
+  },
+  "senses": [
+    {
+      "sense_id": "s1",
+      "pos": "interjection / discourse particle",
+      "register_tags": [
+        "exclamatory_awe_or_pain",
+        "emphatic_intensifier"
+      ],
+      "definition": "Bleached exclamation of amazement, triumph, shock, or everyday exasperation aimed at the universe rather than a person.",
+      "examples": [
+        {
+          "text": "भेनचो, क्या छक्का मारा है!",
+          "romanization": "Bhencho, kyā chakkā mārā hai!",
+          "english_gloss": "Holy shit, what an unbelievable six he just hit!",
+          "tone_note": "Dropping final '-d' ('bhencho') acts as a live acoustic switch signaling pure awe."
+        },
+        {
+          "text": "सुबह से लाइट गई हुई है यार, बीसी दिमाग़ ख़राब हो गया।",
+          "romanization": "Subah se lāiṭ gaī huī hai yār, bīsī dimāġ ḵẖarāb ho gayā.",
+          "english_gloss": "The power's been out since morning, mate—my head's completely fried.",
+          "tone_note": "Initialism 'बीसी' ('bīsī') vents frustration in casual mixed company."
+        }
+      ]
+    },
+    {
+      "sense_id": "s2",
+      "pos": "vocative noun",
+      "register_tags": [
+        "solidarity_banter",
+        "warm_affectionate"
+      ],
+      "definition": "Rowdy, affectionate form of address among tight-knit North Indian peers where formal politeness would sound cold or distant.",
+      "examples": [
+        {
+          "text": "और भेनचोद! कहाँ गायब था इतने दिनों से?",
+          "romanization": "Aur bhenchod! Kahā̃ ġāyab thā itne dinō̃ se?",
+          "english_gloss": "Well look at this bastard! Where on earth have you been hiding all these days?",
+          "tone_note": "Delivered with open arms and a slap on the shoulder; polite 'आप' ('āp') here would signal an argument."
+        }
+      ]
+    },
+    {
+      "sense_id": "s3",
+      "pos": "noun / epithet",
+      "register_tags": [
+        "hostile"
+      ],
+      "definition": "Severe personal insult attacking family honor and inviting immediate confrontation when directed at a stranger or rival.",
+      "examples": [
+        {
+          "text": "अंधा है क्या बहनचोद? देख के चला!",
+          "romanization": "Andhā hai kyā bahanchod? Dekh ke chalā!",
+          "english_gloss": "Are you blind, motherfucker? Watch where you're driving!",
+          "tone_note": "Crisp articulation of the full dental close aimed straight at an unfamiliar driver restores full taboo force."
+        }
+      ]
+    }
+  ],
+  "social_life_and_register": "Few words illustrate South Asian code-switching more sharply. Because literal kinship oaths strike at household honor ('izzat'), uttering 'bhenchod' within earshot of parents, elders, or formal colleagues remains unthinkable—triggering comical mid-syllable emergency swerves the instant an uncle walks through the door. Step outside into Delhi street banter ('Dilli ki boli'), locker rooms, or televised cricket pitches—where mute stump-camera close-ups turned Indian captains celebrating wickets into national lip-reading theatre—and the word sheds every trace of literal anatomy.",
+  "etymology_and_history": {
+    "earliest_attestation": "Modern Indo-Aryan compound uniting 'बहन' (bahin/bahan < Sanskrit 'bhaginī', sister) + '-चोद' (-chod, agentive stem of 'चोदना' chodnā < Prakrit/Sanskrit root 'cud-', to impel, drive, or thrust forward); documented across 18th–19th-century Hindustani and Anglo-Indian military glossaries.",
+    "story": "Built on the exact mechanical metaphor as English 'fuck': Sanskrit 'bhaginī' ('sister', literally 'fortunate woman / sharer in household fortune') compounded with the causative root 'cud-' ('to drive, push, thrust'). Sociolinguistically, it anchors the South Asian wing of the great Eurasian kinship-swearing belt alongside 'मादरचोद' ('mādarchod'), Russian 'ёб твою мать', Levantine Arabic 'kuss ukhtak', and Mandarin '肏你妈'.\n\nColonial British observers were perpetually baffled by the gap between its terrifying literal gloss and its breezy street frequency. Yule and Burnell's 1886 'Hobson-Jobson' (under 'Bahinchūt / Banchoot') noted how constantly it rang through bazaars and cantonments—and how British privates absorbed it by ear and mangled the unfamiliar dental stop into Anglo-Indian barracks slang 'banchoot' or 'barnshoot', treating it as a generic synonym for 'damned rascal'."
+  },
+  "expressions_and_innovations": [
+    {
+      "expression": "भैंस की आँख! (bhains kī ā̃kh!)",
+      "romanization": "bhains kī ā̃kh",
+      "literal_gloss": "Eye of a water buffalo!",
+      "kind": "minced_swerve",
+      "meaning_and_craft": "Classic North Indian emergency brake when a parent or teacher materializes mid-curse: launches the exact breathy 'bh-' wind-up and nasal vowel, then swerves harmlessly onto bewildered livestock (alongside cousin 'भैंस की टाँग', buffalo's leg)."
+    },
+    {
+      "expression": "Ben Stokes!",
+      "romanization": null,
+      "literal_gloss": "Name of England cricketer Ben Stokes",
+      "kind": "wordplay_or_pun",
+      "meaning_and_craft": "Nationwide Indian cricket and internet gag born from lip-reading Virat Kohli roaring after boundaries on mute broadcast cameras—matching the mouth-shape of 'bhenchod' syllable for syllable."
+    }
+  ],
+  "grammar_and_pronunciation": {
+    "parts_of_speech": [
+      "noun (vocative & epithet)",
+      "interjection",
+      "discourse particle ('BC')"
+    ],
+    "grammar_notes": "Remains morphologically a compound noun/particle rather than conjugating as a verb, yet floats freely into clause boundaries. Final dental stop deletion ('bhenchod' -> 'bhencho') serves as a pragmatic switch from person-directed vocative to clause-level exclamation.",
+    "pronunciations": [
+      {
+        "region": "Delhi / NCR & Western UP (hi-IN)",
+        "ipa": "/bʱɛːntʃoːd̪/",
+        "say_it": "bhen-chohd (breathy 'bh' + nasalized 'eh' + dental 'd' with tongue against upper teeth; 'bhen-choh' in exclamation)",
+        "prosody_note": "Contracts disyllabic 'bahan-' into a single punchy syllable."
+      },
+      {
+        "region": "Careful Eastern Hindi (hi-IN)",
+        "ipa": "/bəɦəntʃoːd̪/",
+        "say_it": "buh-hun-chohd",
+        "prosody_note": "Slower, uncontracted stem sounds heavier and more deliberate."
+      }
+    ]
+  },
+  "regional_notes": [
+    {
+      "bcp47": "ur-PK",
+      "note": "In Lahore and Punjabi-inflected Pakistani Urdu, cognate 'painchod / penchod' (/pɛ̀ːɳtʃoːd̪/, from Punjabi 'ਭੈਣ' bhaiṇ, devoicing breathy 'bh-' into low-rising tone 'p-' with retroflex /ɳ/) carries the exact same dual life between road rage and warm banter."
+    },
+    {
+      "bcp47": "hi-IN-x-mumbai",
+      "note": "Widely used in Mumbai alongside Marathi-inflected Bambaiya staples like 'chūtiyā' and 'lavḍe'."
+    }
+  ],
+  "cross_linguistic_cousins": [
+    {
+      "bcp47": "en-US",
+      "target_entry_id": null,
+      "term": "motherfucker",
+      "romanization": null,
+      "literal_gloss": "one who copulates with (one's) mother",
+      "contrast_note": "Closest pragmatic twin in polarity elasticity ('one bad motherfucker'), though Hindi splits mother ('mādarchod', markedly harsher) from sister ('bhenchod', far lighter among peers)."
+    },
+    {
+      "bcp47": "ar-LB",
+      "target_entry_id": null,
+      "term": "كس أختك / أخو الشرموطة",
+      "romanization": "kuss ukhtak / akhu sh-sharmūṭa",
+      "literal_gloss": "your sister's vulva / brother of the whore",
+      "contrast_note": "Levantine Arabic taps the identical sister/kinship node and performs the same polarity flip: 'akhu sh-sharmūṭa' routinely praises spectacular food, music, or skill."
+    },
+    {
+      "bcp47": "zh-CN",
+      "target_entry_id": null,
+      "term": "他妈的",
+      "romanization": "tā mā de",
+      "literal_gloss": "his mother's",
+      "contrast_note": "Parallel bleaching of a kinship curse into an everyday adverbial intensifier ('真是他妈的好!' = 'damn good!')."
+    }
+  ],
+  "provenance": {
+    "methodology_version": "1.0",
+    "evidence_mode": "human_editorial",
+    "pd_witness_ids": [],
+    "entry_revision": 2,
+    "created_at": "2026-12-07T01:47:00Z",
+    "updated_at": "2026-12-07T02:09:00Z",
+    "generation": {
+      "provider": "editorial",
+      "model_id": "gold-exemplar-v2",
+      "model_family": "human",
+      "skill_id": "write-entry",
+      "skill_sha256": "bootstrap-exemplar",
+      "thinking_mode": "not_applicable",
+      "run_id": null,
+      "usage": {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    "audits": [
+      {
+        "stage": "human_signoff",
+        "model_id": "lexicography-auditor-pass-1",
+        "model_family": "google",
+        "skill_sha256": "bootstrap-audit",
+        "verdict": "pass",
+        "usage": null,
+        "audited_at": "2026-12-07T02:09:00Z"
+      }
+    ]
+  },
+  "extensions": {
+    "x-exemplar": {
+      "tier": "open",
+      "role": "gold_standard_multilingual_kinship_swear"
+    }
+  },
+  "field_guide": {
+    "how_to_pull_it_off": "Drop the final '-d' ('अरे भेनचो!' / 'arey bhencho!'), keep your shoulders loose, and save it strictly for lifelong mates who already roast your haircut—or shout it at the television when a bowler uproots middle stump.",
+    "how_to_get_punched": "Pronounce that crisp final dental '-d' at a stranger on a Delhi ring road, an auto-rickshaw driver, a colleague you met last Tuesday, or anywhere within three zip codes of someone's parents. Foreigners trying it out on a cabbie learn Hindustani anatomy fast.",
+    "emergency_swerve": "'भैं—स की आँख!' ('bhains kī ā̃kh!' — 'buffalo's eye!'), 'भैं—स की टाँग!' ('buffalo's leg!'), or cricket-twitter favourite 'Ben Stokes!'"
+  },
+  "escalation_ladder": [
+    {
+      "rung": 1,
+      "expression": "अरे यार! (arey yār!)",
+      "romanization": "arey yār!",
+      "vibe": "Mild sigh when the lift skips your floor"
+    },
+    {
+      "rung": 2,
+      "expression": "भैंस की आँख!",
+      "romanization": "bhains kī ā̃kh!",
+      "vibe": "Father-in-law just walked into the hallway mid-syllable"
+    },
+    {
+      "rung": 3,
+      "expression": "बीसी (BC)",
+      "romanization": "bīsī",
+      "vibe": "Excel froze before Ctrl+S"
+    },
+    {
+      "rung": 4,
+      "expression": "अरे भेनचो!",
+      "romanization": "arey bhencho!",
+      "vibe": "Last-ball six over extra cover"
+    },
+    {
+      "rung": 5,
+      "expression": "बहनचोद! (full stop, hard stare)",
+      "romanization": "bahanchod!",
+      "vibe": "Fender-bender at Mahipalpur flyover; roll your window up"
+    }
+  ]
+}

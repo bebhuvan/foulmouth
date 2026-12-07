@@ -1,0 +1,294 @@
+{
+  "schema_version": "2.1.0",
+  "id": "es-AR:boludo",
+  "license": "CC0-1.0",
+  "headword": {
+    "lemma": "boludo",
+    "bcp47": "es-AR",
+    "iso639_3": "spa",
+    "script": "Latn",
+    "romanization": null,
+    "unit_type": "simplex_word",
+    "lect_register": "street_colloquial",
+    "root_lemma_id": null,
+    "literal_gloss": "one with swollen testicles; a lump-headed, dull, or clumsy person",
+    "orthographic_variants": [
+      {
+        "form": "boluda",
+        "script": "Latn",
+        "romanization": null,
+        "note": "Feminine and gender-neutral-leaning counterpart; the masculine form is commonly used regardless of the addressee's gender in casual speech."
+      },
+      {
+        "form": "boludito / boludita",
+        "script": "Latn",
+        "romanization": null,
+        "note": "Diminutive that softens the insult into tender teasing, frequent among close friends and family."
+      },
+      {
+        "form": "bolu",
+        "script": "Latn",
+        "romanization": null,
+        "note": "Clipped colloquial shortening, common in fast, familiar exchanges."
+      }
+    ]
+  },
+  "classification": {
+    "primary_category": "slang",
+    "categories": [
+      "slang",
+      "affectionate_profanity",
+      "creative_insult_and_roast",
+      "vulgarity"
+    ],
+    "taboo_domains": [
+      "scatology_and_body",
+      "intellect_and_folly"
+    ],
+    "formation_mechanisms": [
+      "affixation_derivation",
+      "semantic_inversion",
+      "bleaching"
+    ],
+    "polarity_profile": "bipolar_intimacy_dependent",
+    "directionality": [
+      "second_person_targeted",
+      "third_person_referential",
+      "non_directed_exclamatory",
+      "discourse_filler"
+    ],
+    "in_group_constraint": "peer_intimacy_required",
+    "vitality": "active_ubiquitous",
+    "taboo_score": 3
+  },
+  "safety": {
+    "access_tier": "open",
+    "reclamation_status": "not_applicable"
+  },
+  "upfront": {
+    "one_liner": "Rioplatense's go-to word for 'dude' or 'idiot,' flipping from brotherly teasing to genuine insult on the strength of a single intonation shift.",
+    "plain_english": "In Buenos Aires and Montevideo, friendship has an audible thermometer: if someone passes you the mate gourd with 'tomá, boludo', you are family; if they switch to 'señor' or your full name, start apologizing. Among Porteño friends, it is the default opener, closer, and comma.\n\nSnap those exact three syllables at a taxi driver who just clipped your mirror—'¡qué hacés, boludo!'—and the warmth vanishes on the spot. Context, an eyebrow, and a half-second of silence decide whether you just hugged someone or picked a fight."
+  },
+  "senses": [
+    {
+      "sense_id": "s1",
+      "pos": "noun / vocative",
+      "register_tags": [
+        "warm_affectionate",
+        "solidarity_banter"
+      ],
+      "definition": "Affectionate form of address among friends, roughly equivalent to 'mate,' 'buddy,' or 'dude,' used to greet, tease, or express camaraderie.",
+      "examples": [
+        {
+          "text": "¡Boludo! ¿Cuándo llegaste? Pensé que ibas a faltar.",
+          "romanization": null,
+          "english_gloss": "Mate! When did you get here? I thought you were going to skip it.",
+          "tone_note": "Delivered with a grin and a slap on the shoulder; the word is a greeting, not an accusation."
+        }
+      ]
+    },
+    {
+      "sense_id": "s2",
+      "pos": "noun / adjective",
+      "register_tags": [
+        "humorous",
+        "self_deprecating"
+      ],
+      "definition": "Dim, clumsy, or silly person; used playfully for someone who has made a harmless blunder.",
+      "examples": [
+        {
+          "text": "Se me cayó el celular en el agua, qué boludo soy.",
+          "romanization": null,
+          "english_gloss": "I dropped my phone in the water, what an idiot I am.",
+          "tone_note": "Self-directed and rueful; the speaker laughs at their own mistake."
+        }
+      ]
+    },
+    {
+      "sense_id": "s3",
+      "pos": "noun / adjective",
+      "register_tags": [
+        "hostile"
+      ],
+      "definition": "Direct insult meaning 'fool' or 'jerk,' aimed at someone whose behavior is foolish or inconsiderate.",
+      "examples": [
+        {
+          "text": "No seas boludo, ¿cómo vas a manejar así?",
+          "romanization": null,
+          "english_gloss": "Don't be a fool, how are you going to drive like that?",
+          "tone_note": "Sharp, frustrated, and unmistakably critical; the same word now stings where before it teased."
+        }
+      ]
+    }
+  ],
+  "social_life_and_register": "Status symmetry governs every syllable. Between generationally matched Porteños or Uruguayans, leaving 'boludo' out of a long catch-up can actually sound stiff or chilly; aimed upward at a police officer, an elderly stranger, or a waiter who doesn't know you, it crosses straight into insolence. Notice too how it pairs with its heavier sibling 'pelotudo' (from 'pelota', ball): both grew from the exact same anatomical joke, yet 'boludo' softened into a national term of endearment while 'pelotudo' kept much more of its bite. Even in mixed-gender groups, women in Buenos Aires routinely toss unmarked 'boludo' as a sentence particle alongside 'boluda'.",
+  "etymology_and_history": {
+    "earliest_attestation": "Documented in Rioplatense usage by the late nineteenth and early twentieth centuries, with broader lexicographical recognition in Argentine and Uruguayan dictionaries of the early to mid twentieth century.",
+    "story": "Built plainly from 'bola' (colloquial Spanish for testicle) plus the augmentative suffix '-udo'—literally a man weighed down into sluggishness by oversized testicles, closely parallel to Italian 'coglione' and Rioplatense twin 'pelotudo' (from 'pelota').\n\nEvery Argentine schoolyard passes down a much nobler folk etymology: that during the nineteenth-century wars of independence, gaucho militias stood in three ranks—'pelotudos' up front hurling stone 'pelotas', 'lanceros' in the middle with lances, and 'boludos' in the safer rear swinging three-ball 'boleadoras', hence 'don't be a boludo' meant 'don't get yourself killed in the front rank'. Charming patriotic lore, zero archival truth: nineteenth-century military rosters record no such units, and the anatomical suffix series ('boludo', 'pelotudo', 'conchudo', 'cornudo') is standard Romance body-part morphology."
+  },
+  "expressions_and_innovations": [
+    {
+      "expression": "No seas boludo",
+      "romanization": null,
+      "literal_gloss": "Don't be a fool",
+      "kind": "idiom",
+      "meaning_and_craft": "A mild admonition that signals disapproval without escalating to a full insult; the reflexive 'no seas' frame makes it a correction of behavior rather than a personal attack."
+    },
+    {
+      "expression": "Boludez",
+      "romanization": null,
+      "literal_gloss": "foolishness, nonsense",
+      "kind": "subcultural_coinage",
+      "meaning_and_craft": "Abstract noun derived from the root, used to describe a silly act or a pointless argument; it extends the insult into a general judgment of a situation."
+    },
+    {
+      "expression": "Boludo de la vida",
+      "romanization": null,
+      "literal_gloss": "fool of life",
+      "kind": "compound_curse",
+      "meaning_and_craft": "Intensified form expressing exasperated affection or strong disapproval, depending on the tone; the phrase stacks a generic existential frame onto the core insult."
+    }
+  ],
+  "grammar_and_pronunciation": {
+    "parts_of_speech": [
+      "noun",
+      "adjective",
+      "vocative"
+    ],
+    "grammar_notes": "Inflects for gender and number like most Spanish -o nouns and adjectives ('boludo/boluda,' 'boludos/boludas'), though the masculine plural is commonly used for mixed groups. Frequently appears as a vocative at the beginning or end of a clause and can be inserted mid-sentence as a filler. The diminutive 'boludito' shifts the register toward tender teasing.",
+    "pronunciations": [
+      {
+        "region": "Buenos Aires & Montevideo (es-AR, es-UY)",
+        "ipa": "/boˈluðo/",
+        "say_it": "bo-LOO-do (stress on the second syllable; intervocalic 'd' softens toward English 'th' in 'this')",
+        "prosody_note": "Stretched stressed vowel ('boluuudo') signals affection or disbelief; clipped vowel signals rebuke."
+      }
+    ]
+  },
+  "regional_notes": [
+    {
+      "bcp47": "es-UY",
+      "note": "Used with near-identical frequency and meaning in Uruguay, sharing the same affectionate and insulting range."
+    },
+    {
+      "bcp47": "es-ES",
+      "note": "Rare in peninsular Spanish, where 'gilipollas' and 'imbécil' fill the equivalent insulting slot; 'boludo' is recognized as a regional Rioplatense term but is not part of everyday Castilian speech."
+    }
+  ],
+  "cross_linguistic_cousins": [
+    {
+      "bcp47": "es-ES",
+      "target_entry_id": null,
+      "term": "gilipollas",
+      "romanization": null,
+      "literal_gloss": "one with a swollen penis or testicle-like mollusc (contested etymology)",
+      "contrast_note": "Carries a similarly harsh insult profile in Peninsular Spanish but lacks the affectionate vocative use that 'boludo' has among Rioplatense friends."
+    },
+    {
+      "bcp47": "en-US",
+      "target_entry_id": null,
+      "term": "dude",
+      "romanization": null,
+      "literal_gloss": "a man, a fellow",
+      "contrast_note": "Shares the vocative, friendly-filler function of 'boludo,' but lacks any insult sense in its standard use, so the polarity flip is much weaker."
+    },
+    {
+      "bcp47": "it-IT",
+      "target_entry_id": null,
+      "term": "coglione",
+      "romanization": null,
+      "literal_gloss": "testicle; a stupid person",
+      "contrast_note": "Mirrors the anatomical-to-insult pathway of 'boludo' closely, though Italian rarely extends it to a warm vocative among friends."
+    }
+  ],
+  "provenance": {
+    "methodology_version": "1.0",
+    "evidence_mode": "clean_room_parametric",
+    "pd_witness_ids": [],
+    "entry_revision": 1,
+    "created_at": "2026-12-07T02:25:35Z",
+    "updated_at": "2026-12-07T02:25:35Z",
+    "generation": {
+      "provider": "openrouter",
+      "model_id": "anthropic/claude-haiku-5.5",
+      "model_family": "anthropic",
+      "skill_id": "write-entry",
+      "skill_sha256": "310002dc5653382d",
+      "thinking_mode": "disabled",
+      "run_id": "bakeoff-20261207-022514",
+      "usage": {
+        "input_tokens": 20510,
+        "cached_tokens": 0,
+        "output_tokens": 4210,
+        "reasoning_tokens": 0
+      }
+    },
+    "audits": [
+      {
+        "stage": "deterministic_validator",
+        "model_id": "vulgartongue.validate/2.0",
+        "model_family": "deterministic",
+        "skill_sha256": null,
+        "verdict": "pass",
+        "usage": null,
+        "audited_at": "2026-12-07T02:25:35Z"
+      },
+      {
+        "stage": "cross_family_critic",
+        "model_id": "google/gemini-3.8-flash",
+        "model_family": "google",
+        "skill_sha256": "61ff740d9c27b067",
+        "verdict": "pass_with_notes",
+        "usage": {
+          "input_tokens": 3719,
+          "cached_tokens": 0,
+          "output_tokens": 243,
+          "reasoning_tokens": 0
+        },
+        "audited_at": "2026-12-07T02:25:39Z"
+      }
+    ]
+  },
+  "extensions": {
+    "x-editorial-scope": {
+      "note": "Rioplatense staple showing complete polarity flip between 'che, boludo' (affectionate mate) and 'no seas boludo' (fool)."
+    }
+  },
+  "field_guide": {
+    "how_to_pull_it_off": "Wait until an Argentine calls you 'boludo' over mate or a beer first—that's your citizenship stamp. Pair it with 'che' and a warm, falling cadence ('che, boludo, mirá esto').",
+    "how_to_get_punched": "Try 'che, boludo' on a Buenos Aires border agent, a 70-year-old waiter in a bowtie at Café Tortoni, or a stranger whose foot you just stepped on on the Subte. Intimacy isn't optional; without it, you just called a grown stranger 'giant-balled halfwit'.",
+    "emergency_swerve": "'Bo—lastriste!' or stretching 'booo—eno, che!' ('well then!')"
+  },
+  "escalation_ladder": [
+    {
+      "rung": 1,
+      "expression": "pavo / salame",
+      "romanization": null,
+      "vibe": "Harmless cartoon-sausage teasing at Sunday lunch"
+    },
+    {
+      "rung": 2,
+      "expression": "che, boludo (smiling)",
+      "romanization": null,
+      "vibe": "Pass the chimichurri, best friend"
+    },
+    {
+      "rung": 3,
+      "expression": "¡no seas boludo!",
+      "romanization": null,
+      "vibe": "Put your seatbelt on, you're being thick"
+    },
+    {
+      "rung": 4,
+      "expression": "pelotudo",
+      "romanization": null,
+      "vibe": "Heavier cousin—rarely affectionate unless the friendship is bulletproof"
+    },
+    {
+      "rung": 5,
+      "expression": "pelotudo importante / forro",
+      "romanization": null,
+      "vibe": "Friendship officially cancelled"
+    }
+  ]
+}

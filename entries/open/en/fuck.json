@@ -1,0 +1,374 @@
+{
+  "schema_version": "2.1.0",
+  "id": "en:fuck",
+  "license": "CC0-1.0",
+  "headword": {
+    "lemma": "fuck",
+    "bcp47": "en",
+    "iso639_3": "eng",
+    "script": "Latn",
+    "romanization": null,
+    "unit_type": "simplex_word",
+    "lect_register": "general_vernacular",
+    "root_lemma_id": null,
+    "literal_gloss": "to copulate; by extension an all-purpose verb, noun, intensifier, infix, and exclamation",
+    "orthographic_variants": [
+      {
+        "form": "feck",
+        "script": "Latn",
+        "romanization": null,
+        "note": "Irish and Scottish phonetic cousin softened enough for daytime banter ('feck off'; note that 'feckless' is unrelated, from Scots 'feck' < 'effect')."
+      },
+      {
+        "form": "fack",
+        "script": "Latn",
+        "romanization": null,
+        "note": "Eye-dialect spelling capturing broad London or New England vowel coloring."
+      },
+      {
+        "form": "fvck / f-bomb",
+        "script": "Latn",
+        "romanization": null,
+        "note": "Platform-moderation evasion and conversational euphemism."
+      }
+    ]
+  },
+  "classification": {
+    "primary_category": "obscenity",
+    "categories": [
+      "obscenity",
+      "affectionate_profanity",
+      "intensifier_and_expletive",
+      "creative_insult_and_roast"
+    ],
+    "taboo_domains": [
+      "sex_and_genitalia"
+    ],
+    "formation_mechanisms": [
+      "inherited_root",
+      "expletive_infixation_tmesis",
+      "compounding",
+      "bleaching",
+      "semantic_inversion"
+    ],
+    "polarity_profile": "bipolar_intimacy_dependent",
+    "directionality": [
+      "second_person_targeted",
+      "third_person_referential",
+      "self_directed",
+      "non_directed_exclamatory",
+      "discourse_filler"
+    ],
+    "in_group_constraint": "none",
+    "vitality": "active_ubiquitous",
+    "taboo_score": 4
+  },
+  "safety": {
+    "access_tier": "open",
+    "reclamation_status": "not_applicable"
+  },
+  "upfront": {
+    "one_liner": "English's workhorse obscenity: a blunt four-letter verb for sex that moonlights as fury, panic, awe, rhythm, and fierce affection.",
+    "plain_english": "If English lost every taboo word tomorrow except one, speakers could rebuild almost the entire emotional register out of 'fuck' before lunch. Four letters and two crisp consonants—a soft lip-bite at the front and a hard velar snap at the back framing a short central vowel—give it the percussive snap a speaker wants when a hammer meets a thumb.\n\nIn actual kitchens, building sites, bedrooms, and pubs, sex is often the last thing on its mind. Drop your keys down a storm drain and it is pure despair ('fuck'). Watch the northern lights spill across the sky and it goes hushed with wonder ('fuck me, look at that'). Roar it across an arrivals hall at an old friend ('get the fuck over here!') and there isn't a drop of malice in it—only affection too big for polite adjectives."
+  },
+  "senses": [
+    {
+      "sense_id": "s1",
+      "pos": "adverb / adjective / infix",
+      "register_tags": [
+        "emphatic_intensifier"
+      ],
+      "definition": "Bleached of sexual imagery and wired straight into clauses—or inside words—as pure rhythmic voltage for frustration, enthusiasm, or disbelief.",
+      "examples": [
+        {
+          "text": "Un-fucking-believable—three hours on hold and the line went dead.",
+          "romanization": null,
+          "english_gloss": null,
+          "tone_note": "Wedged right before the primary stressed syllable ('-liev-') for percussive snap."
+        }
+      ]
+    },
+    {
+      "sense_id": "s2",
+      "pos": "verb (transitive & intransitive)",
+      "register_tags": [
+        "literal",
+        "erotic"
+      ],
+      "definition": "To have sexual intercourse with someone.",
+      "examples": [
+        {
+          "text": "They spent the whole weekend locked in the hotel room fucking and ordering room service.",
+          "romanization": null,
+          "english_gloss": null,
+          "tone_note": "Blunt, unvarnished physical directness—earthier than clinical 'intercourse' and less coy than 'sleep together'."
+        }
+      ]
+    },
+    {
+      "sense_id": "s3",
+      "pos": "interjection",
+      "register_tags": [
+        "exclamatory_awe_or_pain",
+        "self_deprecating"
+      ],
+      "definition": "Reflexive release valve for sudden physical pain, dawning disaster, relief, or awe.",
+      "examples": [
+        {
+          "text": "Oh, fuck—I just hit Reply All.",
+          "romanization": null,
+          "english_gloss": null,
+          "tone_note": "Low, falling pitch signals stomach-drop dread rather than anger."
+        }
+      ]
+    },
+    {
+      "sense_id": "s4",
+      "pos": "verb / phrasal verb",
+      "register_tags": [
+        "warm_affectionate",
+        "solidarity_banter"
+      ],
+      "definition": "Drafted into praise, loyalty, endorsement ('fuck with'), or rowdy welcome when polite superlatives sound hollow.",
+      "examples": [
+        {
+          "text": "You actually pulled it off—I fucking love you, you mad bastard.",
+          "romanization": null,
+          "english_gloss": null,
+          "tone_note": "Beaming warmth; stripping the profanity noticeably cools the sincerity."
+        },
+        {
+          "text": "I heavy fuck with that brass arrangement on track three.",
+          "romanization": null,
+          "english_gloss": "I genuinely admire and vibe with that arrangement.",
+          "tone_note": "AAVE-originated endorsement now widespread across casual English."
+        }
+      ]
+    },
+    {
+      "sense_id": "s5",
+      "pos": "phrasal verb / imperative",
+      "register_tags": [
+        "hostile"
+      ],
+      "definition": "To dismiss sharply ('fuck off'), ruin ('fuck up'), betray ('fuck over'), or curse someone out ('fuck you').",
+      "examples": [
+        {
+          "text": "Fuck off and take your clipboard with you.",
+          "romanization": null,
+          "english_gloss": null,
+          "tone_note": "Clipped, hard-edged dismissal; drawled with a laugh among friends, 'fuck off!' flips into 'no way, you're kidding me!'"
+        }
+      ]
+    },
+    {
+      "sense_id": "s6",
+      "pos": "noun / quantifier",
+      "register_tags": [
+        "dismissive_apathy",
+        "humorous"
+      ],
+      "definition": "The smallest imaginable unit of care, effort, or knowledge ('not give a fuck', 'know fuck-all').",
+      "examples": [
+        {
+          "text": "I know fuck-all about carburetors, so naturally I took the engine apart.",
+          "romanization": null,
+          "english_gloss": "I know nothing whatsoever about carburetors.",
+          "tone_note": "Deadpan British/Commonwealth zero-quantifier."
+        }
+      ]
+    }
+  ],
+  "social_life_and_register": "Few words show wider distance between institutional paper rules and lived speech. American terrestrial television still bleeps it under FCC indecency doctrine while post-watershed British and Australian broadcasts barely blink; corporate slide decks ban it while the engineers, chefs, nurses, and editors who built the product lean on it every ten minutes after five o'clock. Vocal melody carries almost all the social risk: stretched vowels ('fuuuuck') signal exhaustion or wonder, rising laughter signals intimacy, and a clipped voiceless stop aimed at a face ('fuck you') still starts fights.",
+  "etymology_and_history": {
+    "earliest_attestation": "Early 14th-century English court-roll bynames (notably 'Roger Fuckebythenavele', Chester County Court rolls, 1310; earlier 1278 'John le Fucker' likely reflects occupational French 'fulcher', fuller/bellows-treader), followed by 15th-century macaronic verse and William Dunbar's c. 1503 Scots poem.",
+    "story": "Start by burying the immortal barroom myths: 'fuck' is not an acronym for 'Fornication Under Consent of the King', 'For Unlawful Carnal Knowledge', or 'Pluck Yew' at Agincourt. Pre-modern English barely coined acronyms at all—every one of those backronyms was dreamed up in the twentieth century.\n\nThe genuine root is plain, muscular Germanic: cousin to German 'ficken' (earlier 'to rub or strike rapidly back and forth', later 'to copulate'), Dutch 'fokken' ('to breed cattle'), Norwegian dialect 'fukka', and Swedish dialect 'focka' ('to strike, push, copulate', beside 'fock', penis). All point to a Proto-Germanic verb of striking, thrusting, or knocking back and forth—the exact mechanical metaphor English reinvented centuries later with 'bang', 'poke', 'screw', and 'bonk'.\n\nMedieval scribes recorded it slyly: a c. 1475 macaronic satire against Carmelite friars ('Flen, flyys, and freris', British Library MS Harley 3362) disguises 'gxddbou xxzxft pg ifmk'—a one-letter Latin-alphabet cipher decoding to 'fuccant wyves of Heli' ('they fuck the wives of Ely'). Print censorship drove the word underground from the seventeenth century onward; Captain Francis Grose's 1785 'Classical Dictionary of the Vulgar Tongue' printed it coyly as 'F—K. To copulate', and Anglo-American obscenity bans kept it out of mainstream publishing until twentieth-century courtroom battles over Joyce, Miller, and Lawrence broke the taboo."
+  },
+  "expressions_and_innovations": [
+    {
+      "expression": "abso-fucking-lutely / un-fucking-believable",
+      "romanization": null,
+      "literal_gloss": null,
+      "kind": "tmesis_infixation",
+      "meaning_and_craft": "Splits a multisyllabic word open to drop 'fucking' immediately before the primary stressed foot. Native speakers enforce that prosodic rule by ear without ever learning it in school: 'abso-FUCKING-lutely' lands cleanly, while '*ab-fucking-solutely' sounds instantly broken."
+    },
+    {
+      "expression": "clusterfuck",
+      "romanization": null,
+      "literal_gloss": "a tangled pile-up of copulations",
+      "kind": "compound_curse",
+      "meaning_and_craft": "Mid-twentieth-century military slang (modeled on 'cluster bomb') for a cascading fiasco where three layers of management panic in opposite directions at once."
+    },
+    {
+      "expression": "fuck around and find out (FAFO)",
+      "romanization": null,
+      "literal_gloss": null,
+      "kind": "idiom",
+      "meaning_and_craft": "Crisp, balanced proverb of consequences: provoke trouble recklessly and discover firsthand what happens next."
+    },
+    {
+      "expression": "not here to fuck spiders",
+      "romanization": null,
+      "literal_gloss": null,
+      "kind": "idiom",
+      "meaning_and_craft": "Deadpan Australianism meaning 'we have serious work to do, stop dawdling'—conjuring an absurdly fiddly, pointless miniature task."
+    }
+  ],
+  "grammar_and_pronunciation": {
+    "parts_of_speech": [
+      "verb",
+      "noun",
+      "adjective / participle",
+      "adverb / intensifier",
+      "infix",
+      "interjection",
+      "quantifier ('fuck-all')"
+    ],
+    "grammar_notes": "Inflects regularly ('fucks, fucked, fucking') and branches into dozens of phrasal verbs whose particles invert meaning completely ('fuck up' = ruin; 'fuck with' = either harass or deeply admire; 'fuck off' = leave or stop joking; 'unfuck' = repair a mess).",
+    "pronunciations": [
+      {
+        "region": "General American (en-US) & Southern British (en-GB)",
+        "ipa": "/fʌk/",
+        "say_it": "fuhk (rhymes with 'luck' or 'duck')",
+        "prosody_note": "Clipped final /k/ in anger; elongated vowel in disbelief or relief."
+      },
+      {
+        "region": "Northern England (en-GB-north)",
+        "ipa": "/fʊk/",
+        "say_it": "fook (short vowel of 'book' or 'put', never long 'food')",
+        "prosody_note": "Absence of the Southern English FOOT–STRUT split keeps the historical rounded vowel intact."
+      },
+      {
+        "region": "Irish English (en-IE)",
+        "ipa": "/fʌk/ ~ /fʊk/",
+        "say_it": "fuhk (centralized/slightly rounded vowel; local Dublin also uses book-vowel /fʊk/)",
+        "prosody_note": "Frequently paired in everyday speech with softened cousin 'feck' (/fɛk/)."
+      }
+    ]
+  },
+  "regional_notes": [
+    {
+      "bcp47": "en-US-x-aave",
+      "note": "Pioneered positive-polarity 'fuck with' ('I fuck with you heavy' = deep respect/loyalty) and rich rhythmic compounding around 'motherfucker'."
+    },
+    {
+      "bcp47": "en-GB",
+      "note": "Excels at dry compound roasts ('fuckwit', 'fuckknuckle') and understated zero-quantifiers ('sweet fuck-all')."
+    },
+    {
+      "bcp47": "en-AU",
+      "note": "Wields 'fucken' (/ˈfɐkən/) as an almost weightless rhythmic spacer between clauses."
+    }
+  ],
+  "cross_linguistic_cousins": [
+    {
+      "bcp47": "es-ES",
+      "target_entry_id": null,
+      "term": "joder",
+      "romanization": null,
+      "literal_gloss": "to copulate; to ruin or pester",
+      "contrast_note": "Mirrors 'fuck' across sex, exasperation ('no me jodas'), and standalone interjection ('¡joder!'), whereas Mexican Spanish hands much of that range to 'chingar'."
+    },
+    {
+      "bcp47": "ru",
+      "target_entry_id": null,
+      "term": "ебать",
+      "romanization": "yebat'",
+      "literal_gloss": "to copulate",
+      "contrast_note": "Matches the taboo voltage of 'fuck' while far surpassing it in Slavic prefixal morphology—turning one root into distinct verbs for 'steal', 'exhaust', 'blunder', or 'astound'."
+    },
+    {
+      "bcp47": "fr-CA",
+      "target_entry_id": null,
+      "term": "fourrer / câlisser",
+      "romanization": null,
+      "literal_gloss": "to shag ('fourrer'); to hurl like a chalice ('câlisser')",
+      "contrast_note": "Splits the job in half: 'fourrer' handles bedroom sex, while Catholic liturgical vessels ('câlisser son camp' = fuck off; 'en tabarnak' = fucking furious) handle syntax and rage."
+    },
+    {
+      "bcp47": "yue",
+      "target_entry_id": null,
+      "term": "屌",
+      "romanization": "diu2",
+      "literal_gloss": "to penetrate sexually",
+      "contrast_note": "Works identically as a one-syllable frustration snap ('屌!') and transitive scolding verb, though Cantonese hands adjective infixation ('好撚正', hou2 lan2 zeng3) to '撚' (lan2)."
+    }
+  ],
+  "provenance": {
+    "methodology_version": "1.0",
+    "evidence_mode": "human_editorial",
+    "pd_witness_ids": [],
+    "entry_revision": 2,
+    "created_at": "2026-12-07T01:45:00Z",
+    "updated_at": "2026-12-07T02:08:00Z",
+    "generation": {
+      "provider": "editorial",
+      "model_id": "gold-exemplar-v2",
+      "model_family": "human",
+      "skill_id": "write-entry",
+      "skill_sha256": "bootstrap-exemplar",
+      "thinking_mode": "not_applicable",
+      "run_id": null,
+      "usage": {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    "audits": [
+      {
+        "stage": "human_signoff",
+        "model_id": "lexicography-auditor-pass-1",
+        "model_family": "google",
+        "skill_sha256": "bootstrap-audit",
+        "verdict": "pass",
+        "usage": null,
+        "audited_at": "2026-12-07T02:08:00Z"
+      }
+    ]
+  },
+  "extensions": {
+    "x-exemplar": {
+      "tier": "open",
+      "role": "gold_standard_english_profanity"
+    }
+  },
+  "field_guide": {
+    "how_to_pull_it_off": "Smile with your eyes, stretch the vowel ('fuuuuck yeah', 'get the fuck in here'), or aim it at a stubborn printer rather than a person. Paired with praise ('fucking genius') or self-mockery ('I fucked up the sourdough'), it reads as pure warmth and candor.",
+    "how_to_get_punched": "Snap a clipped 'fuck you' or 'fuck off' with a flat stare at a bartender, traffic cop, stranger on a night bus, or judge in traffic court. Zero elasticity there—you just rang the bell.",
+    "emergency_swerve": "'Ffff—udge!', 'Ffff—ifteen minutes late!', or the classic Irish lateral pass into 'feck!'"
+  },
+  "escalation_ladder": [
+    {
+      "rung": 1,
+      "expression": "fudge / flip / eff",
+      "romanization": null,
+      "vibe": "Primary-school teacher dropped a stack of worksheets"
+    },
+    {
+      "rung": 2,
+      "expression": "feck!",
+      "romanization": null,
+      "vibe": "Kettle boiled dry in Dublin while your aunt is in the kitchen"
+    },
+    {
+      "rung": 3,
+      "expression": "fuck!",
+      "romanization": null,
+      "vibe": "Bare pinky toe just found the cast-iron bedframe at 2 a.m."
+    },
+    {
+      "rung": 4,
+      "expression": "un-fucking-believable",
+      "romanization": null,
+      "vibe": "Airline lost your luggage on a non-stop flight"
+    },
+    {
+      "rung": 5,
+      "expression": "omnishambolic clusterfuck",
+      "romanization": null,
+      "vibe": "Three departments shipped conflicting hotfixes on Friday at 4:55 p.m."
+    }
+  ]
+}

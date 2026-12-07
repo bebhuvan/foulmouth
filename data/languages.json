@@ -1,0 +1,259 @@
+{
+  "version": "1.0.0",
+  "description": "Canonical BCP-47 and ISO-639-3 typological registry for Vulgar Tongue. Joined automatically during validation, static site generation, and researcher CSV/JSONL export so models never duplicate taxonomic strings.",
+  "languages": {
+    "en": {
+      "iso639_3": "eng",
+      "display_name": "English",
+      "family": "Indo-European",
+      "branch": "Germanic",
+      "glottocode": "stan1293",
+      "default_script": "Latn",
+      "direction": "ltr",
+      "varieties": {
+        "en-US": "American English",
+        "en-GB": "British English",
+        "en-GB-scotland": "Scottish English & Scots",
+        "en-GB-north": "Northern English",
+        "en-IE": "Irish English (Hiberno-English)",
+        "en-AU": "Australian English",
+        "en-NZ": "New Zealand English",
+        "en-US-x-aave": "African American Vernacular English (AAVE)",
+        "en-IN": "Indian English",
+        "en-NG": "Nigerian English",
+        "en-ZA": "South African English"
+      }
+    },
+    "es": {
+      "iso639_3": "spa",
+      "display_name": "Spanish",
+      "family": "Indo-European",
+      "branch": "Italic (Romance)",
+      "glottocode": "stan1288",
+      "default_script": "Latn",
+      "direction": "ltr",
+      "varieties": {
+        "es-ES": "Peninsular Spanish (Spain)",
+        "es-MX": "Mexican Spanish",
+        "es-AR": "Rioplatense Spanish (Argentina & Uruguay)",
+        "es-CO": "Colombian Spanish",
+        "es-PR": "Puerto Rican Spanish",
+        "es-CU": "Cuban Spanish",
+        "es-CL": "Chilean Spanish"
+      }
+    },
+    "fr": {
+      "iso639_3": "fra",
+      "display_name": "French",
+      "family": "Indo-European",
+      "branch": "Italic (Romance)",
+      "glottocode": "stan1290",
+      "default_script": "Latn",
+      "direction": "ltr",
+      "varieties": {
+        "fr-FR": "Metropolitan French",
+        "fr-CA": "Québécois & Canadian French",
+        "fr-BE": "Belgian French",
+        "fr-CI": "Ivorian French (Nouchi continuum)",
+        "fr-DZ": "Algerian / Maghrebi French"
+      }
+    },
+    "hi": {
+      "iso639_3": "hin",
+      "display_name": "Hindi",
+      "family": "Indo-European",
+      "branch": "Indo-Aryan",
+      "glottocode": "hind1269",
+      "default_script": "Deva",
+      "direction": "ltr",
+      "varieties": {
+        "hi-IN": "North Indian Vernacular Hindi",
+        "hi-IN-x-delhi": "Delhi / NCR Vernacular (Dilli ki boli)",
+        "hi-IN-x-mumbai": "Bambaiya / Tapori Hindi"
+      }
+    },
+    "ur": {
+      "iso639_3": "urd",
+      "display_name": "Urdu",
+      "family": "Indo-European",
+      "branch": "Indo-Aryan",
+      "glottocode": "urdu1245",
+      "default_script": "Arab",
+      "direction": "rtl",
+      "varieties": {
+        "ur-PK": "Pakistani Urdu",
+        "ur-IN": "Indian Urdu"
+      }
+    },
+    "ru": {
+      "iso639_3": "rus",
+      "display_name": "Russian",
+      "family": "Indo-European",
+      "branch": "Balto-Slavic",
+      "glottocode": "russ1263",
+      "default_script": "Cyrl",
+      "direction": "ltr",
+      "varieties": {
+        "ru-RU": "Russian"
+      }
+    },
+    "ar": {
+      "iso639_3": "ara",
+      "display_name": "Arabic",
+      "family": "Afroasiatic",
+      "branch": "Semitic",
+      "glottocode": "arab1395",
+      "default_script": "Arab",
+      "direction": "rtl",
+      "varieties": {
+        "ar-EG": "Egyptian Arabic (Masri, arz)",
+        "ar-LB": "Levantine Arabic (Shami, apc)",
+        "ar-SY": "Syrian Levantine Arabic (apc)",
+        "ar-MA": "Moroccan Darija (ary)",
+        "ar-SA": "Gulf / Najdi Arabic (afb/ars)"
+      }
+    },
+    "zh": {
+      "iso639_3": "cmn",
+      "display_name": "Mandarin Chinese",
+      "family": "Sino-Tibetan",
+      "branch": "Sinitic",
+      "glottocode": "mand1415",
+      "default_script": "Hans",
+      "direction": "ltr",
+      "varieties": {
+        "zh-CN": "Mainland Mandarin",
+        "zh-CN-x-beijing": "Beijing / Northern Mandarin",
+        "zh-TW": "Taiwanese Mandarin"
+      }
+    },
+    "yue": {
+      "iso639_3": "yue",
+      "display_name": "Cantonese",
+      "family": "Sino-Tibetan",
+      "branch": "Sinitic",
+      "glottocode": "cant1236",
+      "default_script": "Hant",
+      "direction": "ltr",
+      "varieties": {
+        "yue-HK": "Hong Kong Cantonese",
+        "yue-CN": "Guangzhou / Guangdong Cantonese"
+      }
+    },
+    "ja": {
+      "iso639_3": "jpn",
+      "display_name": "Japanese",
+      "family": "Japonic",
+      "branch": "Japanese",
+      "glottocode": "nucl1643",
+      "default_script": "Jpan",
+      "direction": "ltr",
+      "varieties": {
+        "ja-JP": "Standard Japanese (Tokyo)",
+        "ja-JP-x-kansai": "Kansai-ben"
+      }
+    },
+    "ta": {
+      "iso639_3": "tam",
+      "display_name": "Tamil",
+      "family": "Dravidian",
+      "branch": "Southern Dravidian",
+      "glottocode": "tami1289",
+      "default_script": "Taml",
+      "direction": "ltr",
+      "varieties": {
+        "ta-IN": "Indian Tamil",
+        "ta-IN-x-madras": "Chennai / Madras Bashai",
+        "ta-LK": "Sri Lankan / Jaffna Tamil"
+      }
+    },
+    "pt": {
+      "iso639_3": "por",
+      "display_name": "Portuguese",
+      "family": "Indo-European",
+      "branch": "Italic (Romance)",
+      "glottocode": "port1283",
+      "default_script": "Latn",
+      "direction": "ltr",
+      "varieties": {
+        "pt-BR": "Brazilian Portuguese",
+        "pt-PT": "European Portuguese"
+      }
+    },
+    "de": {
+      "iso639_3": "deu",
+      "display_name": "German",
+      "family": "Indo-European",
+      "branch": "Germanic",
+      "glottocode": "stan1295",
+      "default_script": "Latn",
+      "direction": "ltr",
+      "varieties": {
+        "de-DE": "German (Germany)",
+        "de-AT": "Austrian German",
+        "de-CH": "Swiss High German"
+      }
+    },
+    "it": {
+      "iso639_3": "ita",
+      "display_name": "Italian",
+      "family": "Indo-European",
+      "branch": "Italic (Romance)",
+      "glottocode": "ital1282",
+      "default_script": "Latn",
+      "direction": "ltr",
+      "varieties": {
+        "it-IT": "Italian"
+      }
+    },
+    "ko": {
+      "iso639_3": "kor",
+      "display_name": "Korean",
+      "family": "Koreanic",
+      "branch": "Korean",
+      "glottocode": "kore1280",
+      "default_script": "Kore",
+      "direction": "ltr",
+      "varieties": {
+        "ko-KR": "South Korean (Seoul Colloquial)"
+      }
+    },
+    "tr": {
+      "iso639_3": "tur",
+      "display_name": "Turkish",
+      "family": "Turkic",
+      "branch": "Oghuz",
+      "glottocode": "nucl1301",
+      "default_script": "Latn",
+      "direction": "ltr",
+      "varieties": {
+        "tr-TR": "Turkish"
+      }
+    },
+    "pl": {
+      "iso639_3": "pol",
+      "display_name": "Polish",
+      "family": "Indo-European",
+      "branch": "Balto-Slavic",
+      "glottocode": "poli1260",
+      "default_script": "Latn",
+      "direction": "ltr",
+      "varieties": {
+        "pl-PL": "Polish"
+      }
+    },
+    "nl": {
+      "iso639_3": "nld",
+      "display_name": "Dutch",
+      "family": "Indo-European",
+      "branch": "Germanic",
+      "glottocode": "dutc1256",
+      "default_script": "Latn",
+      "direction": "ltr",
+      "varieties": {
+        "nl-NL": "Netherlandic Dutch",
+        "nl-BE": "Flemish (Belgian Dutch)"
+      }
+    }
+  }
+}

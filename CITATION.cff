@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+title: "Vulgar Tongue: A Multilingual Public-Domain Dictionary of Slang, Obscenities, Vulgarities & Taboo Language"
+message: "Although dedicated to the public domain under CC0-1.0, scholarly studies using this corpus may cite it with the metadata below."
+type: dataset
+license: CC0-1.0
+version: 0.2.0
+date-released: "2026-12-07"
+authors:
+  - name: "Vulgar Tongue Project"
+keywords:
+  - lexicography
+  - sociolinguistics
+  - profanity
+  - slang
+  - taboo-language
+  - multilingual-corpus
+  - public-domain

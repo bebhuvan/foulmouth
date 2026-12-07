@@ -1,0 +1,345 @@
+{
+  "schema_version": "2.1.0",
+  "id": "fr-CA:tabarnak",
+  "license": "CC0-1.0",
+  "headword": {
+    "lemma": "tabarnak",
+    "bcp47": "fr-CA",
+    "iso639_3": "fra",
+    "script": "Latn",
+    "romanization": null,
+    "unit_type": "simplex_word",
+    "lect_register": "street_colloquial",
+    "root_lemma_id": null,
+    "literal_gloss": "tabernacle (the locked receptacle on a Catholic altar holding the consecrated Host)",
+    "orthographic_variants": [
+      {
+        "form": "tabarnouche",
+        "script": "Latn",
+        "romanization": null,
+        "note": "Euphemistic minced form (sacre adouci) used in mixed or family company; carries most of the rhythm with little of the bite."
+      },
+      {
+        "form": "tabarnac",
+        "script": "Latn",
+        "romanization": null,
+        "note": "Clipped spelling reflecting final-syllable reduction in casual speech."
+      },
+      {
+        "form": "tabarnaque",
+        "script": "Latn",
+        "romanization": null,
+        "note": "Eye-dialect spelling seen in informal written Québécois; phonetically equivalent to the standard form."
+      }
+    ]
+  },
+  "classification": {
+    "primary_category": "blasphemy_and_oaths",
+    "categories": [
+      "blasphemy_and_oaths",
+      "intensifier_and_expletive",
+      "vulgarity",
+      "minced_oath_and_euphemism"
+    ],
+    "taboo_domains": [
+      "sacred_and_liturgical"
+    ],
+    "formation_mechanisms": [
+      "inherited_root",
+      "sacred_profanation",
+      "clipping_or_apocope",
+      "phonetic_mincing",
+      "bleaching"
+    ],
+    "polarity_profile": "bleached_intensifier",
+    "directionality": [
+      "non_directed_exclamatory",
+      "self_directed",
+      "third_person_referential",
+      "discourse_filler"
+    ],
+    "in_group_constraint": "none",
+    "vitality": "active_ubiquitous",
+    "taboo_score": 3
+  },
+  "safety": {
+    "access_tier": "open",
+    "reclamation_status": "not_applicable"
+  },
+  "upfront": {
+    "one_liner": "Québec's signature liturgical oath: a church-furniture word hurled at stubbed toes, bad hockey calls, and cold winters, aimed at nobody and meaning almost nothing except volume.",
+    "plain_english": "Hit your thumb with a hammer in Montréal and 'tabarnak!' comes out; watch the Canadiens lose in overtime and it comes out again, louder. While English and Parisian French reach into the bedroom or the outhouse when things go sideways, Québec walks straight up the church aisle and grabs the locked golden cabinet on the altar.\n\nFor generations, rural and working-class French-Canadian life revolved so tightly around the Catholic parish that liturgical vessels—the tabernacle, the chalice ('câlisse'), the ciborium ('ciboire'), the consecrated Host ('ostie')—held the highest voltage in the room. Secularization emptied the pews after the 1960s Quiet Revolution, yet the altar furniture stayed right in everyone's mouth."
+  },
+  "senses": [
+    {
+      "sense_id": "s1",
+      "pos": "interjection",
+      "register_tags": [
+        "exclamatory_awe_or_pain",
+        "dismissive_apathy"
+      ],
+      "definition": "Reflexive exclamation of pain, irritation, dismay, or exasperation, directed at circumstances or objects rather than people.",
+      "examples": [
+        {
+          "text": "Tabarnak, j'ai encore manqué mon bus!",
+          "romanization": null,
+          "english_gloss": "Damn it, I missed my bus again!",
+          "tone_note": "Sharp falling sigh aimed strictly at the departing taillights, never at a bystander."
+        }
+      ]
+    },
+    {
+      "sense_id": "s2",
+      "pos": "adverb / intensifier",
+      "register_tags": [
+        "emphatic_intensifier",
+        "humorous"
+      ],
+      "definition": "Bleached intensifier used with an inserted article or in a fixed 'en tabarnak' phrase to add emphasis, close to English 'damn' or 'fucking' in its pure amplifying function.",
+      "examples": [
+        {
+          "text": "Il fait un tabarnak de froid icitte ce matin.",
+          "romanization": null,
+          "english_gloss": "It's damn cold out here this morning.",
+          "tone_note": "Deployed mid-sentence with no outrage at all; the weather is simply being described with more force. The article 'un' is what makes the noun-based intensifier syntax work."
+        },
+        {
+          "text": "C'est frette en tabarnak aujourd'hui.",
+          "romanization": null,
+          "english_gloss": "It's damn cold today.",
+          "tone_note": "The 'en tabarnak' tag attached to an adjective is the more common everyday pattern; it sounds natural and relaxed."
+        }
+      ]
+    },
+    {
+      "sense_id": "s3",
+      "pos": "noun / epithet",
+      "register_tags": [
+        "hostile",
+        "humorous"
+      ],
+      "definition": "Mild derogatory noun for an annoying, incompetent, or unpleasant person, used in heated argument or affectionate roasting among friends.",
+      "examples": [
+        {
+          "text": "Écoute ce tabarnak-là, il a oublié les clés dans l'auto encore.",
+          "romanization": null,
+          "english_gloss": "Look at this idiot, he left his keys in the car again.",
+          "tone_note": "Said with a shrug and a mock-weary tone; reads as exasperated teasing rather than a real attack."
+        }
+      ]
+    },
+    {
+      "sense_id": "s4",
+      "pos": "verb (rare, colloquial)",
+      "register_tags": [
+        "hostile",
+        "humorous"
+      ],
+      "definition": "Informal verb meaning to beat up, thrash, or throw violently, as in 'tabarnaquer une volée' (to give someone a sound beating) or 'tabarnaquer aux vidanges' (to hurl something into the garbage). It is not the everyday word for swearing; that function belongs to the verb 'sacrer'.",
+      "examples": [
+        {
+          "text": "Si tu continues, je vais te tabarnaquer une volée.",
+          "romanization": null,
+          "english_gloss": "If you keep this up, I'm going to give you a serious beating.",
+          "tone_note": "Violent threat framed as idiom; the verb conjugates as a regular -er verb in casual speech and is recognizable but far less common than the interjection."
+        }
+      ]
+    }
+  ],
+  "social_life_and_register": "Nothing gives away an outsider in Montreal faster than treating 'tabarnak' like French 'merde'—or worse, a visiting Parisian tourist shouting 'tabernacle!' with all four textbook syllables intact, which sounds roughly like swearing 'fudge-cicle!' in a dockside bar. Inside Québec, radio and TV regulators long treated unminced 'tabarnak' and 'câlisse' as genuine broadcast profanity even while French films sailed past uncut with 'putain' because nobody in Québec flinched at Parisian bedroom words. When a devout aunt enters the kitchen, speakers pivot smoothly into 'sacres adoucis' ('tabarnouche', 'tabarouette', 'câline', 'cibole')—whereas swapping in 'câlisse' buys zero mercy, since the chalice hits nearly as hard as the tabernacle.",
+  "etymology_and_history": {
+    "earliest_attestation": "Documented in Québec French vernacular by the nineteenth century, with roots in older Norman and Parisian blasphemy; widely recorded in 1930s–1950s Québécois literature and folklore.",
+    "story": "Reshaped from French 'tabernacle' (< Latin 'tabernāculum', 'little tent or booth', diminutive of 'taberna'), lowering `-er-` to `-ar-` before `/ʁ/`—a classic Laurentian and Northwest French phonological shift ('merde' -> 'marde', 'auberge' -> 'aubarge')—and clipping the final `-cle` cluster down to a percussive `-ak`.\n\nThe Québécois 'sacre' system crystallized in the mid-nineteenth century at the height of ultramontane clerical authority, when parish priests policed daily life from cradle to ballot box. Rebelling against church power meant profaning the priest's most untouchable hardware: 'câlisse' (chalice), 'ciboire' (ciborium), 'ostie/estie' (Host), and 'tabarnak'. A persistent tavern myth claims 'tabarnak' was borrowed from an Algonquian or Iroquoian trade word; the vowel lowering and altar-vessel siblings leave zero doubt it came straight off the parish altar."
+  },
+  "expressions_and_innovations": [
+    {
+      "expression": "tabarnak de tabarnak",
+      "romanization": null,
+      "literal_gloss": "tabernacle of tabernacle",
+      "kind": "compound_curse",
+      "meaning_and_craft": "Chained repetition for emphatic outrage, the Québécois equivalent of stacking expletives. The doubling gives a rhythmic, percussive build that escalates a complaint without changing its target."
+    },
+    {
+      "expression": "tabarnak de câlisse de crisse",
+      "romanization": null,
+      "literal_gloss": "tabernacle of chalice of Christ",
+      "kind": "sacred_or_kinship_stacking",
+      "meaning_and_craft": "Chained sacre combining three liturgical objects and a divine name. Each element adds force, and the full string functions as a single intensified oath, most often heard in moments of acute frustration."
+    },
+    {
+      "expression": "tabarnouche",
+      "romanization": null,
+      "literal_gloss": "little tabernacle",
+      "kind": "minced_swerve",
+      "meaning_and_craft": "Diminutive minced oath (sacre adouci) used to soften the oath for children, elders, or mixed company. It preserves the rhythm and emotional shape of the original while removing most of its bite."
+    }
+  ],
+  "grammar_and_pronunciation": {
+    "parts_of_speech": [
+      "interjection",
+      "adverb / intensifier",
+      "noun (epithet)",
+      "verb (informal)"
+    ],
+    "grammar_notes": "Behaves as an invariable interjection in most uses. As an intensifier it appears either in the fixed phrase 'en tabarnak' after an adjective ('frette en tabarnak') or after an inserted article ('un tabarnak de froid'); bare juxtaposition ('*fait tabarnak de froid') is unidiomatic. The noun use takes standard French determiners ('ce tabarnak', 'un tabarnak'). The informal verb follows regular -er conjugation. Chaining with other sacres ('tabarnak de câlisse') is productive in casual speech and follows a fixed 'X de Y' structure.",
+    "pronunciations": [
+      {
+        "region": "Montréal & Québec City (fr-CA)",
+        "ipa": "/tabaʁnak/",
+        "say_it": "ta-BAHRR-nak (uvular 'r', short final 'ak' with a hard /k/)",
+        "prosody_note": "Lexical stress is final, as in all French: [ta.baʁ.nak]. In exclamation, speakers may add a strong pitch accent or emphatic lengthening on the initial syllable [tʰabaʁnak], which is a prosodic overlay rather than a lexical stress shift. The final /k/ is clipped in anger and held in emphasis."
+      },
+      {
+        "region": "Rural Québec / Saguenay–Lac-Saint-Jean (fr-CA-x-saguenay)",
+        "ipa": "/tabɑʁnak/",
+        "say_it": "ta-BAHRR-nak (more open back vowel in the second syllable; older speakers may use a rolled apical [r])",
+        "prosody_note": "Same final lexical stress as Montréal; older rural speech may show longer vowels and a more rolled or apical rhotic, with emphatic initial pitch accent in exclamation."
+      }
+    ]
+  },
+  "regional_notes": [
+    {
+      "bcp47": "fr-CA-x-montreal",
+      "note": "Most productive in Montréal, where chained sacres and creative variants like 'tabarnouche' circulate freely in urban slang and hockey culture."
+    },
+    {
+      "bcp47": "fr-CA-x-quebec",
+      "note": "Used with equal frequency in Québec City, often with more clipped delivery and a slightly more reserved tone in formal contexts."
+    }
+  ],
+  "cross_linguistic_cousins": [
+    {
+      "bcp47": "fr-FR",
+      "target_entry_id": null,
+      "term": "putain",
+      "romanization": null,
+      "literal_gloss": "whore",
+      "contrast_note": "Metropolitan French swears by sexual and scatological vocabulary, whereas Québécois draws its oaths from the Catholic liturgy. 'Putain' and 'tabarnak' share the same function as general-purpose expletives but come from opposite domains of taboo."
+    },
+    {
+      "bcp47": "en-US",
+      "target_entry_id": null,
+      "term": "goddamn",
+      "romanization": null,
+      "literal_gloss": "God damn",
+      "contrast_note": "English uses a divine name in its oath, while Québécois targets a sacred object. Both show how religious language migrates into everyday expletives once the religious force fades."
+    },
+    {
+      "bcp47": "es-ES",
+      "target_entry_id": null,
+      "term": "hostia",
+      "romanization": null,
+      "literal_gloss": "Host (the consecrated wafer)",
+      "contrast_note": "Spanish uses 'hostia' as a mild expletive with the same liturgical origin as Québécois 'hostie', showing how the Eucharistic Host became a near-universal oath across Catholic cultures."
+    }
+  ],
+  "extensions": {},
+  "provenance": {
+    "methodology_version": "1.0",
+    "evidence_mode": "clean_room_parametric",
+    "pd_witness_ids": [],
+    "entry_revision": 2,
+    "created_at": "2026-12-07T02:25:38Z",
+    "updated_at": "2026-12-07T02:29:22Z",
+    "generation": {
+      "provider": "openrouter",
+      "model_id": "anthropic/claude-haiku-5.5",
+      "model_family": "anthropic",
+      "skill_id": "write-entry",
+      "skill_sha256": "310002dc5653382d",
+      "thinking_mode": "disabled",
+      "run_id": "rev-verify-1",
+      "usage": {
+        "input_tokens": 46237,
+        "cached_tokens": 0,
+        "output_tokens": 10086,
+        "reasoning_tokens": 0
+      }
+    },
+    "audits": [
+      {
+        "stage": "deterministic_validator",
+        "model_id": "vulgartongue.validate/2.0",
+        "model_family": "deterministic",
+        "skill_sha256": null,
+        "verdict": "pass",
+        "usage": null,
+        "audited_at": "2026-12-07T02:25:38Z"
+      },
+      {
+        "stage": "cross_family_critic",
+        "model_id": "google/gemini-3.8-flash",
+        "model_family": "google",
+        "skill_sha256": "61ff740d9c27b067",
+        "verdict": "revise",
+        "usage": {
+          "input_tokens": 4127,
+          "cached_tokens": 0,
+          "output_tokens": 551,
+          "reasoning_tokens": 0
+        },
+        "audited_at": "2026-12-07T02:25:44Z"
+      },
+      {
+        "stage": "deterministic_validator",
+        "model_id": "vulgartongue.validate/2.0",
+        "model_family": "deterministic",
+        "skill_sha256": null,
+        "verdict": "pass",
+        "usage": null,
+        "audited_at": "2026-12-07T02:29:22Z"
+      },
+      {
+        "stage": "cross_family_critic",
+        "model_id": "google/gemini-3.8-flash",
+        "model_family": "google",
+        "skill_sha256": "61ff740d9c27b067",
+        "verdict": "pass_with_notes",
+        "usage": {
+          "input_tokens": 4522,
+          "cached_tokens": 0,
+          "output_tokens": 230,
+          "reasoning_tokens": 0
+        },
+        "audited_at": "2026-12-07T02:29:26Z"
+      }
+    ]
+  },
+  "field_guide": {
+    "how_to_pull_it_off": "Aim it at January black ice, a stripped snowblower bolt, or an overtime Canadiens goal ('en tabarnak!'), never directly at your host. If you're visiting Montreal from France, resist mimicking it theatrically—nothing makes a tavern wince faster than a Parisian doing a 'tabernacle!' impression.",
+    "how_to_get_punched": "Bark 'mon tabarnak!' nose-to-nose at a stranger in a Trois-Rivières parking lot, or drop it casually at a Quebec grandmother's Christmas Eve réveillon.",
+    "emergency_swerve": "'Tabar—nouche!', 'Tabar—ouette!', or 'Tabar—slack!' (classic Québécois 'sacres adoucis')"
+  },
+  "escalation_ladder": [
+    {
+      "rung": 1,
+      "expression": "câline de bine / cibole",
+      "romanization": null,
+      "vibe": "Safe for Saturday morning cartoons and church basements"
+    },
+    {
+      "rung": 2,
+      "expression": "tabarnouche! / tabarouette!",
+      "romanization": null,
+      "vibe": "Dropped a jar of maple syrup; kids are in the room"
+    },
+    {
+      "rung": 3,
+      "expression": "maudit / crisse",
+      "romanization": null,
+      "vibe": "Shoveling the driveway for the third time today"
+    },
+    {
+      "rung": 4,
+      "expression": "tabarnak!",
+      "romanization": null,
+      "vibe": "Car battery dead at minus thirty"
+    },
+    {
+      "rung": 5,
+      "expression": "ostie d'câlice de saint-ciboire de tabarnak!",
+      "romanization": null,
+      "vibe": "Full cathedral organ solo—clear the blast radius"
+    }
+  ]
+}

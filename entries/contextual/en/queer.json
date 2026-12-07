@@ -1,0 +1,247 @@
+{
+  "schema_version": "2.1.0",
+  "id": "en:queer",
+  "license": "CC0-1.0",
+  "headword": {
+    "lemma": "queer",
+    "bcp47": "en",
+    "iso639_3": "eng",
+    "script": "Latn",
+    "romanization": null,
+    "unit_type": "simplex_word",
+    "lect_register": "general_vernacular",
+    "root_lemma_id": null,
+    "literal_gloss": "originally 'oblique, off-center, strange'; historically a homophobic slur, now widely reclaimed as an LGBTQ+ umbrella identity and verb",
+    "orthographic_variants": []
+  },
+  "classification": {
+    "primary_category": "reclaimed_term",
+    "categories": [
+      "reclaimed_term",
+      "slur_and_epithet",
+      "slang"
+    ],
+    "taboo_domains": [
+      "group_identity_and_bigotry",
+      "sex_and_genitalia"
+    ],
+    "formation_mechanisms": [
+      "loanword",
+      "semantic_inversion"
+    ],
+    "polarity_profile": "in_group_reclaimed_asymmetric",
+    "directionality": [
+      "second_person_targeted",
+      "third_person_referential",
+      "self_directed"
+    ],
+    "in_group_constraint": "none",
+    "vitality": "active_ubiquitous",
+    "taboo_score": 2
+  },
+  "safety": {
+    "access_tier": "contextual_reclaimed",
+    "target_axes": [
+      "sexual_orientation",
+      "gender_identity"
+    ],
+    "targeted_groups": [
+      "LGBTQ+ people"
+    ],
+    "reclamation_status": "widely_reclaimed"
+  },
+  "upfront": {
+    "one_liner": "The textbook case of linguistic judo: a playground and street sneer seized in the late 1980s and turned inside out into a banner of solidarity, scholarship, and self-definition.",
+    "plain_english": "Few words in English have traveled further without changing a single letter. For five centuries 'queer' meant crooked, counterfeit, slightly unwell, or delightfully odd; for most of the twentieth century, snarled out of the side of a mouth, it was the word bullies and vice-squad cops threw at effeminate men and gay people right before a punch landed.\n\nThen, at the height of the AIDS crisis, activists grabbed the weapon by the blade. Today 'queer' sits comfortably on university syllabi, bookstore shelves, and kitchen tables as a warm, expansive self-description—though grammar and vocal tone still keep score. 'I'm queer' or 'queer cinema' is ordinary, proud speech; 'he's a queer' spat with a hard indefinite article still carries the old alleyway venom."
+  },
+  "senses": [
+    {
+      "sense_id": "s1",
+      "pos": "adjective",
+      "register_tags": [
+        "reclaimed_insider",
+        "warm_affectionate"
+      ],
+      "definition": "Relating to sexual orientations and gender identities outside heterosexual or cisgender norms; embraced especially by speakers who prefer a fluid, non-clinical umbrella over strict diagnostic labels.",
+      "examples": [
+        {
+          "text": "Half the town showed up for the queer bookshop's tenth-birthday party.",
+          "romanization": null,
+          "english_gloss": null,
+          "tone_note": "Warm, matter-of-fact community description."
+        }
+      ]
+    },
+    {
+      "sense_id": "s2",
+      "pos": "verb (transitive)",
+      "register_tags": [
+        "reclaimed_insider",
+        "humorous"
+      ],
+      "definition": "To read, tilt, or subvert a conventional story, institution, or assumption from an outsider or LGBTQ+ angle (alongside older British slang 'queer the pitch', to spoil someone's setup).",
+      "examples": [
+        {
+          "text": "Her staging completely queers a dusty Victorian drawing-room comedy.",
+          "romanization": null,
+          "english_gloss": null,
+          "tone_note": "Playful critical and theatrical verb coined in 1990s cultural writing."
+        }
+      ]
+    },
+    {
+      "sense_id": "s3",
+      "pos": "noun / adjective",
+      "register_tags": [
+        "dehumanizing_slur",
+        "hostile"
+      ],
+      "definition": "Contemptuous slur aimed at gay, bisexual, or gender-nonconforming people—marked especially when used as a countable noun ('a queer') or spit with hostile stress.",
+      "examples": [
+        {
+          "text": "Older gay men who grew up ducking shouts of 'queer!' on the walk home from school sometimes still flinch at the word on banners.",
+          "romanization": null,
+          "english_gloss": null,
+          "tone_note": "Captures the real generational fault line inside LGBTQ+ life."
+        }
+      ]
+    },
+    {
+      "sense_id": "s4",
+      "pos": "adjective",
+      "register_tags": [
+        "historical_archaic",
+        "literal"
+      ],
+      "definition": "Peculiar, eccentric, suspicious, or faintly dizzy—once standard drawing-room and thieves'-cant English ('in Queer Street', 'a queer fish').",
+      "examples": [
+        {
+          "text": "That third pint left me feeling distinctly queer before dinner.",
+          "romanization": null,
+          "english_gloss": "Slightly nauseous or unsteady.",
+          "tone_note": "Survives mainly in older British, Irish, and literary idioms."
+        }
+      ]
+    }
+  ],
+  "social_life_and_register": "Grammar quietly polices the border between solidarity and abuse: adjectival 'queer' ('queer history', 'my queer friends') has crossed into mainstream journalism and everyday conversation, whereas nominal 'a queer' outside self-referential camp almost always signals hostility. Generational memory matters too—for many LGBTQ+ elders born before the 1960s, the word still tastes of police raids and schoolyard beatings, making its reclamation one of English's liveliest ongoing negotiations rather than a closed chapter.",
+  "etymology_and_history": {
+    "earliest_attestation": "Early 16th century in Scots ('quere', c. 1508, notably in William Dunbar's 'Flyting of Dumbar and Kennedie'), borrowed from Low German / German 'quer' ('oblique, crosswise, perverse').",
+    "story": "Entered Scots and English around 1500 from German 'quer' ('slanting, off-center, athwart'). By the eighteenth century, London underworld cant paired 'queer' ('bad, counterfeit, suspect') as the direct antonym of 'rum' ('fine, genuine')—Captain Francis Grose's 1785 'Vulgar Tongue' bristles with 'queer bail' (insolvent fraudsters), 'queer bit-makers' (coin counterfeiters), and 'Queer Street' (financial ruin).\n\nIts sexual narrowing crystallized in the late nineteenth century: the Marquess of Queensberry's infamous 1894 calling card accusing Oscar Wilde and Lord Alfred Douglas ('Snob Queers') sits among the earliest famous flashpoints, though throughout the 1910s–1930s New York gay men themselves used 'queer' neutrally inside their own subculture (as George Chauncey documented) to distinguish themselves from 'fairies' and 'trade'. Mid-century McCarthyite 'lavender scare' policing hardened it into a vicious external slur until Queer Nation's 1990 street chant—'We're here! We're queer! Get used to it!'—deliberately disarmed its shock value in public."
+  },
+  "expressions_and_innovations": [
+    {
+      "expression": "We're here, we're queer, get used to it",
+      "romanization": null,
+      "literal_gloss": null,
+      "kind": "subcultural_coinage",
+      "meaning_and_craft": "1990 ACT UP / Queer Nation street chant whose punchy internal rhyme ('here / queer') turned a whispered insult into an unbleepable megaphone slogan."
+    },
+    {
+      "expression": "queer the pitch",
+      "romanization": null,
+      "literal_gloss": "to spoil a street performer's or market trader's spot ('pitch')",
+      "kind": "idiom",
+      "meaning_and_craft": "Nineteenth-century British showman and market slang ('ruin someone's chances beforehand') preserving the older pre-sexual 'spoil / throw off-kilter' verb sense."
+    },
+    {
+      "expression": "in Queer Street",
+      "romanization": null,
+      "literal_gloss": null,
+      "kind": "idiom",
+      "meaning_and_craft": "Regency-era British slang for debt, trouble, or disrepute—imagining bankruptcy as an actual crooked London lane."
+    }
+  ],
+  "grammar_and_pronunciation": {
+    "parts_of_speech": [
+      "adjective",
+      "noun",
+      "verb"
+    ],
+    "grammar_notes": "Notice the sharp syntactic asymmetry typical of reclaimed English labels (parallel to 'gay', 'Black', or 'Jewish'): predicate/attributive adjective ('she's queer', 'queer spaces') is respectful and routine; singular countable noun with an article ('a queer') remains overwhelmingly derogatory unless voiced in deliberate insider camp.",
+    "pronunciations": [
+      {
+        "region": "General American (en-US)",
+        "ipa": "/kwɪɹ/",
+        "say_it": "kweer",
+        "prosody_note": null
+      },
+      {
+        "region": "Southern British (en-GB) & Australian (en-AU)",
+        "ipa": "/kwɪə/",
+        "say_it": "kwee-uh (non-rhotic centering diphthong)",
+        "prosody_note": "In Northern Irish and Hiberno-English ('quare', /kweːɹ/), a dialectal cousin survives purely as an everyday intensifier ('a quare bit of rain' = a mighty lot of rain) with zero sexual meaning."
+      }
+    ]
+  },
+  "regional_notes": [
+    {
+      "bcp47": "en-IE",
+      "note": "Hiberno-English and Ulster dialect 'quare' ('quare fella', 'quarely good') split off centuries ago as a completely benign intensifier ('very, remarkably')."
+    }
+  ],
+  "cross_linguistic_cousins": [
+    {
+      "bcp47": "de-DE",
+      "target_entry_id": null,
+      "term": "schwul / queer",
+      "romanization": null,
+      "literal_gloss": "originally 'oppressively warm, sultry' ('schwül' -> 'schwul')",
+      "contrast_note": "German 'schwul' underwent the exact same 1970s–1990s reclamation arc from criminal-code insult to everyday neutral/proud self-descriptor—while modern German simultaneously re-borrowed English 'queer' back onto its own ancestral root 'quer'!"
+    },
+    {
+      "bcp47": "es-MX",
+      "target_entry_id": null,
+      "term": "marica / cuir",
+      "romanization": null,
+      "literal_gloss": "diminutive of María ('marica'); phonetic nativization of 'queer' ('cuir')",
+      "contrast_note": "Latin American activists both reclaim local 'marica' inside queer circles (note that in Colombian Bogotá speech 'marica' also bleached into a completely generic 'dude/bro' among straight friends!) and respell English 'queer' as 'cuir' to mark anti-colonial Spanish-language solidarity."
+    }
+  ],
+  "provenance": {
+    "methodology_version": "1.0",
+    "evidence_mode": "human_editorial",
+    "pd_witness_ids": [],
+    "entry_revision": 1,
+    "created_at": "2026-12-07T02:10:00Z",
+    "updated_at": "2026-12-07T02:10:00Z",
+    "generation": {
+      "provider": "editorial",
+      "model_id": "gold-exemplar-v2",
+      "model_family": "human",
+      "skill_id": "write-entry",
+      "skill_sha256": "bootstrap-exemplar",
+      "thinking_mode": "not_applicable",
+      "run_id": null,
+      "usage": {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    "audits": [
+      {
+        "stage": "human_signoff",
+        "model_id": "lexicography-auditor-pass-1",
+        "model_family": "google",
+        "skill_sha256": "bootstrap-audit",
+        "verdict": "pass",
+        "usage": null,
+        "audited_at": "2026-12-07T02:10:00Z"
+      }
+    ]
+  },
+  "extensions": {
+    "x-exemplar": {
+      "tier": "contextual_reclaimed",
+      "role": "gold_standard_reclaimed_dual_life_term"
+    }
+  },
+  "field_guide": {
+    "how_to_pull_it_off": "Keep it an adjective ('queer film festival', 'our queer friends', 'queer history') or first-person self-description ('I'm queer'). If an older LGBTQ+ friend prefers 'gay' or 'lesbian' because they remember the 1970s sting, follow their lead.",
+    "how_to_get_punched": "Stick an 'a' or 'that' in front of it as a countable noun ('look at that queer') from outside the community. One tiny article flips fifty years of reclamation straight back into a 1958 alley.",
+    "emergency_swerve": null
+  },
+  "escalation_ladder": []
+}

@@ -1,0 +1,173 @@
+{
+  "schema_version": "2.1.0",
+  "id": "en:wetback",
+  "license": "CC0-1.0",
+  "headword": {
+    "lemma": "wetback",
+    "bcp47": "en",
+    "iso639_3": "eng",
+    "script": "Latn",
+    "romanization": null,
+    "unit_type": "simplex_word",
+    "lect_register": "general_vernacular",
+    "root_lemma_id": null,
+    "literal_gloss": "one who has crossed a river (especially the Rio Grande) without authorization; derogatory ethnic slur for a Mexican or Mexican-American migrant",
+    "orthographic_variants": [
+      {
+        "form": "wet back",
+        "script": "Latn",
+        "romanization": null,
+        "note": "Open two-word spelling attested in mid-twentieth-century American press and official correspondence alongside the closed form."
+      }
+    ]
+  },
+  "classification": {
+    "primary_category": "slur_and_epithet",
+    "categories": [
+      "slur_and_epithet"
+    ],
+    "taboo_domains": [
+      "group_identity_and_bigotry",
+      "animality_and_dehumanization"
+    ],
+    "formation_mechanisms": [
+      "compounding",
+      "calque"
+    ],
+    "polarity_profile": "strictly_pejorative",
+    "directionality": [
+      "third_person_referential",
+      "second_person_targeted"
+    ],
+    "in_group_constraint": "none",
+    "vitality": "taboo_marginalized_hate_speech",
+    "taboo_score": 5
+  },
+  "safety": {
+    "access_tier": "gated_slur",
+    "target_axes": [
+      "ethnicity_nationality",
+      "class_occupation"
+    ],
+    "targeted_groups": [
+      "Mexican people",
+      "Mexican-American people",
+      "undocumented migrants from Mexico and Latin America"
+    ],
+    "reclamation_status": "unreclaimed"
+  },
+  "upfront": {
+    "one_liner": "A dehumanizing American ethnic slur for Mexicans and Latino migrants, built on the image of crossing a river wet, now preserved mainly in historical and sociolinguistic study.",
+    "plain_english": "'Wetback' does not circulate casually in American English; its sting comes from fusing a physical detail of river crossing with a verdict on who belongs. The compound pictures a laborer arriving soaked from wading or swimming the Rio Grande, turning wet work clothes into a badge of illegality and ethnic inferiority.\n\nIn a hostile speaker's mouth it collapses citizenship, class, and ancestry into one sneer—applied indiscriminately to recent border crossers and fifth-generation Mexican-American families alike."
+  },
+  "senses": [
+    {
+      "sense_id": "s1",
+      "pos": "noun",
+      "register_tags": [
+        "dehumanizing_slur",
+        "hostile",
+        "historical_archaic"
+      ],
+      "definition": "Derogatory ethnic slur for a Mexican or Latino person, especially one presumed to be an unauthorized migrant, used to demean and exclude.",
+      "examples": []
+    },
+    {
+      "sense_id": "s2",
+      "pos": "noun",
+      "register_tags": [
+        "historical_archaic",
+        "dehumanizing_slur"
+      ],
+      "definition": "Neutral-sounding bureaucratic-era term, adopted in mid-twentieth-century federal and press usage, for an undocumented border crosser; retained in historical records and in the name of the 1954 enforcement campaign 'Operation Wetback', whose official title made the slur a government label.",
+      "examples": []
+    }
+  ],
+  "social_life_and_register": "In present-day American English the word belongs almost entirely to hostile speech, online harassment, and extremist or nativist rhetoric, where it is used to dehumanize Mexican and Latino people regardless of citizenship status. Speakers in Mexican-American and broader Latino communities recognize it immediately as an insult, and its use by non-Latino speakers carries an unmistakable ethnic charge. Because the 1954 federal campaign title made the word official for a time, historians, journalists, and legal scholars cite it when discussing that history, typically in quotation or with explicit framing.",
+  "etymology_and_history": {
+    "earliest_attestation": "Early twentieth century (attested in Texas border print by the 1920s), alongside Mexican Spanish 'espalda mojada' and 'mojado'.",
+    "story": "Transparent in anatomy—'wet' plus 'back'—the word emerged along the Texas–Mexico Rio Grande agricultural corridor in the early twentieth century alongside Spanish 'espalda mojada' ('wet back') and 'mojado' ('wet one'), referring to seasonal laborers who swam or waded across the river when border-inspection regimes tightened after World War I.\n\nIts sharpest institutional turn came in May 1954, when the U.S. Immigration and Naturalization Service under General Joseph Swing stamped the street slur directly onto federal policy as 'Operation Wetback'—a military-style sweep that deported roughly a million people, sweeping up U.S.-born Mexican-American citizens in the dragnet. Civil-rights campaigns by Mexican-American and Chicano organizations drove the word out of official bureaucratic prose by the 1960s, leaving it strictly as an unmistakable nativist slur."
+  },
+  "expressions_and_innovations": [],
+  "grammar_and_pronunciation": {
+    "parts_of_speech": [
+      "noun"
+    ],
+    "grammar_notes": "Used as a count noun with regular plural 'wetbacks'; occasionally appears attributively in historical texts (e.g., 'wetback labor'). Resists the bleaching and affectionate uses seen in many general profanities.",
+    "pronunciations": [
+      {
+        "region": "General American English (en-US)",
+        "ipa": "/ˈwɛtˌbæk/",
+        "say_it": "WET-back (stress on the first syllable)",
+        "prosody_note": null
+      }
+    ]
+  },
+  "regional_notes": [
+    {
+      "bcp47": "en-US",
+      "note": "Concentrated in the American Southwest and border states, where the term was coined in working-class and agricultural settings and where its historical enforcement association remains strongest."
+    }
+  ],
+  "cross_linguistic_cousins": [
+    {
+      "bcp47": "es-MX",
+      "target_entry_id": null,
+      "term": "mojado / espalda mojada",
+      "romanization": null,
+      "literal_gloss": "wet one / wet back",
+      "contrast_note": "While 'espalda mojada' and 'mojado' share the exact Rio Grande crossing image, Mexican and migrant speakers frequently use 'mojado' in-group with wry solidarity or folk-ballad pride (as in Los Tigres del Norte's corridos)—a warmth English 'wetback' never acquired."
+    }
+  ],
+  "provenance": {
+    "methodology_version": "1.0",
+    "evidence_mode": "clean_room_parametric",
+    "pd_witness_ids": [],
+    "entry_revision": 1,
+    "created_at": "2026-12-07T02:25:29Z",
+    "updated_at": "2026-12-07T02:25:29Z",
+    "generation": {
+      "provider": "openrouter",
+      "model_id": "anthropic/claude-haiku-5.5",
+      "model_family": "anthropic",
+      "skill_id": "write-entry",
+      "skill_sha256": "310002dc5653382d",
+      "thinking_mode": "disabled",
+      "run_id": "bakeoff-20261207-022514",
+      "usage": {
+        "input_tokens": 12458,
+        "cached_tokens": 0,
+        "output_tokens": 2725,
+        "reasoning_tokens": 0
+      }
+    },
+    "audits": [
+      {
+        "stage": "deterministic_validator",
+        "model_id": "vulgartongue.validate/2.0",
+        "model_family": "deterministic",
+        "skill_sha256": null,
+        "verdict": "pass",
+        "usage": null,
+        "audited_at": "2026-12-07T02:25:29Z"
+      },
+      {
+        "stage": "cross_family_critic",
+        "model_id": "google/gemini-3.8-flash",
+        "model_family": "google",
+        "skill_sha256": "61ff740d9c27b067",
+        "verdict": "pass_with_notes",
+        "usage": {
+          "input_tokens": 2595,
+          "cached_tokens": 0,
+          "output_tokens": 274,
+          "reasoning_tokens": 0
+        },
+        "audited_at": "2026-12-07T02:25:33Z"
+      }
+    ]
+  },
+  "extensions": {},
+  "field_guide": null,
+  "escalation_ladder": []
+}

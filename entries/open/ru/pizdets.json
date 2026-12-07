@@ -1,0 +1,292 @@
+{
+  "schema_version": "2.1.0",
+  "id": "ru:pizdets",
+  "license": "CC0-1.0",
+  "headword": {
+    "lemma": "пиздец",
+    "bcp47": "ru",
+    "iso639_3": "rus",
+    "script": "Cyrl",
+    "romanization": "pizdets",
+    "unit_type": "simplex_word",
+    "lect_register": "street_colloquial",
+    "root_lemma_id": "ru:pizda",
+    "literal_gloss": "the end of everything; total catastrophe (from 'пизда', vulva, plus the abstract suffix '-ец')",
+    "orthographic_variants": [
+      {
+        "form": "пздц",
+        "script": "Cyrl",
+        "romanization": "pzdts",
+        "note": "Vowelless consonant skeleton ubiquitous across Russian text messaging and RuNet comments."
+      },
+      {
+        "form": "песец / пипец",
+        "script": "Cyrl",
+        "romanization": "pesets / pipets",
+        "note": "Playful phonetic detours ('песец' literally means 'Arctic fox', spawning the RuNet proverb 'the Arctic fox crept up unnoticed')."
+      }
+    ]
+  },
+  "classification": {
+    "primary_category": "obscenity",
+    "categories": [
+      "obscenity",
+      "vulgarity",
+      "intensifier_and_expletive",
+      "curse_and_malediction"
+    ],
+    "taboo_domains": [
+      "sex_and_genitalia",
+      "disease_and_mortality"
+    ],
+    "formation_mechanisms": [
+      "inherited_root",
+      "affixation_derivation",
+      "semantic_inversion",
+      "bleaching"
+    ],
+    "polarity_profile": "bipolar_context_dependent",
+    "directionality": [
+      "non_directed_exclamatory",
+      "third_person_referential",
+      "discourse_filler"
+    ],
+    "in_group_constraint": "none",
+    "vitality": "active_ubiquitous",
+    "taboo_score": 4
+  },
+  "safety": {
+    "access_tier": "open",
+    "reclamation_status": "not_applicable"
+  },
+  "upfront": {
+    "one_liner": "Russian's existential gavel: one taboo word for irreversible catastrophe, dark resignation, and jaw-dropping awe.",
+    "plain_english": "Drop a porcelain plate and Russians say 'блин' ('pancake'); watch the kitchen ceiling collapse into the soup pot and there is only 'пиздец'. Built on one of the four unprintable roots of Russian 'mat', its clipped final '-ец' lands like a courtroom gavel—announcing not merely that things are bad, but that the story is officially over.\n\nFlip the vocal pitch upward in front of a mountain ridge at sunrise, a virtuoso guitar solo, or a bowl of steaming plov, and the exact same word sheds every ounce of doom to mean 'unreal—I have no polite words left'."
+  },
+  "senses": [
+    {
+      "sense_id": "s1",
+      "pos": "noun",
+      "register_tags": [
+        "emphatic_intensifier",
+        "exclamatory_awe_or_pain"
+      ],
+      "definition": "Total disaster, collapse, or hopeless mess; the state of things having gone entirely to pieces.",
+      "examples": [
+        {
+          "text": "Завтра экзамен, а я ничего не выучил. Полный пиздец.",
+          "romanization": "Zavtra ekzamen, a ya nichego ne vyuchil. Polnyy pizdets.",
+          "english_gloss": "Exam tomorrow and I haven't studied anything. Total disaster.",
+          "tone_note": "Flat, resigned delivery; the word closes the thought like a verdict."
+        }
+      ]
+    },
+    {
+      "sense_id": "s2",
+      "pos": "predicative (impersonal) / interjection",
+      "register_tags": [
+        "exclamatory_awe_or_pain",
+        "dismissive_apathy"
+      ],
+      "definition": "Reflexive exclamation of dismay, shock, or fatalistic acceptance when something has gone wrong.",
+      "examples": [
+        {
+          "text": "Пиздец, телефон упал в унитаз.",
+          "romanization": "Pizdets, telefon upal v unitaz.",
+          "english_gloss": "Oh shit, the phone fell in the toilet.",
+          "tone_note": "Sharp intake of breath, falling pitch; nearly automatic."
+        }
+      ]
+    },
+    {
+      "sense_id": "s3",
+      "pos": "interjection",
+      "register_tags": [
+        "exclamatory_awe_or_pain",
+        "humorous"
+      ],
+      "definition": "Wide-eyed admiration or stunned approval for something overwhelmingly impressive, now often reversed in polarity.",
+      "examples": [
+        {
+          "text": "Ты видел, как он это сыграл? Пиздец!",
+          "romanization": "Ty videl, kak on eto sygral? Pizdets!",
+          "english_gloss": "Did you see how he played that? Unreal!",
+          "tone_note": "Rising, awed tone with a laugh; the same word as s2, flipped by intonation and context."
+        }
+      ]
+    }
+  ],
+  "social_life_and_register": "Russian draws a sharper legal and cultural moat around 'мат' ('mat'—the sacred-profane quartet of 'хуй', 'пизда', 'ебать', and 'блядь') than Western European languages draw around ordinary swearing. Under federal media and public-performance statutes, printing or broadcasting unbleeped 'пиздец' triggers administrative fines, forcing newspapers into coy dots ('п...ц') and spawning Russia's beloved furry stand-in 'песец' (the white Arctic fox, featured in countless memes as 'полный песец'—a 'chubby Arctic fox' standing in for 'complete catastrophe'). In private kitchens, garages, and trenches, meanwhile, Russians treat it less as dirt than as tragicomic philosophy.",
+  "etymology_and_history": {
+    "earliest_attestation": "Attested in Russian vernacular and folk usage from at least the nineteenth century; documented in twentieth-century Soviet and post-Soviet slang dictionaries.",
+    "story": "The word is built on the taboo noun 'пизда' (vulva, a term with ancient Slavic roots shared with Proto-Slavic *pьzda and cognate with obscene vocabulary across Indo-European) plus the abstract or collective suffix '-ец'. The suffix pattern is productive in Russian for forming nouns denoting a state, result, or extreme instance, and the resulting compound took on the sense of an ultimate, all-encompassing outcome. Folk-etymological claims that 'пиздец' derives from a Yiddish or German source are unsupported by historical philology; the internal Slavic derivation is the accepted account. Its semantic development follows the same arc as English 'fuck' or 'shit' in moving from literal anatomy toward pure emphasis, and its reversal into admiration is a recent, colloquial extension rather than a survival of an older meaning."
+  },
+  "expressions_and_innovations": [
+    {
+      "expression": "полный пиздец",
+      "romanization": "polnyy pizdets",
+      "literal_gloss": "complete pizdets",
+      "kind": "idiom",
+      "meaning_and_craft": "The adjective 'полный' (complete) intensifies the noun into an unmistakable verdict of total disaster; a staple of everyday complaint."
+    },
+    {
+      "expression": "пиздец котёнку, больше ссать не будет",
+      "romanization": "pizdets kotyonku, bol'she ssat' ne budet",
+      "literal_gloss": "pizdets to the kitten, it won't piss anymore",
+      "kind": "idiom",
+      "meaning_and_craft": "A traditional rhyming folk catchphrase, long used in childhood and barracks humor, pairing the word's crushing finality with a deliberately absurd, cute target. The final line (also rendered 'больше срать не будет') turns the closing rhyme into dark comedy; it has since been reinforced by internet circulation, but its roots predate the online meme."
+    },
+    {
+      "expression": "пиздец как",
+      "romanization": "pizdets kak",
+      "literal_gloss": "pizdets how",
+      "kind": "idiom",
+      "meaning_and_craft": "Intensifying construction meaning 'incredibly' or 'extremely', as in 'пиздец как больно' (incredibly painful)."
+    }
+  ],
+  "grammar_and_pronunciation": {
+    "parts_of_speech": [
+      "noun",
+      "predicative (impersonal)",
+      "interjection"
+    ],
+    "grammar_notes": "Functions as a masculine noun in the nominative (пиздец) and inflects through the regular second-declension paradigm when used substantively, though its most common forms are fixed exclamations. In predicative use it takes no subject and behaves like an impersonal statement. Intensifying phrases such as 'полный' or 'как' attach before the noun or adverb. The final '-ец' syllable carries the main stress and often lengthens in exclamatory use.",
+    "pronunciations": [
+      {
+        "region": "Standard Russian (ru-RU)",
+        "ipa": "/pʲɪzˈdʲet͡s/",
+        "say_it": "pyz-DYETS (stress on final syllable; palatalized 'd' followed by crisp 'ts' as in 'cats')",
+        "prosody_note": "Assimilates in rapid speech to [pʲɪzʲˈdʲet͡s]; drawing out the stressed vowel ('пиздееец') shifts the mood from shock to weary fatalism or awe."
+      }
+    ]
+  },
+  "regional_notes": [
+    {
+      "bcp47": "ru-UA",
+      "note": "Widely used in Ukrainian-Russian bilingual speech with the same semantic range; Ukrainian speakers often substitute the cognate 'пізда' with comparable force."
+    }
+  ],
+  "cross_linguistic_cousins": [
+    {
+      "bcp47": "en-US",
+      "target_entry_id": null,
+      "term": "shit",
+      "romanization": null,
+      "literal_gloss": "excrement",
+      "contrast_note": "English 'shit' covers a similar range of disaster, dismay, and admiration, but its literal source is scatological rather than the sexual anatomy underlying 'пиздец'."
+    },
+    {
+      "bcp47": "en-US",
+      "target_entry_id": "en:fuck",
+      "term": "fuck",
+      "romanization": null,
+      "literal_gloss": "to copulate",
+      "contrast_note": "Both words move from a sexual root into all-purpose emphasis, with 'пиздец' specializing more narrowly in total catastrophe and finality."
+    }
+  ],
+  "extensions": {
+    "x-scope-note": "Russian mat noun/predicative/interjection expressing total catastrophe, finality, or sheer awe."
+  },
+  "provenance": {
+    "methodology_version": "1.0",
+    "evidence_mode": "clean_room_parametric",
+    "pd_witness_ids": [],
+    "entry_revision": 2,
+    "created_at": "2026-12-07T02:25:34Z",
+    "updated_at": "2026-12-07T02:30:24Z",
+    "generation": {
+      "provider": "openrouter",
+      "model_id": "anthropic/claude-haiku-5.5",
+      "model_family": "anthropic",
+      "skill_id": "write-entry",
+      "skill_sha256": "310002dc5653382d",
+      "thinking_mode": "disabled",
+      "run_id": "rev-verify-2",
+      "usage": {
+        "input_tokens": 45181,
+        "cached_tokens": 0,
+        "output_tokens": 8098,
+        "reasoning_tokens": 0
+      }
+    },
+    "audits": [
+      {
+        "stage": "deterministic_validator",
+        "model_id": "vulgartongue.validate/2.0",
+        "model_family": "deterministic",
+        "skill_sha256": null,
+        "verdict": "pass",
+        "usage": null,
+        "audited_at": "2026-12-07T02:25:34Z"
+      },
+      {
+        "stage": "cross_family_critic",
+        "model_id": "google/gemini-3.8-flash",
+        "model_family": "google",
+        "skill_sha256": "61ff740d9c27b067",
+        "verdict": "revise",
+        "usage": {
+          "input_tokens": 3602,
+          "cached_tokens": 0,
+          "output_tokens": 427,
+          "reasoning_tokens": 0
+        },
+        "audited_at": "2026-12-07T02:25:39Z"
+      },
+      {
+        "stage": "deterministic_validator",
+        "model_id": "vulgartongue.validate/2.0",
+        "model_family": "deterministic",
+        "skill_sha256": null,
+        "verdict": "pass",
+        "usage": null,
+        "audited_at": "2026-12-07T02:30:24Z"
+      },
+      {
+        "stage": "cross_family_critic",
+        "model_id": "google/gemini-3.8-flash",
+        "model_family": "google",
+        "skill_sha256": "61ff740d9c27b067",
+        "verdict": "pass_with_notes",
+        "usage": {
+          "input_tokens": 9805,
+          "cached_tokens": 0,
+          "output_tokens": 273,
+          "reasoning_tokens": 0
+        },
+        "audited_at": "2026-12-07T02:30:28Z"
+      }
+    ]
+  },
+  "field_guide": {
+    "how_to_pull_it_off": "Murmur it under your breath with a slow head-shake when looking at a burst water pipe, a three-mile blizzard traffic jam, or a jaw-dropping sunset ('просто пиздец'). Aimed at a situation rather than a person, Russians treat it as existential poetry.",
+    "how_to_get_punched": "Drop it on live Russian broadcast media (administrative 'mat' fines apply), in front of someone's бабушка (babushka), or growl 'тебе пиздец' ('you're finished / dead meat') at a stranger—that's a literal physical threat.",
+    "emergency_swerve": "'Пи—пец!' ('pipets!'), 'Песец!' ('pesets' — 'Arctic fox!'), or 'Капец!' ('kapets!')"
+  },
+  "escalation_ladder": [
+    {
+      "rung": 1,
+      "expression": "блин / капец (blin / kapets)",
+      "romanization": "blin / kapets",
+      "vibe": "'Pancake!' — PG-rated spilled tea"
+    },
+    {
+      "rung": 2,
+      "expression": "пипец / полный песец",
+      "romanization": "pipets / polnyy pesets",
+      "vibe": "The fluffy white 'Arctic fox' of doom has arrived (office-safe)"
+    },
+    {
+      "rung": 3,
+      "expression": "пиздец (quietly)",
+      "romanization": "pizdets",
+      "vibe": "Missed the last metro train in February"
+    },
+    {
+      "rung": 4,
+      "expression": "полный пиздец!",
+      "romanization": "polnyy pizdets!",
+      "vibe": "Total, unrecoverable operational collapse"
+    }
+  ]
+}

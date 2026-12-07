@@ -1,0 +1,171 @@
+{
+  "schema_version": "2.1.0",
+  "id": "en:kike",
+  "license": "CC0-1.0",
+  "headword": {
+    "lemma": "kike",
+    "bcp47": "en",
+    "iso639_3": "eng",
+    "script": "Latn",
+    "romanization": null,
+    "unit_type": "simplex_word",
+    "lect_register": "general_vernacular",
+    "root_lemma_id": null,
+    "literal_gloss": "derogatory antisemitic epithet targeting Jewish people",
+    "orthographic_variants": [
+      {
+        "form": "kyke",
+        "script": "Latn",
+        "romanization": null,
+        "note": "Early twentieth-century print spelling attested in American theatrical sheets and newspapers between c. 1904 and the 1930s."
+      }
+    ]
+  },
+  "classification": {
+    "primary_category": "slur_and_epithet",
+    "categories": [
+      "slur_and_epithet"
+    ],
+    "taboo_domains": [
+      "group_identity_and_bigotry"
+    ],
+    "formation_mechanisms": [
+      "clipping_or_apocope"
+    ],
+    "polarity_profile": "strictly_pejorative",
+    "directionality": [
+      "second_person_targeted",
+      "third_person_referential"
+    ],
+    "in_group_constraint": "targeted_identity_in_group_only",
+    "vitality": "taboo_marginalized_hate_speech",
+    "taboo_score": 5
+  },
+  "safety": {
+    "access_tier": "gated_slur",
+    "target_axes": [
+      "ethnicity_nationality",
+      "religion_sect"
+    ],
+    "targeted_groups": [
+      "Jewish people"
+    ],
+    "reclamation_status": "ironic_satirical_only"
+  },
+  "upfront": {
+    "one_liner": "An unmistakably hostile American-coined antisemitic slur with no casual or benign currency outside rare, pointed Jewish satire.",
+    "plain_english": "Unlike everyday obscenities that bend toward warmth or punctuation among friends, 'kike' carries a single social charge in contemporary English: targeted antisemitic hostility. Coined in the United States around the turn of the twentieth century during the mass migration of Eastern European Jews, it moved within a single generation from an intra-ethnic status sneer along New York's garment and Vaudeville corridors into the core vocabulary of nativist, fascist, and white-supremacist bigotry.\n\nEncountered today outside historical scholarship or deliberate anti-bigotry satire by Jewish writers and comedians, the word signals ethnic malice rather than ordinary profanity."
+  },
+  "senses": [
+    {
+      "sense_id": "s1",
+      "pos": "noun (countable) / attributive",
+      "register_tags": [
+        "dehumanizing_slur",
+        "hostile"
+      ],
+      "definition": "Contemptuous ethnic and religious slur used to demean, intimidate, or exclude Jewish individuals and communities.",
+      "examples": []
+    },
+    {
+      "sense_id": "s2",
+      "pos": "noun",
+      "register_tags": [
+        "reclaimed_insider"
+      ],
+      "definition": "Pointed, self-aware deployment by Jewish comedians and writers (most famously Lenny Bruce in his 1960s stage monologues) confronting assimilation anxieties and antisemitism head-on—never adopted as a broad, warm communal identity label.",
+      "examples": []
+    }
+  ],
+  "social_life_and_register": "In twenty-first-century English, the word is universally recognized across North America yet completely marginalized from ordinary colloquial life—appearing almost exclusively in overt antisemitic harassment, vandalism, and extremist online forums (where typographic substitutions and dog-whistles attempt to dodge automated filters). Unlike 'queer' or North London football-terrace 'Yid', it has never undergone broad in-group reclamation.",
+  "etymology_and_history": {
+    "earliest_attestation": "c. 1904–1905 in American print (theatrical trade press and Lower East Side sketches), reflecting spoken coinage in the 1880s–1890s.",
+    "story": "Two philological explanations compete, and careful scholarship keeps the boundary between evidence and legend clear:\n\n1. The Slavic '-ki / -ky' surname hypothesis (developed at length in H. L. Mencken's 1936 fourth edition and 1945 Supplement I of 'The American Language'): Earlier, assimilated German-Jewish Americans in the late nineteenth century looked down on newly arriving Russian and Polish Jewish immigrants whose family names often ended in '-ki' or '-ky' (Levinsky, Brodsky). Calling them 'kikis' or 'kikes' began as an internal class sneer ('uncouth Eastern European greenhorn') in garment-district and Vaudeville slang before Gentile antisemites seized the term in the 1910s–1920s and aimed it at all Jews indiscriminately.\n\n2. The Ellis Island 'kikel' hypothesis (popularized by Leo Rosten in 'The Joys of Yiddish', 1968): Illiterate Jewish immigrants arriving at Ellis Island refused to sign entry forms with the customary 'X'—associating the cross with forced conversion and pogroms—and instead drew a small circle, Yiddish 'קײַקל' (romanized 'kaykl' or 'kikel', pronounced /ˈkaɪkl̩/, rhyming with 'cycle'). Immigration inspectors allegedly called circle-signers 'kikels' and clipped it to 'kikes' (/kaɪks/). While the phonetic bridge (/ˈkaɪkl̩/ -> /kaɪk/) and religious detail are vivid, no nineteenth-century Ellis Island inspector records have yet surfaced to corroborate the story contemporaneously."
+  },
+  "expressions_and_innovations": [],
+  "grammar_and_pronunciation": {
+    "parts_of_speech": [
+      "noun",
+      "attributive noun"
+    ],
+    "grammar_notes": "Morphologically rigid: takes regular plural '-s' and occasional hostile attributive use, resisting the grammatical branching seen in general profanity.",
+    "pronunciations": [
+      {
+        "region": "General American & British English (en-US / en-GB)",
+        "ipa": "/kaɪk/",
+        "say_it": "kyke (rhymes with 'bike')",
+        "prosody_note": null
+      }
+    ]
+  },
+  "regional_notes": [
+    {
+      "bcp47": "en-US",
+      "note": "Country of coinage; universally recognized as a high-severity antisemitic slur despite zero neutral conversational use."
+    },
+    {
+      "bcp47": "en-GB",
+      "note": "Recognized primarily via American print, cinema, and online extremism alongside older British-attested 'yid'."
+    }
+  ],
+  "cross_linguistic_cousins": [
+    {
+      "bcp47": "ru",
+      "target_entry_id": null,
+      "term": "жид",
+      "romanization": "zhid",
+      "literal_gloss": "pejorative ethnonym for a Jew",
+      "contrast_note": "Shows how cognate ethnonyms diverge sharply across Slavic borders: Polish 'Żyd' remains the completely standard, respectful word for 'Jew', whereas modern Russian 'жид' hardened into an unmistakable antisemitic slur (replaced in neutral Russian by 'еврей')."
+    },
+    {
+      "bcp47": "fr-FR",
+      "target_entry_id": null,
+      "term": "youpin",
+      "romanization": null,
+      "literal_gloss": "derogatory antisemitic epithet",
+      "contrast_note": "Coined in late-1880s/1890s Paris around the Dreyfus Affair (likely reshaped from Arabic/Hebrew 'yahūdī'), matching 'kike' closely in chronology and political virulence."
+    }
+  ],
+  "provenance": {
+    "methodology_version": "1.0",
+    "evidence_mode": "clean_room_parametric",
+    "pd_witness_ids": [],
+    "entry_revision": 2,
+    "created_at": "2026-12-07T01:50:00Z",
+    "updated_at": "2026-12-07T02:11:00Z",
+    "generation": {
+      "provider": "editorial",
+      "model_id": "gold-exemplar-v2",
+      "model_family": "human",
+      "skill_id": "write-entry",
+      "skill_sha256": "bootstrap-exemplar",
+      "thinking_mode": "not_applicable",
+      "run_id": null,
+      "usage": {
+        "input_tokens": 0,
+        "cached_tokens": 0,
+        "output_tokens": 0,
+        "reasoning_tokens": 0
+      }
+    },
+    "audits": [
+      {
+        "stage": "human_signoff",
+        "model_id": "lexicography-auditor-pass-1",
+        "model_family": "google",
+        "skill_sha256": "bootstrap-audit",
+        "verdict": "pass",
+        "usage": null,
+        "audited_at": "2026-12-07T02:11:00Z"
+      }
+    ]
+  },
+  "extensions": {
+    "x-exemplar": {
+      "tier": "gated_slur",
+      "role": "gold_standard_gated_slur"
+    }
+  },
+  "field_guide": null,
+  "escalation_ladder": []
+}

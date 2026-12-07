@@ -1,0 +1,682 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vulgartongue.org/schemas/entry.schema.json",
+  "title": "Vulgar Tongue Dictionary Entry (v2.1.0)",
+  "description": "Unhobbled, researcher-grade, extensible multilingual schema for slang, vulgarities, obscenities, oaths, reclaimed terms, and gated sociolinguistic documentation of slurs.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "id",
+    "license",
+    "headword",
+    "classification",
+    "safety",
+    "upfront",
+    "senses",
+    "social_life_and_register",
+    "etymology_and_history",
+    "grammar_and_pronunciation",
+    "provenance"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "2.1.0"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)*:[a-z0-9_-]+(\\.[0-9]+)?$",
+      "description": "Canonical identifier: '<bcp47>:<ascii_slug>' with optional '.<homograph_index>' (e.g., 'en:fuck', 'fr-CA:tabarnak', 'en:faggot.1')."
+    },
+    "license": {
+      "type": "string",
+      "const": "CC0-1.0"
+    },
+    "headword": {
+      "type": "object",
+      "required": ["lemma", "bcp47", "iso639_3", "script", "unit_type", "literal_gloss"],
+      "additionalProperties": false,
+      "properties": {
+        "lemma": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Canonical headword or expression in native script—never bowdlerized with asterisks or dashes."
+        },
+        "bcp47": {
+          "type": "string",
+          "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]+)*$",
+          "description": "Primary BCP-47 language or regional lect tag registered in data/languages.json (e.g., 'en', 'fr-CA', 'hi', 'yue', 'es-AR', 'ar-LB')."
+        },
+        "iso639_3": {
+          "type": "string",
+          "pattern": "^[a-z]{3}$",
+          "description": "Three-letter ISO 639-3 code resolving macro-language ambiguity (e.g., 'eng', 'hin', 'cmn', 'yue', 'arz', 'apc')."
+        },
+        "script": {
+          "type": "string",
+          "pattern": "^[A-Z][a-z]{3}$",
+          "description": "ISO 15924 script code (e.g., 'Latn', 'Deva', 'Cyrl', 'Arab', 'Hant', 'Hans', 'Jpan', 'Kore', 'Taml')."
+        },
+        "romanization": {
+          "type": ["string", "null"],
+          "description": "Standard scholarly/colloquial romanization when script != 'Latn'; null for Latin-script lemmas."
+        },
+        "unit_type": {
+          "type": "string",
+          "enum": [
+            "simplex_word",
+            "compound",
+            "phrasal_verb",
+            "idiomatic_phrase",
+            "clausal_formula",
+            "affix_or_particle",
+            "initialism_abbreviation"
+          ]
+        },
+        "lect_register": {
+          "type": "string",
+          "enum": [
+            "general_vernacular",
+            "street_colloquial",
+            "regional_dialect",
+            "cant_cryptolect",
+            "youth_or_internet",
+            "historical_archaic"
+          ]
+        },
+        "root_lemma_id": {
+          "type": ["string", "null"],
+          "description": "Optional canonical ID of parent root (e.g., linking 'en:clusterfuck' -> 'en:fuck' or 'ru:пиздец' -> 'ru:пизда')."
+        },
+        "literal_gloss": {
+          "type": "string",
+          "description": "Concise literal or morphological surface meaning."
+        },
+        "orthographic_variants": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["form", "note"],
+            "additionalProperties": false,
+            "properties": {
+              "form": { "type": "string", "minLength": 1 },
+              "script": { "type": "string", "pattern": "^[A-Z][a-z]{3}$" },
+              "romanization": { "type": ["string", "null"] },
+              "note": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "classification": {
+      "type": "object",
+      "required": [
+        "primary_category",
+        "categories",
+        "taboo_domains",
+        "formation_mechanisms",
+        "polarity_profile",
+        "directionality",
+        "in_group_constraint",
+        "vitality",
+        "taboo_score"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "primary_category": { "$ref": "#/$defs/pragmatic_category" },
+        "categories": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/pragmatic_category" }
+        },
+        "taboo_domains": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/taboo_domain" }
+        },
+        "formation_mechanisms": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "inherited_root",
+              "compounding",
+              "affixation_derivation",
+              "syllable_reversal",
+              "rhyming_slang",
+              "tonal_or_homophone_pun",
+              "phonetic_mincing",
+              "clipping_or_apocope",
+              "initialism_acronym",
+              "expletive_infixation_tmesis",
+              "reduplication",
+              "loanword",
+              "calque",
+              "sacred_profanation",
+              "disease_invocation",
+              "algospeak_respelling",
+              "semantic_inversion",
+              "bleaching"
+            ]
+          }
+        },
+        "polarity_profile": {
+          "type": "string",
+          "enum": [
+            "bipolar_intimacy_dependent",
+            "bipolar_context_dependent",
+            "playful_or_mild",
+            "bleached_intensifier",
+            "in_group_reclaimed_asymmetric",
+            "strictly_pejorative"
+          ]
+        },
+        "directionality": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "second_person_targeted",
+              "third_person_referential",
+              "self_directed",
+              "non_directed_exclamatory",
+              "discourse_filler"
+            ]
+          }
+        },
+        "in_group_constraint": {
+          "type": "string",
+          "enum": [
+            "none",
+            "peer_intimacy_required",
+            "targeted_identity_in_group_only"
+          ]
+        },
+        "vitality": {
+          "type": "string",
+          "enum": [
+            "active_ubiquitous",
+            "active_regional_or_subcultural",
+            "emerging_coinage",
+            "receding_dated",
+            "historical_obsolete",
+            "taboo_marginalized_hate_speech"
+          ]
+        },
+        "taboo_score": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5,
+          "description": "1 = mild/minced, 2 = salty casual, 3 = strong vulgarity, 4 = heavy obscenity/blasphemy, 5 = severe taboo or dehumanizing slur."
+        }
+      }
+    },
+    "safety": {
+      "type": "object",
+      "required": ["access_tier"],
+      "additionalProperties": false,
+      "description": "Compact machine-readable tier & target metadata. Warning banners and links to /editorial/why-we-document-slurs are rendered deterministically by UI/exporter without per-word prose boilerplate.",
+      "properties": {
+        "access_tier": {
+          "type": "string",
+          "enum": ["open", "contextual_reclaimed", "gated_slur"]
+        },
+        "target_axes": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "race",
+              "ethnicity_nationality",
+              "caste_descent",
+              "religion_sect",
+              "sex_gender_misogyny",
+              "sexual_orientation",
+              "gender_identity",
+              "disability",
+              "class_occupation"
+            ]
+          }
+        },
+        "targeted_groups": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 2 }
+        },
+        "reclamation_status": {
+          "type": "string",
+          "enum": [
+            "not_applicable",
+            "unreclaimed",
+            "ironic_satirical_only",
+            "contested_partial",
+            "widely_reclaimed"
+          ]
+        }
+      }
+    },
+    "upfront": {
+      "type": "object",
+      "required": ["one_liner", "plain_english"],
+      "additionalProperties": false,
+      "properties": {
+        "one_liner": {
+          "type": "string",
+          "description": "Crisp single-sentence hook capturing what the word is and what it does."
+        },
+        "plain_english": {
+          "type": "string",
+          "description": "1-2 vivid, conversational paragraphs answering how this word sounds and feels in real rooms—without repeating etymology or sense definitions."
+        }
+      }
+    },
+    "senses": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Lexical & pragmatic senses ordered strictly by modern living frequency first, specialist/reclaimed/formal senses second, and historical/archaic senses last.",
+      "items": {
+        "type": "object",
+        "required": ["sense_id", "pos", "register_tags", "definition"],
+        "additionalProperties": false,
+        "properties": {
+          "sense_id": {
+            "type": "string",
+            "pattern": "^s[1-9][0-9]*$"
+          },
+          "pos": {
+            "type": "string",
+            "description": "Part of speech or syntactic role for this sense (e.g., 'verb', 'noun', 'interjection', 'infix / adverb')."
+          },
+          "register_tags": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "enum": [
+                "literal",
+                "erotic",
+                "hostile",
+                "humorous",
+                "warm_affectionate",
+                "solidarity_banter",
+                "exclamatory_awe_or_pain",
+                "emphatic_intensifier",
+                "dismissive_apathy",
+                "self_deprecating",
+                "reclaimed_insider",
+                "dehumanizing_slur",
+                "historical_archaic"
+              ]
+            }
+          },
+          "definition": {
+            "type": "string"
+          },
+          "examples": {
+            "type": "array",
+            "description": "Natural illustrative utterances. Optional/empty on gated_slur senses so models never fabricate synthetic hate speech.",
+            "items": {
+              "type": "object",
+              "required": ["text", "tone_note"],
+              "additionalProperties": false,
+              "properties": {
+                "text": { "type": "string" },
+                "romanization": { "type": ["string", "null"] },
+                "english_gloss": { "type": ["string", "null"] },
+                "tone_note": { "type": "string" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "social_life_and_register": {
+      "type": "string",
+      "description": "Unhobbled prose explaining how speaker identity, intimacy, vocal prosody, elders, workplaces, or media shape how the word lands in real life—focusing only on what is genuinely distinctive about this word."
+    },
+    "field_guide": {
+      "type": ["object", "null"],
+      "description": "Practical, witty street-survival guide for 'open' and 'contextual_reclaimed' entries; MUST be null on 'gated_slur' entries.",
+      "required": ["how_to_pull_it_off", "how_to_get_punched", "emergency_swerve"],
+      "additionalProperties": false,
+      "properties": {
+        "how_to_pull_it_off": {
+          "type": "string",
+          "description": "Green lights: the exact grin, prosody, social bond, or syntactic frame that makes it land warmly, funnily, or naturally."
+        },
+        "how_to_get_punched": {
+          "type": "string",
+          "description": "Red zones: the fastest way an outsider or careless speaker starts a brawl, freezes a room, or gets fired with this word."
+        },
+        "emergency_swerve": {
+          "type": ["string", "null"],
+          "description": "Mid-syllable Grandma/boss bailout (e.g., 'Bh—ains ki aankh!', 'Tabar—nouche!', 'F—udge!'), or null if none exists."
+        }
+      }
+    },
+    "escalation_ladder": {
+      "type": "array",
+      "maxItems": 6,
+      "description": "Optional 3-5 rung voltage thermometer showing where this word sits from mild minced oath to nuclear compound curse (must be empty [] on gated_slur).",
+      "items": {
+        "type": "object",
+        "required": ["rung", "expression", "vibe"],
+        "additionalProperties": false,
+        "properties": {
+          "rung": { "type": "integer", "minimum": 1, "maximum": 5 },
+          "expression": { "type": "string" },
+          "romanization": { "type": ["string", "null"] },
+          "vibe": { "type": "string" }
+        }
+      }
+    },
+    "etymology_and_history": {
+      "type": "object",
+      "required": ["earliest_attestation", "story"],
+      "additionalProperties": false,
+      "properties": {
+        "earliest_attestation": {
+          "type": "string",
+          "description": "Century/era and linguistic stratum of earliest attestation or coinage."
+        },
+        "story": {
+          "type": "string",
+          "description": "Unified narrative tracing roots, cognates, bastardizations, semantic flips, euphemism treadmills, and debunked folk-etymology myths."
+        }
+      }
+    },
+    "expressions_and_innovations": {
+      "type": "array",
+      "description": "Compound curses, idioms, tmesis, minced swerves, and subcultural coinages. May be empty [] when none apply or on gated_slur entries.",
+      "items": {
+        "type": "object",
+        "required": ["expression", "kind", "meaning_and_craft"],
+        "additionalProperties": false,
+        "properties": {
+          "expression": { "type": "string" },
+          "romanization": { "type": ["string", "null"] },
+          "literal_gloss": { "type": ["string", "null"] },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "compound_curse",
+              "idiom",
+              "tmesis_infixation",
+              "minced_swerve",
+              "verbal_roast",
+              "wordplay_or_pun",
+              "sacred_or_kinship_stacking",
+              "subcultural_coinage",
+              "algospeak_evasion"
+            ]
+          },
+          "meaning_and_craft": {
+            "type": "string",
+            "description": "What it means and what makes the metaphor, rhythm, or swerve land."
+          }
+        }
+      }
+    },
+    "grammar_and_pronunciation": {
+      "type": "object",
+      "required": ["parts_of_speech", "grammar_notes", "pronunciations"],
+      "additionalProperties": false,
+      "properties": {
+        "parts_of_speech": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string" }
+        },
+        "grammar_notes": {
+          "type": "string",
+          "description": "Morphological behavior, case/clitic patterns, infix prosody, or consonant-drop switches."
+        },
+        "pronunciations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["region", "ipa", "say_it"],
+            "additionalProperties": false,
+            "properties": {
+              "region": { "type": "string" },
+              "ipa": { "type": "string" },
+              "say_it": { "type": "string" },
+              "prosody_note": { "type": ["string", "null"] }
+            }
+          }
+        }
+      }
+    },
+    "regional_notes": {
+      "type": "array",
+      "description": "Optional regional twists across varieties (may be empty [] if bcp47 is already a specific regional lect).",
+      "items": {
+        "type": "object",
+        "required": ["bcp47", "note"],
+        "additionalProperties": false,
+        "properties": {
+          "bcp47": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "cross_linguistic_cousins": {
+      "type": "array",
+      "description": "Optional curated cross-linguistic parallels illuminating shared swearing engines or telling contrasts.",
+      "items": {
+        "type": "object",
+        "required": ["bcp47", "term", "literal_gloss", "contrast_note"],
+        "additionalProperties": false,
+        "properties": {
+          "bcp47": { "type": "string" },
+          "target_entry_id": { "type": ["string", "null"] },
+          "term": { "type": "string" },
+          "romanization": { "type": ["string", "null"] },
+          "literal_gloss": { "type": "string" },
+          "contrast_note": { "type": "string" }
+        }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "methodology_version",
+        "evidence_mode",
+        "entry_revision",
+        "created_at",
+        "updated_at",
+        "generation",
+        "audits"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "methodology_version": { "type": "string", "const": "1.0" },
+        "evidence_mode": {
+          "type": "string",
+          "enum": ["clean_room_parametric", "pd_witness_grounded", "human_editorial"]
+        },
+        "pd_witness_ids": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Verified local public-domain witness IDs only; empty [] for pure parametric clean-room generation."
+        },
+        "entry_revision": { "type": "integer", "minimum": 1 },
+        "created_at": { "type": "string" },
+        "updated_at": { "type": "string" },
+        "generation": {
+          "type": "object",
+          "required": [
+            "provider",
+            "model_id",
+            "model_family",
+            "skill_id",
+            "skill_sha256",
+            "thinking_mode",
+            "usage"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "provider": { "type": "string" },
+            "model_id": { "type": "string" },
+            "model_family": {
+              "type": "string",
+              "enum": [
+                "human",
+                "anthropic",
+                "google",
+                "deepseek",
+                "openai",
+                "mistral",
+                "meta",
+                "xai",
+                "qwen",
+                "subq",
+                "other"
+              ]
+            },
+            "skill_id": { "type": "string" },
+            "skill_sha256": { "type": "string" },
+            "thinking_mode": {
+              "type": "string",
+              "enum": ["disabled", "minimal", "enabled", "not_applicable"]
+            },
+            "run_id": { "type": ["string", "null"] },
+            "usage": {
+              "type": "object",
+              "required": ["input_tokens", "cached_tokens", "output_tokens", "reasoning_tokens"],
+              "additionalProperties": false,
+              "properties": {
+                "input_tokens": { "type": "integer", "minimum": 0 },
+                "cached_tokens": { "type": "integer", "minimum": 0 },
+                "output_tokens": { "type": "integer", "minimum": 0 },
+                "reasoning_tokens": { "type": "integer", "minimum": 0 }
+              }
+            }
+          }
+        },
+        "audits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["stage", "model_id", "model_family", "verdict", "audited_at"],
+            "additionalProperties": false,
+            "properties": {
+              "stage": {
+                "type": "string",
+                "enum": ["deterministic_validator", "cross_family_critic", "human_signoff"]
+              },
+              "model_id": { "type": "string" },
+              "model_family": { "type": "string" },
+              "skill_sha256": { "type": ["string", "null"] },
+              "verdict": {
+                "type": "string",
+                "enum": ["pass", "pass_with_notes", "revise", "fail"]
+              },
+              "usage": {
+                "type": ["object", "null"],
+                "properties": {
+                  "input_tokens": { "type": "integer", "minimum": 0 },
+                  "cached_tokens": { "type": "integer", "minimum": 0 },
+                  "output_tokens": { "type": "integer", "minimum": 0 },
+                  "reasoning_tokens": { "type": "integer", "minimum": 0 }
+                }
+              },
+              "audited_at": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "description": "Open namespace for future versioned blocks (e.g., 'x-audio', 'x-corpus-freq', 'x-dialect-atlas').",
+      "additionalProperties": true
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "safety": {
+            "properties": { "access_tier": { "const": "gated_slur" } },
+            "required": ["access_tier"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "safety": {
+            "required": ["access_tier", "target_axes", "targeted_groups", "reclamation_status"],
+            "properties": {
+              "target_axes": { "minItems": 1 },
+              "targeted_groups": { "minItems": 1 }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "safety": {
+            "properties": { "access_tier": { "const": "contextual_reclaimed" } },
+            "required": ["access_tier"]
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "safety": {
+            "required": ["access_tier", "target_axes", "targeted_groups", "reclamation_status"],
+            "properties": {
+              "target_axes": { "minItems": 1 },
+              "targeted_groups": { "minItems": 1 }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "pragmatic_category": {
+      "type": "string",
+      "enum": [
+        "obscenity",
+        "vulgarity",
+        "slang",
+        "affectionate_profanity",
+        "blasphemy_and_oaths",
+        "minced_oath_and_euphemism",
+        "creative_insult_and_roast",
+        "curse_and_malediction",
+        "cant_argot_and_cryptolect",
+        "intensifier_and_expletive",
+        "reclaimed_term",
+        "slur_and_epithet"
+      ]
+    },
+    "taboo_domain": {
+      "type": "string",
+      "enum": [
+        "sex_and_genitalia",
+        "scatology_and_body",
+        "sacred_and_liturgical",
+        "kinship_and_honor",
+        "disease_and_mortality",
+        "animality_and_dehumanization",
+        "intellect_and_folly",
+        "class_crime_and_vice",
+        "group_identity_and_bigotry"
+      ]
+    }
+  }
+}

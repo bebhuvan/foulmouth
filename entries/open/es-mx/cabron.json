@@ -1,0 +1,420 @@
+{
+  "schema_version": "2.1.0",
+  "id": "es-MX:cabron",
+  "license": "CC0-1.0",
+  "headword": {
+    "lemma": "cabrón",
+    "bcp47": "es-MX",
+    "iso639_3": "spa",
+    "script": "Latn",
+    "romanization": null,
+    "unit_type": "simplex_word",
+    "lect_register": "general_vernacular",
+    "root_lemma_id": null,
+    "literal_gloss": "billy-goat, he-goat; by extension a cuckold",
+    "orthographic_variants": [
+      {
+        "form": "cabrona",
+        "script": "Latn",
+        "romanization": null,
+        "note": "Feminine form, no milder than the masculine and often sharper: it can be an affectionate title between women or a fighting word aimed at anyone."
+      },
+      {
+        "form": "cabronazo",
+        "script": "Latn",
+        "romanization": null,
+        "note": "Augmentative that cranks either the insult or the admiration sky-high; tone decides which."
+      },
+      {
+        "form": "cabroncito / cabroncita",
+        "script": "Latn",
+        "romanization": null,
+        "note": "Diminutive used to soften, ironize, or tease; sometimes a half-joking evasion around children and grandparents."
+      },
+      {
+        "form": "cabron",
+        "script": "Latn",
+        "romanization": null,
+        "note": "Unaccented keyboard and text-message spelling; the stress stays on the final syllable in speech."
+      }
+    ]
+  },
+  "classification": {
+    "primary_category": "vulgarity",
+    "categories": [
+      "vulgarity",
+      "slang",
+      "creative_insult_and_roast",
+      "affectionate_profanity",
+      "intensifier_and_expletive"
+    ],
+    "taboo_domains": [
+      "kinship_and_honor",
+      "sex_and_genitalia",
+      "animality_and_dehumanization"
+    ],
+    "formation_mechanisms": [
+      "inherited_root",
+      "affixation_derivation",
+      "semantic_inversion",
+      "bleaching"
+    ],
+    "polarity_profile": "bipolar_intimacy_dependent",
+    "directionality": [
+      "second_person_targeted",
+      "third_person_referential",
+      "self_directed",
+      "non_directed_exclamatory",
+      "discourse_filler"
+    ],
+    "in_group_constraint": "none",
+    "vitality": "active_ubiquitous",
+    "taboo_score": 4
+  },
+  "safety": {
+    "access_tier": "open",
+    "reclamation_status": "not_applicable"
+  },
+  "upfront": {
+    "one_liner": "Mexico's all-purpose profane workhorse: a goat-horned insult that doubles as 'holy shit', 'you absolute legend', and the punctuation mark at the end of half the country's sentences.",
+    "plain_english": "The word arrives with a soft, lazy start—ka, the tongue giving a single light tap at the r, the o wide and round, then the heavy door of the final -ón slamming shut with the stress. In a Mexico City traffic jam it is exhaled through the window like smoke. In a cantina it is shouted across three tables with a grin. In a grandmother's kitchen it is swallowed mid-syllable and replaced with something demure.\n\nWhat makes cabrón so unmistakably Mexican is how little the goat has to do with any of it. A stranger who cuts you off is a cabrón; your best friend since primary school is also a cabrón; the exam you just failed is cabrón; the taco stand that stays open until four is cabrón in the admiring sense; and the single word, dropped flat after someone tells you their car was stolen, can carry more sympathy than a paragraph. The face, the pitch, and whether you keep that final consonant soft or bite it off decide whether it means 'bastard', 'mate', 'badass', or 'damn'."
+  },
+  "senses": [
+    {
+      "sense_id": "s1",
+      "pos": "noun / vocative epithet",
+      "register_tags": [
+        "hostile"
+      ],
+      "definition": "A sharp personal insult: bastard, asshole, son of a bitch. It questions someone's decency, intelligence, or parentage, and with a stranger it invites a fight.",
+      "examples": [
+        {
+          "text": "No seas cabrón, devuélveme el dinero que te presté.",
+          "romanization": null,
+          "english_gloss": "Don't be a bastard, give me back the money I lent you.",
+          "tone_note": "Flat, clipped, full final -ón: the stress lands like a finger poked into a chest."
+        },
+        {
+          "text": "Ese cabrón me cerró la puerta en la cara y ni se disculpó.",
+          "romanization": null,
+          "english_gloss": "That fucker slammed the door in my face and didn't even apologize.",
+          "tone_note": "Third-person referential use, common while venting about a driver, a boss, or a politician."
+        }
+      ]
+    },
+    {
+      "sense_id": "s2",
+      "pos": "interjection",
+      "register_tags": [
+        "exclamatory_awe_or_pain",
+        "emphatic_intensifier"
+      ],
+      "definition": "An all-purpose exclamation of shock, pain, awe, dismay, or delighted disbelief: 'holy shit!', 'damn!', 'no way!'",
+      "examples": [
+        {
+          "text": "¡Cabrón, casi nos estampamos contra el camión!",
+          "romanization": null,
+          "english_gloss": "Holy shit, we almost smashed into that truck!",
+          "tone_note": "High, fast, often with the first syllable stretched and the final -n clipped by adrenaline."
+        },
+        {
+          "text": "¡Ah, cabrón! Pensé que no venías a la boda.",
+          "romanization": null,
+          "english_gloss": "Oh, you bastard! I thought you weren't coming to the wedding.",
+          "tone_note": "Warm surprise with a rising then falling contour; nothing hostile in it."
+        }
+      ]
+    },
+    {
+      "sense_id": "s3",
+      "pos": "adjective (often predicative: 'está cabrón')",
+      "register_tags": [
+        "emphatic_intensifier",
+        "humorous"
+      ],
+      "definition": "Formidable, brutal, intense, or extremely difficult—applied to situations, tasks, prices, traffic, exams, or people who are tough, cunning, or stubborn. With the right face it flips into admiration.",
+      "examples": [
+        {
+          "text": "Está cabrón el examen de cálculo, no mames.",
+          "romanization": null,
+          "english_gloss": "The calculus exam is brutal, seriously.",
+          "tone_note": "Commiserating; the word carries the weight of the whole complaint."
+        },
+        {
+          "text": "Eres bien cabrón para negociar, compa.",
+          "romanization": null,
+          "english_gloss": "You're seriously sharp at negotiating, mate.",
+          "tone_note": "Admiring, with a grin; the same words with a hard stare become an accusation of ruthlessness."
+        }
+      ]
+    },
+    {
+      "sense_id": "s4",
+      "pos": "noun / vocative (solidarity)",
+      "register_tags": [
+        "warm_affectionate",
+        "solidarity_banter"
+      ],
+      "definition": "A rowdy term of address among close friends, especially between men, marking trust so easy that politeness would feel cold.",
+      "examples": [
+        {
+          "text": "¿Cómo estás, cabrón? ¡Cuánto tiempo sin verte!",
+          "romanization": null,
+          "english_gloss": "How've you been, you old bastard? Long time no see!",
+          "tone_note": "Open arms, big smile, the final syllable almost sung."
+        },
+        {
+          "text": "Ándale, cabrón, tú puedes.",
+          "romanization": null,
+          "english_gloss": "Come on, man, you've got this.",
+          "tone_note": "Between teammates or friends, it functions as a boost rather than a jab."
+        }
+      ]
+    },
+    {
+      "sense_id": "s5",
+      "pos": "discourse particle / intensifier",
+      "register_tags": [
+        "emphatic_intensifier",
+        "humorous"
+      ],
+      "definition": "A clause-final or clause-initial punctuation mark that adds emphasis, solidarity, or mock indignation without adding any goat whatsoever: 'no manches, cabrón', 'a huevo, cabrón'.",
+      "examples": [
+        {
+          "text": "No manches, cabrón, ¿en serio te ganaste la lotería?",
+          "romanization": null,
+          "english_gloss": "No way, dude, you actually won the lottery?",
+          "tone_note": "The word becomes a rhythm beat at the end of the clause; removing it makes the sentence feel oddly formal."
+        }
+      ]
+    },
+    {
+      "sense_id": "s6",
+      "pos": "noun (literal / historical)",
+      "register_tags": [
+        "literal",
+        "historical_archaic"
+      ],
+      "definition": "A billy goat or he-goat; hence, historically, a cuckold: a husband whose wife has taken another lover, imagined as wearing the goat's horns.",
+      "examples": [
+        {
+          "text": "El cabrón del corral se comió la cerca otra vez.",
+          "romanization": null,
+          "english_gloss": "The billy goat in the pen ate the fence again.",
+          "tone_note": "Literal rural use, still alive among people who keep animals."
+        }
+      ]
+    }
+  ],
+  "social_life_and_register": "Cabrón is the clearest proof that Mexican Spanish does not treat profanity as a separate register so much as a grammar of intimacy. Between men who know each other, calling someone cabrón can be warmer than calling them amigo, because it says you have survived each other. In a formal office, the same word can end a career. The feminine cabrona is its own creature: between women it can be a badge of respect and affection, while aimed by a man at a woman he does not know it is a serious provocation. Age matters enormously: saying it to a friend's father, a grandparent, or a police officer is a different act from saying it to your soccer teammate. And because Mexico's class and color lines run deep, a word exchanged between equals on a construction site can sound very different when a customer uses it toward a waiter. Meanwhile güey, wey, and hijo de la chingada compete for the same ecological niche, which keeps cabrón elastic, never quite settled.",
+  "field_guide": {
+    "how_to_pull_it_off": "Save it for people who already greet you with an insult or a slap on the back. Grin, stretch the final syllable, and attach it to something shared: 'estás cabrón, compa' (admiration), 'está cabrón el tráfico' (solidarity), 'ándale, cabrón' (encouragement). At the end of a sentence it works best as seasoning, not as the main dish.",
+    "how_to_get_punched": "Drop a flat, fully stressed 'cabrón' on a stranger in traffic, at a bar, or in line at the bank, especially with eye contact and no smile. Use 'cabrona' at a woman you do not know. Use it at someone's mother, grandfather, or a police officer, and you have skipped the argument and gone straight to the consequences.",
+    "emergency_swerve": "'¡Ca... ramba!', '¡Ca... ray!', or a fast mid-breath cough into '¡Ca... ñón!' (never 'chingada', which only digs the hole deeper)."
+  },
+  "escalation_ladder": [
+    {
+      "rung": 1,
+      "expression": "caramba",
+      "romanization": null,
+      "vibe": "Dropped a spoon in front of your grandmother"
+    },
+    {
+      "rung": 2,
+      "expression": "¡ca... ñón! / ¡caray!",
+      "romanization": null,
+      "vibe": "Last-millisecond swerve as your aunt walks into the kitchen"
+    },
+    {
+      "rung": 3,
+      "expression": "¡Cabrón!",
+      "romanization": null,
+      "vibe": "Phone slips out of your hand onto the sidewalk"
+    },
+    {
+      "rung": 4,
+      "expression": "¡Está cabrón eso!",
+      "romanization": null,
+      "vibe": "Traffic on the Periférico at 7 p.m., mixed with grudging respect for the mess"
+    },
+    {
+      "rung": 5,
+      "expression": "Cabrón de mierda, ¿qué te pasa?",
+      "romanization": null,
+      "vibe": "Somebody just keyed your car; step back and lower your voice"
+    }
+  ],
+  "etymology_and_history": {
+    "earliest_attestation": "Medieval–early modern Spanish: Old Spanish cabrón continues Latin caprōnem, accusative of caprō, caprōnis ('he-goat'), with the augmentative suffix -ón; the cuckold sense is well attested in Golden Age Spanish literature of the 16th–17th centuries.",
+    "story": "The word is unglamorously agricultural at the root. Latin caper and capra gave Spanish cabra ('she-goat') and cabrón ('big male goat'), and the augmentative -ón did exactly what it says on the tin. From there the metaphor did the rest: the goat is horned, lustful, and stubborn, and European languages from Italian cornuto to Portuguese corno to French cocu have long imagined the deceived husband as a man wearing horns. In Golden Age Spain, cabrón and its relatives were already sturdy literary insults, and the word crossed the Atlantic with the language.\n\nWhat is distinctly Mexican is not the origin but the bleaching. In Mexico the goat has been almost entirely evicted from everyday use: cabrón now behaves more like a particle than an animal insult. The literal cuckold sense survives more strongly in some other regions and in phrases like poner los cuernos ('to put the horns on someone'), and the rural goat sense remains literal where people actually keep goats. Two folk claims are worth swatting away: that cabrón is a Nahuatl loan (it is Romance, cognate with Italian caprone and Portuguese cabrão), and that it always means cuckold in Mexico (it usually does not). The more recent Mexican life of the word is a story of inversion and intimacy: the insult became a greeting, the greeting became a rhythm, and the rhythm became one of the most recognizably national sounds in the language."
+  },
+  "expressions_and_innovations": [
+    {
+      "expression": "¡Está cabrón!",
+      "romanization": null,
+      "literal_gloss": "It's a big goat.",
+      "kind": "idiom",
+      "meaning_and_craft": "Depending on face and pitch: 'that's wild', 'that sucks', 'that's incredible', or 'that's seriously hard'. The vagueness is the feature; the tone does the lexical work."
+    },
+    {
+      "expression": "ponerse cabrón",
+      "romanization": null,
+      "literal_gloss": "to become a big goat",
+      "kind": "idiom",
+      "meaning_and_craft": "To turn aggressive, stubborn, or dangerous, or to get serious and competitive. 'Se puso cabrón el profe' means the teacher turned harsh; 'me puse cabrón a estudiar' means I buckled down hard."
+    },
+    {
+      "expression": "a huevo, cabrón",
+      "romanization": null,
+      "literal_gloss": null,
+      "kind": "idiom",
+      "meaning_and_craft": "A defiant 'damn right' or 'hell yes', stacking two Mexican staples. It can also mean 'whether you like it or not', so the same phrase is a cheer or a threat depending on the room."
+    },
+    {
+      "expression": "cabrón de mierda",
+      "romanization": null,
+      "literal_gloss": "shit bastard",
+      "kind": "compound_curse",
+      "meaning_and_craft": "The fully loaded form. The scatological tail removes all ambiguity from the bleached standalone cabrón: this one is meant to wound."
+    },
+    {
+      "expression": "cabroncito",
+      "romanization": null,
+      "literal_gloss": "little goat",
+      "kind": "minced_swerve",
+      "meaning_and_craft": "The diminutive shrinks the taboo just enough to pass in mixed company while keeping the smirk. Said sweetly it is affectionate; said through the teeth it is condescending."
+    }
+  ],
+  "grammar_and_pronunciation": {
+    "parts_of_speech": [
+      "noun (masculine cabrón / feminine cabrona)",
+      "vocative epithet",
+      "adjective / predicative complement",
+      "interjection",
+      "discourse particle"
+    ],
+    "grammar_notes": "A noun with grammatical gender (cabrón / cabrona; plural cabrones / cabronas) that also behaves as an invariable-ish predicative adjective, most often in the fixed frame 'está cabrón' ('it's brutal') or 'eres cabrón' ('you're a bastard / you're a badass'). The augmentative -ón is historically part of the stem, but speakers still feel it as an augmentative and happily pile on more: cabronazo, cabroncito. As a vocative it can stand alone or frame a clause at either edge.",
+    "pronunciations": [
+      {
+        "region": "Central Mexico (es-MX)",
+        "ipa": "/kaˈβ̞ɾon/",
+        "say_it": "kah-BROHN (soft b between vowels, single tapped r, stress on the last syllable)",
+        "prosody_note": "The final -n is usually alveolar; the vowel of the stressed syllable is full and long when the word is shouted, clipped when it is just punctuation."
+      },
+      {
+        "region": "Peninsular Spain (es-ES)",
+        "ipa": "/kaˈβɾon/",
+        "say_it": "kah-BRÓN",
+        "prosody_note": "Often crisper and more frontal; in many peninsular varieties the final consonant is firmly articulated, which makes the insult feel more direct."
+      },
+      {
+        "region": "Caribbean varieties (es-CU, es-PR, es-DO)",
+        "ipa": "/kaˈβ̞ɾoŋ/",
+        "say_it": "kah-BRONG",
+        "prosody_note": "Final -n frequently velarizes to [ŋ], and the word may carry a more literal cuckold or streetwise edge than in Mexico."
+      }
+    ]
+  },
+  "regional_notes": [
+    {
+      "bcp47": "es-ES",
+      "note": "In Spain cabrón remains a solid insult ('bastard') and the goat/cuckold image stays closer to the surface; cabronada means a dirty trick or an outrageous act. It is not used as a casual mate-to-mate greeting quite the way it is in Mexico."
+    },
+    {
+      "bcp47": "es-AR",
+      "note": "Understood, but Argentine Spanish prefers boludo, hijo de puta, and forro for most of the same work; cabrón can sound Mexican or peninsular."
+    },
+    {
+      "bcp47": "es-CU",
+      "note": "In Cuban and wider Caribbean speech the literal cuckold sense remains sharper, the final -n often velarizes, and the Mexican-style affectionate bleaching is less central."
+    }
+  ],
+  "cross_linguistic_cousins": [
+    {
+      "bcp47": "en-US",
+      "target_entry_id": "en:fuck",
+      "term": "motherfucker",
+      "romanization": null,
+      "literal_gloss": "one who copulates with (one's) mother",
+      "contrast_note": "The closest pragmatic twin in polarity: an insult, an exclamation, and, with the right grin, a term of high admiration ('one bad motherfucker'). Mexican cabrón does the same range with a goat-horned rather than maternal image."
+    },
+    {
+      "bcp47": "hi",
+      "target_entry_id": "hi:bhenchod",
+      "term": "बहनचोद",
+      "romanization": "bahanchod / bhenchod",
+      "literal_gloss": "sister-fucker",
+      "contrast_note": "Both are kinship/animal-honor curses that bleach into exclamations and solidarity banter among peers, and both become genuinely dangerous when the full form is aimed at a stranger or an elder."
+    },
+    {
+      "bcp47": "pt-BR",
+      "target_entry_id": null,
+      "term": "corno",
+      "romanization": null,
+      "literal_gloss": "horn, cuckold",
+      "contrast_note": "Shares the horned-husband metaphor and the Latin goat-adjacent imagery, but Brazilian Portuguese keeps corno far closer to its literal cuckold sense; cabrón in Mexico has traveled much further into all-purpose profanity."
+    },
+    {
+      "bcp47": "it",
+      "target_entry_id": null,
+      "term": "cornuto",
+      "romanization": null,
+      "literal_gloss": "horned; cuckold",
+      "contrast_note": "Italian preserves the horns metaphor explicitly, while Mexican Spanish has largely bleached the goat out of cabrón and left the metaphor to the separate phrase poner los cuernos."
+    }
+  ],
+  "provenance": {
+    "methodology_version": "1.0",
+    "evidence_mode": "clean_room_parametric",
+    "pd_witness_ids": [],
+    "entry_revision": 1,
+    "created_at": "2026-12-07T02:52:01Z",
+    "updated_at": "2026-12-07T02:52:01Z",
+    "generation": {
+      "provider": "opencode",
+      "model_id": "opencode-go/subq-savant-1.4-free",
+      "model_family": "subq",
+      "skill_id": "write-entry",
+      "skill_sha256": "e940250abeb77a4a",
+      "thinking_mode": "minimal",
+      "run_id": "draft-fdb284cf",
+      "usage": {
+        "input_tokens": 25712,
+        "cached_tokens": 640,
+        "output_tokens": 5299,
+        "reasoning_tokens": 4077
+      }
+    },
+    "audits": [
+      {
+        "stage": "deterministic_validator",
+        "model_id": "vulgartongue.validate/2.0",
+        "model_family": "deterministic",
+        "skill_sha256": null,
+        "verdict": "pass",
+        "usage": null,
+        "audited_at": "2026-12-07T02:52:01Z"
+      },
+      {
+        "stage": "cross_family_critic",
+        "model_id": "google/gemini-3.8-flash",
+        "model_family": "google",
+        "skill_sha256": "61ff740d9c27b067",
+        "verdict": "pass",
+        "usage": {
+          "input_tokens": 12802,
+          "cached_tokens": 0,
+          "output_tokens": 240,
+          "reasoning_tokens": 0
+        },
+        "audited_at": "2026-12-07T02:53:22Z"
+      }
+    ]
+  },
+  "extensions": {
+    "x-editorial-scope": {
+      "role": "mexican_spanish_flagship_profanity",
+      "note": "Goat-horned cuckold insult bleached into an all-purpose Mexican particle of insult, awe, solidarity, and admiration."
+    }
+  }
+}
