@@ -238,3 +238,40 @@ Deploys, analytics setup and other Cloudflare tasks use Cloudflare's `cf` CLI (g
 command. The site deploys as prebuilt static assets: `cf deploy web/dist`. Cloudflare's static
 assets honour `web/public/_headers`. Find a command with `cf cli search "<task>"`, keeping queries
 free of account names, domains and ids.
+
+## 21. What the first independent review changed, and what it left to the owner
+
+An independent review (`docs/reviews/2026-12-09-foul-mouth-site.md`) found three serious problems,
+all fixed:
+- `docs/METHODOLOGY.md` named two slurs as examples in its tier table, and the site publishes it
+  at `/method/` with no gate. The table now describes the tier without naming words.
+  `check-site` scans every prose page and both `llms` files for slur headwords. It skips word
+  lists, where multi-word entries ("shut your trap") contain words that are also slurs.
+- A slur page's footer linked the raw JSON outside the gate. The link now sits inside the opened
+  entry. The JSON and research downloads stay the raw entries, which is what researchers need, and
+  `llms.txt` now says plainly that some slur entries still hold example sentences there, awaiting
+  editorial removal. (DECISIONS #8 gave 23; the count changes as entries are added, so llms.txt
+  computes it.)
+- Most entry pages were wider than a phone screen: phone grids used `1fr` (which lets the widest
+  item set the width), the ladder's column count was an inline style that beat the phone rule, and
+  headword plates could not wrap. Fixed, and `check-layout` now loads a fixed sample of pages in
+  headless Chrome at 360 and 375 px on every verify.
+
+Also changed:
+- A build without `SITE_URL` stops instead of writing `localhost` into canonical links.
+- The slur entry is marked `hidden` in the HTML as well as by CSS, so it fails closed if the
+  stylesheet does not load. The offline worker keeps an older version's CSS when it updates, so
+  saved pages keep their styles.
+- Search boxes show a focus ring. Header search, logo, pager, list rows and buttons are 44px tap
+  targets. Two kinds of link stay smaller but above WCAG's 24px: breadcrumb links (31px) and a
+  language's varieties on `/languages/` (26px, one per line).
+
+Left as they are:
+- Critical CSS is not inlined. The one stylesheet is about 6 KB gzipped and cached once for all
+  6,800 pages; inlining it would add it to every page. LCP is already 0.8 s (#17).
+- Slur pages have the word in their URL (`/en/beaner/`). People search for the word they were
+  called and should land on the explanation (#8), and every other entry follows the same URL rule
+  (#9). An opaque URL scheme for slurs is possible later; the owner decides.
+- Three open entries have a sense tagged `dehumanizing_slur` and show it with examples, and
+  some open and reclaimed entries mention slurs in their prose. Those are editorial questions about
+  the entries, not the site.

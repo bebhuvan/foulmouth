@@ -20,7 +20,7 @@ You need [mise](https://mise.jdx.dev). It installs the pinned Node, pnpm, Python
 cd web
 mise install
 pnpm install --frozen-lockfile
-pnpm build      # builds every page into web/dist/ (about a minute)
+SITE_URL=http://localhost:4321 pnpm build   # every page into web/dist/ (about a minute)
 pnpm preview    # serves web/dist/ at http://localhost:4321
 ```
 
@@ -28,7 +28,10 @@ pnpm preview    # serves web/dist/ at http://localhost:4321
 send (`web/public/_headers`). Use it to check the Content-Security-Policy, the offline worker and
 Lighthouse; `pnpm preview` ignores those headers.
 
-`pnpm dev` runs a live-reloading server. Run `pnpm build` once first, so the fonts and the research
+A build needs `SITE_URL`, the address the site will be served from. Without it the build stops,
+because every canonical link, the sitemap and `llms.txt` are written with it.
+
+`pnpm dev` runs a live-reloading server. Run a build once first, so the fonts and the research
 downloads exist.
 
 Turn on the pre-commit hook once per clone. It blocks commits that contain a secret or break
@@ -51,6 +54,8 @@ This runs, in order:
 - a full build;
 - `check-site` (slur-page rules, size budgets, links, titles, security headers);
 - HTML validation on sample pages;
+- `check-layout` (headless Chrome at 360 and 375 px; fails if a page is wider than the screen; needs
+  Chrome or Chromium, or `CHROME_PATH`);
 - `pnpm audit`.
 
 CI (`.github/workflows/verify.yml`) runs the same thing on every push, plus a secret scan.
