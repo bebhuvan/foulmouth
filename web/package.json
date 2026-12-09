@@ -16,7 +16,7 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint .",
-    "verify": "pnpm python && pnpm format:check && pnpm lint && pnpm check && pnpm test && SITE_URL=http://localhost:4321 pnpm build && pnpm check:site && pnpm check:html && pnpm check:layout && pnpm audit",
+    "verify": "pnpm python && pnpm format:check && astro sync && pnpm lint && pnpm check && pnpm test && SITE_URL=http://localhost:4321 pnpm build && pnpm check:site && pnpm check:html && pnpm check:layout && pnpm audit",
     "python": "node scripts/python-checks.mjs",
     "check:site": "node scripts/check-site.mjs",
     "check:html": "html-validate dist/index.html dist/en/fuck/index.html dist/en/beaner/index.html dist/ja/kuso/index.html dist/hi/saala/index.html dist/ar-eg/yikhrib_beitak/index.html dist/en/index.html dist/languages/index.html dist/moods/heat/index.html dist/moods/heat/2/index.html dist/browse/index.html dist/browse/latn/index.html dist/why-slurs/index.html dist/method/index.html dist/data/index.html dist/search/index.html dist/offline/index.html dist/404.html",
