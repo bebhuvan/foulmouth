@@ -1,0 +1,384 @@
+---
+// The home page, from the approved mock (design_directions/salvage/home.html). The words shown are
+// an editorial choice, listed here by entry id; every number is counted from the data. If a chosen
+// entry disappears or becomes gated, the build stops rather than showing a slur on the home page.
+import Base from "../layouts/Base.astro";
+import Headword from "../components/Headword.astro";
+import MoodBand from "../components/MoodBand.astro";
+import { dictionary, type Word } from "../lexicon/dictionary";
+import { MOODS, MOOD_GLOSS } from "../lexicon/moods";
+import { shortGloss } from "../lexicon/labels";
+import { scriptClass } from "../lexicon/scripts";
+import { SITE_NAME, SITE_TAGLINE, SLURS_POLICY_PATH } from "../site";
+
+const dict = dictionary();
+
+function pick(id: string): Word {
+  const w = dict.byId.get(id);
+  if (!w) throw new Error(`Home page lists ${id}, which is not in entries/`);
+  if (w.entry.safety.access_tier !== "open")
+    throw new Error(`Home page lists ${id}, which is not an open entry`);
+  return w;
+}
+
+const deck = [
+  "fr-CA:tabarnak",
+  "ru:blin",
+  "en-GB:bollocks",
+  "hi:saala",
+  "es-MX:guey",
+  "es-ES:joder",
+].map(pick);
+const feature = pick("en:fuck");
+const tiles = [
+  "hi:saala",
+  "fr-FR:merde",
+  "ru:blin",
+  "es-ES:joder",
+  "ja:kuso",
+  "ar-EG:yikhrib_beitak",
+  "en-GB:bollocks",
+  "es-MX:guey",
+  "nl-NL:tering",
+  "en-GB-scotland:gallus",
+  "de-CH:gopferdammi",
+  "fr-CA:ostie",
+  "es-MX:cabron",
+].map(pick);
+const wide = new Set(["de-CH:gopferdammi"]);
+const quotes = ["ru:blin", "ar-EG:yikhrib_beitak", "nl-NL:tering"].map(pick);
+const sacre = [
+  "fr-CA:calisse",
+  "fr-CA:ostie",
+  "fr-CA:ciboire",
+  "fr-CA:crisse",
+  "fr-CA:tabarnak",
+].map(pick);
+
+const count = (tier: string) =>
+  dict.words.filter((w) => w.entry.safety.access_tier === tier).length;
+const fmt = (n: number) => n.toLocaleString("en");
+const languages = new Set(dict.words.map((w) => w.entry.headword.bcp47.split("-")[0])).size;
+const tileLangs = new Set([feature, ...tiles].map((w) => w.entry.headword.bcp47.split("-")[0]))
+  .size;
+const NUMBER = [
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "",
+  "Ten",
+  "Eleven",
+  "Twelve",
+  "Thirteen",
+  "Fourteen",
+  "Fifteen",
+];
+
+function place(w: Word): string {
+  const r = w.entry.headword.romanization;
+  return r ? `${r} · ${w.names.variety}` : w.names.variety;
+}
+function firstMood(w: Word): string {
+  return w.band[0] ? `var(--${w.band[0].mood})` : "transparent";
+}
+---
+
+<Base
+  title={`${SITE_NAME}: ${SITE_TAGLINE}`}
+  description={`Swearing, slang and slurs from ${languages} languages, each written up like a real dictionary entry: what it means, how it feels in the room, and where it came from. Free to read and to reuse.`}
+  home
+>
+  <main class="wrap" id="main">
+    <section class="intro">
+      <div>
+        <h1>
+          The words the dictionaries printed as <em>F—K</em>, printed whole.
+        </h1>
+        <p>
+          Swearing, slang and slurs from {languages} languages, each written up like a real
+          dictionary entry: what it means, how it feels in the room, and where it came from. Free to
+          read and to reuse.
+        </p>
+        <form class="bigfind" role="search" action="/search/" method="get">
+          <label class="label" for="q">
+            Look it up
+          </label>
+          <input id="q" name="q" placeholder="merde, साला, くそ, güey…" />
+          <button type="submit">Search</button>
+        </form>
+        <p class="facts">
+          {fmt(dict.words.length)} entries · {languages} languages · public domain
+        </p>
+      </div>
+      <section
+        class="wotd"
+        id="deck"
+        aria-roledescription="carousel"
+        aria-label="Words to start with"
+      >
+        {deck.map((w, i) => (
+          <div
+            class="card-slide"
+            data-slide={i}
+            hidden={i > 0}
+            aria-roledescription="slide"
+            aria-label={`${i + 1} of ${deck.length}`}
+          >
+            <div class="wotd-top">
+              <span class="label">
+                {w.names.variety}
+                {w.entry.headword.romanization && ` · ${w.entry.headword.romanization}`}
+              </span>
+              <span class="deck-nav" hidden>
+                <button type="button" data-step="-1" aria-label="Previous word">
+                  ←
+                </button>
+                <span>
+                  {i + 1} / {deck.length}
+                </span>
+                <button type="button" data-step="1" aria-label="Next word">
+                  →
+                </button>
+              </span>
+            </div>
+            <a href={w.path} style="text-decoration:none">
+              <Headword word={w} tag="h2" />
+            </a>
+            <p class="lit">
+              Literally <b>“{shortGloss(w.entry.headword.literal_gloss)}”</b>
+            </p>
+            <MoodBand band={w.band} />
+            <p class="one">{w.entry.upfront.one_liner}</p>
+            <a class="more" href={w.path}>
+              Read the entry →
+            </a>
+          </div>
+        ))}
+      </section>
+    </section>
+
+    <section class="section" style="padding-top:40px" aria-labelledby="mosaic-title">
+      <div class="label" style="margin-bottom:10px">
+        {NUMBER[tiles.length + 1] ?? tiles.length + 1} words, {tileLangs} languages
+      </div>
+      <h2 class="h2" id="mosaic-title">
+        Every language has a way to stub its toe
+      </h2>
+      <p class="dek">
+        A swear word is mostly a feeling. The stripe under each word shows which ones it carries,
+        and nothing else on the site is coloured.
+      </p>
+      <ul class="legend">
+        {MOODS.map((m) => (
+          <li class={`m-${m}`}>
+            <b>
+              {m[0]?.toUpperCase()}
+              {m.slice(1)}
+            </b>{" "}
+            {MOOD_GLOSS[m]}
+          </li>
+        ))}
+      </ul>
+      <div class="mosaic">
+        <a class="tile feat" href={feature.path} style={`--c1:${firstMood(feature)}`}>
+          <Headword word={feature} tag="span" class="w" />
+          <span class="fone">{feature.entry.upfront.one_liner}</span>
+          <span class="s">
+            <span>{feature.names.variety}</span>
+            <span>taboo {feature.entry.classification.taboo_score}/5</span>
+          </span>
+          <span class="bar" aria-hidden="true">
+            {feature.band.map((m) => (
+              <i class={`m-${m.mood}`} />
+            ))}
+          </span>
+        </a>
+        {tiles.map((w) => (
+          <a
+            class:list={["tile", wide.has(w.entry.id) && "w2"]}
+            href={w.path}
+            style={`--c1:${firstMood(w)}`}
+          >
+            <span
+              class:list={[
+                "w",
+                scriptClass(w.entry.headword.script),
+                w.entry.headword.script === "Arab" && "arab",
+                w.entry.headword.script === "Deva" && "deva",
+                ["Jpan", "Hans", "Hant", "Kore"].includes(w.entry.headword.script) && "cjk",
+                [...w.entry.headword.lemma].length > 9 && "long",
+              ]}
+              lang={w.entry.headword.bcp47}
+              dir={w.dir}
+            >
+              {w.entry.headword.lemma}
+            </span>
+            <span class="s">
+              <span>{place(w)}</span>
+              {wide.has(w.entry.id) && <span>taboo {w.entry.classification.taboo_score}/5</span>}
+            </span>
+            <span class="bar" aria-hidden="true">
+              {w.band.map((m) => (
+                <i class={`m-${m.mood}`} />
+              ))}
+            </span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="quotes" aria-labelledby="quotes-title">
+      <div class="label" id="quotes-title">
+        Overheard in the entries
+      </div>
+      <div class="qgrid">
+        {quotes.map((w) => (
+          <figure>
+            <blockquote>“{w.entry.upfront.one_liner}”</blockquote>
+            <figcaption>
+              <b
+                class:list={[w.entry.headword.script === "Arab" && "arab"]}
+                lang={w.entry.headword.bcp47}
+                dir={w.dir}
+              >
+                <a href={w.path} style="text-decoration:none">
+                  {w.entry.headword.lemma}
+                </a>
+              </b>
+              {w.names.variety}, “{shortGloss(w.entry.headword.literal_gloss)}”
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <section class="toy" id="chain" hidden aria-labelledby="chain-title">
+    <div class="wrap">
+      <div class="toy-head">
+        <div>
+          <div class="label">Québec French · try it</div>
+          <h2 class="h2" id="chain-title">
+            Build your own sacre
+          </h2>
+        </div>
+        <p>
+          Québec swears with church furniture, and the curses chain: each word joined by <i>de</i>{" "}
+          turns it up. Locals stop at about three.
+        </p>
+      </div>
+      <div class="chain" id="chain-out" aria-live="polite" lang="fr-CA">
+        <span class="link">tabarnak</span>
+      </div>
+      <div class="chain-picks" id="picks">
+        {sacre.map((w) => (
+          <button type="button" data-w={w.entry.headword.lemma} lang="fr-CA">
+            {w.entry.headword.lemma}
+            <small lang="en">{shortGloss(w.entry.headword.literal_gloss)}</small>
+          </button>
+        ))}
+      </div>
+      <div class="heat">
+        <span>Heat</span>
+        <span class="cells" id="heat" aria-hidden="true">
+          <i class="on"></i>
+          <i></i>
+          <i></i>
+          <i></i>
+          <i></i>
+        </span>
+        <span id="heat-note">a stubbed toe</span>
+        <button class="reset" id="reset" type="button">
+          start again
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="kinds" aria-label="Three kinds of word">
+      <p>
+        <b class="m-heat">{fmt(count("open"))} open</b> swearing, oaths, insults and roasts, read
+        freely.
+        <b class="m-warmth">{fmt(count("contextual_reclaimed"))} reclaimed</b> words a group took
+        back, where who says them changes what they mean.{" "}
+        <b class="m-slur">{fmt(count("gated_slur"))} slurs</b> recorded so they can be understood,
+        behind a gate, harm first, with no colour and nothing to play with.
+        <a href={SLURS_POLICY_PATH}>Why we include them</a>
+      </p>
+    </section>
+  </div>
+</Base>
+
+<script>
+  // The word card and the sacre chain. Under 2 KB; the page works without it, minus the toy.
+  const deck = document.getElementById("deck");
+  if (deck) {
+    const slides = [...deck.querySelectorAll<HTMLElement>("[data-slide]")];
+    let at = 0;
+    const show = (i: number) => {
+      at = (i + slides.length) % slides.length;
+      slides.forEach((s, n) => (s.hidden = n !== at));
+    };
+    deck.querySelectorAll<HTMLElement>(".deck-nav").forEach((n) => (n.hidden = false));
+    deck.addEventListener("click", (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>("button[data-step]");
+      if (b) {
+        show(at + Number(b.dataset["step"]));
+        slides[at]
+          ?.querySelector<HTMLButtonElement>(`button[data-step="${b.dataset["step"] ?? "1"}"]`)
+          ?.focus();
+      }
+    });
+  }
+
+  const toy = document.getElementById("chain");
+  const out = document.getElementById("chain-out");
+  const picks = document.getElementById("picks");
+  const note = document.getElementById("heat-note");
+  const cells = document.querySelectorAll("#heat i");
+  if (toy && out && picks && note) {
+    toy.hidden = false;
+    const notes = [
+      "a stubbed toe",
+      "the bus left early",
+      "the Habs lost in overtime",
+      "the car won’t start at minus thirty",
+      "your uncle at Christmas, after the third beer",
+    ];
+    let n = 1;
+    const draw = () => {
+      cells.forEach((c, i) => c.classList.toggle("on", i < n));
+      note.textContent = notes[Math.min(n, 5) - 1] ?? "";
+      toy.classList.toggle("full", n >= 5);
+    };
+    const link = (w: string) => {
+      const s = document.createElement("span");
+      s.className = "link";
+      s.textContent = w;
+      return s;
+    };
+    picks.addEventListener("click", (e) => {
+      const b = (e.target as HTMLElement).closest<HTMLButtonElement>("button");
+      const w = b?.dataset["w"];
+      if (!w || n >= 5) return;
+      const de = document.createElement("span");
+      de.className = "de";
+      de.textContent = /^[aeiouâo]/i.test(w) ? "d’" : "de";
+      out.append(de, link(w));
+      n++;
+      draw();
+    });
+    document.getElementById("reset")?.addEventListener("click", () => {
+      out.replaceChildren(link("tabarnak"));
+      n = 1;
+      draw();
+    });
+  }
+</script>

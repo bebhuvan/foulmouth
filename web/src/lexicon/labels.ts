@@ -67,9 +67,10 @@ export function targets(entry: Entry): string {
   return listOf(entry.safety.targeted_groups ?? []);
 }
 
-/** The short form of a literal gloss, before any "; by extension…". */
+/** The short form of a literal gloss: before any "; by extension…", without asides in brackets. */
 export function shortGloss(gloss: string): string {
-  return (gloss.split(";")[0] ?? gloss).trim();
+  const first = (gloss.split(";")[0] ?? gloss).replace(/\s*\([^)]*\)/g, "").trim();
+  return first || gloss.trim();
 }
 
 export function paragraphs(text: string): string[] {

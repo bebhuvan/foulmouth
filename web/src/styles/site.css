@@ -1732,3 +1732,11 @@ main:has(.gated-entry:target) .gate {
     font-size: 64px;
   }
 }
+.card-slide {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.card-slide .more {
+  margin-top: auto;
+}

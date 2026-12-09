@@ -14,6 +14,8 @@ export default defineConfig({
   compressHTML: true,
   prefetch: false,
   devToolbar: { enabled: false },
+  // Scripts always go to their own hashed file, so the CSP never needs to allow inline script.
+  vite: { build: { assetsInlineLimit: 0 } },
   integrations: [
     sitemap({
       filter: (page) => !page.includes("/offline/"),

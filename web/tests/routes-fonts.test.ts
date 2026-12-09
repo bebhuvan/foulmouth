@@ -95,3 +95,12 @@ describe("labels", () => {
     expect(listOf(["a", "b", "c"])).toBe("a, b and c");
   });
 });
+
+describe("short glosses", () => {
+  it("drops asides in brackets and anything after a semicolon", async () => {
+    const { shortGloss } = await import("../src/lexicon/labels");
+    expect(shortGloss("tabernacle (the locked receptacle on an altar)")).toBe("tabernacle");
+    expect(shortGloss("to copulate; by extension an all-purpose verb")).toBe("to copulate");
+    expect(shortGloss("(only an aside)")).toBe("(only an aside)");
+  });
+});
