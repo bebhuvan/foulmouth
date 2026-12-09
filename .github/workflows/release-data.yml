@@ -1,0 +1,39 @@
+# Publishes the full corpus as GitHub release files (DECISIONS #22): the JSONL splits, metadata CSV,
+# datapackage.json and SHA256SUMS. Run by hand from the Actions tab when the entries have changed;
+# the website's /data/ page links the latest release.
+name: release-data
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write # create the release; nothing else
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          working_directory: web
+          cache: true
+
+      - name: Build the corpus files (the exporter validates every entry first)
+        run: node web/scripts/corpus.mjs
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="data-$(date -u +%Y-%m-%d)-${GITHUB_RUN_NUMBER}"
+          gh release create "$tag" web/release/* \
+            --target "$GITHUB_SHA" \
+            --title "Corpus $(date -u +%Y-%m-%d)" \
+            --notes "Every entry in this commit, public domain (CC0 1.0). Slurs are in their own file, vulgar-tongue-gated.jsonl.gz, so they can be left out. Verify downloads with SHA256SUMS."

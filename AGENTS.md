@@ -66,7 +66,7 @@ Vulgar Tongue/
 ├── web/                            # Foul Mouth, the public website: Astro static site that reads entries/ at build time
 ├── tests/                          # Deterministic schema, provider-payload, and site/export unit tests
 └── dist/                           # Gitignored compiled outputs:
-    ├── corpus/                     # Researcher JSONL splits, metadata.csv, datapackage.json
+    ├── corpus/                     # Researcher JSONL splits, metadata.csv, datapackage.json (published as GitHub release files, not on the website)
     └── site/                       # Legacy stdlib site output (site.py), kept until web/ matches it
 ```
 

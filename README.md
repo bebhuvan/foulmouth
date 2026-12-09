@@ -28,11 +28,11 @@ pnpm preview    # serves web/dist/ at http://localhost:4321
 send (`web/public/_headers`). Use it to check the Content-Security-Policy, the offline worker and
 Lighthouse; `pnpm preview` ignores those headers.
 
-A build needs `SITE_URL`, the address the site will be served from. Without it the build stops,
+A build needs `SITE_URL`, the address the site will be served from, and a public one also needs
+`SOURCE_REPO` (below). Without it the build stops,
 because every canonical link, the sitemap and `llms.txt` are written with it.
 
-`pnpm dev` runs a live-reloading server. Run a build once first, so the fonts and the research
-downloads exist.
+`pnpm dev` runs a live-reloading server. Run a build once first, so the fonts exist.
 
 Turn on the pre-commit hook once per clone. It blocks commits that contain a secret or break
 formatting or lint:
@@ -88,8 +88,10 @@ it from your system's packages (on Omarchy/Arch: `cloudflare-cli`) and sign in w
 4. Check `/robots.txt`, `/sitemap-index.xml`, `/llms.txt`, a search, and one slur page on the
    live site.
 
-The research downloads must stay under Cloudflare's 25 MiB per file; the build stops if one does
-not (DECISIONS.md #11).
+The full corpus is not on the website. It is published as GitHub release files by the
+`release-data` workflow (run it from the Actions tab after entries change); `pnpm corpus` builds the
+same files locally into `web/release/`. `SOURCE_REPO` in `web/src/site.ts` must hold the GitHub
+address before a public build, so `/data/` can link there (DECISIONS.md #22).
 
 The older Python site builder (`src/vulgartongue/site.py`) stays until this site matches it in
 full.

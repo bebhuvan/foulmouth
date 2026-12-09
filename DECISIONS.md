@@ -275,3 +275,17 @@ Left as they are:
 - Three open entries have a sense tagged `dehumanizing_slur` and show it with examples, and
   some open and reclaimed entries mention slurs in their prose. Those are editorial questions about
   the entries, not the site.
+
+## 22. The full corpus lives on GitHub, not on the website (replaces #11)
+
+The bulk downloads (JSONL splits, metadata CSV, datapackage.json) passed Cloudflare's 25 MiB
+per-file limit at about 8,000 entries. The owner decided they don't need to be on Cloudflare: they
+are published as GitHub release files, where a file may be up to 2 GiB, by the
+`release-data` workflow, run by hand. `/data/` links the latest release and the repository itself,
+where every entry is already one JSON file. The website keeps only each entry's own small JSON
+(`/api/entries/`).
+
+The build no longer exports the corpus, which also makes it faster. `SOURCE_REPO` in
+`web/src/site.ts` holds the repository address; a build for a real address stops without it.
+Rejected: splitting the files by tier or language to stay under the limit (only delays it), and
+Cloudflare R2 or Zenodo (another account and upload step; GitHub is where the code already lives).

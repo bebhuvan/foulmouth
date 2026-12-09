@@ -1,7 +1,7 @@
-// Builds the researcher downloads. The Python exporter (src/vulgartongue/export.py) validates every
-// entry and writes the JSONL splits, metadata CSV and datapackage.json; this script gzips them into
-// public/corpus/ and records sizes and checksums for the downloads page.
-// Files are gzipped because Cloudflare serves at most 25 MiB per file and the full corpus is larger.
+// Builds the researcher downloads for a GitHub release (DECISIONS #22), not for the website: the
+// Python exporter (src/vulgartongue/export.py) validates every entry and writes the JSONL splits,
+// metadata CSV and datapackage.json; this script gzips them into web/release/ with a SHA256SUMS file.
+// Run by .github/workflows/release-data.yml; locally with `pnpm corpus`.
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
@@ -12,8 +12,7 @@ import { gzipSync } from "node:zlib";
 const web = join(dirname(fileURLToPath(import.meta.url)), "..");
 const repo = join(web, "..");
 const raw = join(web, ".corpus");
-const out = join(web, "public", "corpus");
-const LIMIT = 25 * 1024 * 1024;
+const out = join(web, "release");
 
 rmSync(raw, { recursive: true, force: true });
 rmSync(out, { recursive: true, force: true });
@@ -38,16 +37,9 @@ for (const name of readdirSync(raw).sort()) {
     continue;
   }
   const gz = gzipSync(bytes, { level: 9 });
-  if (gz.length > LIMIT)
-    throw new Error(`${name}.gz is ${gz.length} bytes, over the host's 25 MiB file limit`);
   writeFileSync(join(out, `${name}.gz`), gz);
-  files.push({ name: `${name}.gz`, bytes: gz.length, unpacked: bytes.length, sha256: sha(gz) });
+  files.push(`${sha(gz)}  ${name}.gz`);
 }
-
-const datapackage = JSON.parse(readFileSync(join(raw, "datapackage.json"), "utf8"));
-writeFileSync(
-  join(out, "downloads.json"),
-  JSON.stringify({ counts: datapackage.counts, created: datapackage.created, files }, null, 1),
-);
+writeFileSync(join(out, "SHA256SUMS"), `${files.join("\n")}\n`);
 rmSync(raw, { recursive: true, force: true });
-console.log(`corpus: ${files.length} files gzipped into public/corpus/`);
+console.log(`corpus: ${files.length} files gzipped into web/release/`);

@@ -1,7 +1,7 @@
 // The plain-text description of the dictionary that agents read (llms.txt) and the Dataset record
 // search engines read. Counts come from the data.
 import { dictionary } from "./dictionary";
-import { LICENSE_URL, SITE_NAME, SITE_TAGLINE, SLURS_POLICY_PATH } from "../site";
+import { LICENSE_URL, SITE_NAME, SITE_TAGLINE, SLURS_POLICY_PATH, releaseFile } from "../site";
 
 export function counts() {
   const { words } = dictionary();
@@ -35,7 +35,7 @@ export function llmsTxt(site: URL): string {
 ## Data
 
 - [Entry JSON](${u("/api/entries/en_fuck.json")}): one file per entry at /api/entries/{language}_{word}.json, the same path linked from each page with rel="alternate" type="application/json".
-- [Downloads](${u("/data/")}): the whole corpus as gzipped JSON Lines (all, open, reclaimed, slurs) and a metadata CSV, with a Frictionless datapackage.json.
+- [Downloads](${u("/data/")}): the whole corpus as gzipped JSON Lines (all, open, reclaimed, slurs) and a metadata CSV, with a Frictionless datapackage.json, published as GitHub release files.
 - [Sitemap](${u("/sitemap-index.xml")})
 - Entry pages: /{language}/{word}/, for example ${u("/fr-ca/tabarnak/")}
 
@@ -65,17 +65,13 @@ export function datasetJsonLd(site: URL): object {
     isAccessibleForFree: true,
     inLanguage: "en",
     keywords: ["profanity", "slang", "swearing", "slurs", "lexicography", "multilingual"],
+    // The bulk files are GitHub release files (DECISIONS #22); none until the repository is set.
     distribution: [
-      {
-        "@type": "DataDownload",
-        encodingFormat: "application/jsonl+gzip",
-        contentUrl: new URL("/corpus/vulgar-tongue-full.jsonl.gz", site).href,
-      },
-      {
-        "@type": "DataDownload",
-        encodingFormat: "text/csv+gzip",
-        contentUrl: new URL("/corpus/vulgar-tongue-metadata.csv.gz", site).href,
-      },
-    ],
+      ["vulgar-tongue-full.jsonl.gz", "application/jsonl+gzip"],
+      ["vulgar-tongue-metadata.csv.gz", "text/csv+gzip"],
+    ].flatMap(([name = "", encodingFormat]) => {
+      const contentUrl = releaseFile(name);
+      return contentUrl ? [{ "@type": "DataDownload", encodingFormat, contentUrl }] : [];
+    }),
   };
 }

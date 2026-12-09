@@ -9,7 +9,7 @@
   "scripts": {
     "fonts": "node scripts/fonts.mjs",
     "dev": "node scripts/fonts.mjs && astro dev",
-    "build": "node scripts/fonts.mjs && node scripts/corpus.mjs && astro build && pagefind --site dist --force-language en --quiet && node scripts/sw.mjs",
+    "build": "node scripts/fonts.mjs && astro build && pagefind --site dist --force-language en --quiet && node scripts/sw.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run",
@@ -21,7 +21,8 @@
     "check:site": "node scripts/check-site.mjs",
     "check:html": "html-validate dist/index.html dist/en/fuck/index.html dist/en/beaner/index.html dist/ja/kuso/index.html dist/hi/saala/index.html dist/ar-eg/yikhrib_beitak/index.html dist/en/index.html dist/languages/index.html dist/moods/heat/index.html dist/moods/heat/2/index.html dist/browse/index.html dist/browse/latn/index.html dist/why-slurs/index.html dist/method/index.html dist/data/index.html dist/search/index.html dist/offline/index.html dist/404.html",
     "serve": "node scripts/serve.mjs",
-    "check:layout": "node scripts/check-layout.mjs"
+    "check:layout": "node scripts/check-layout.mjs",
+    "corpus": "node scripts/corpus.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.7",
