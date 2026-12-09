@@ -319,3 +319,10 @@ had 26,823 (about three per entry: page, JSON, search fragment), room for roughl
 Both hostnames serve the same pages; canonical links all point to `https://foulmouth.org`, so
 search engines treat the apex as the one address. A redirect from `www` can be added later.
 Web Analytics is on for the zone, beacon inserted by Cloudflare (#19).
+
+## 25. The analytics beacon is allowed with its versioned paths
+
+On the live site the CSP blocked Cloudflare's beacon: Cloudflare inserts it as
+`https://static.cloudflareinsights.com/beacon.min.js/v<version>`, and a CSP source without a trailing
+slash matches one exact file. `script-src` now lists `…/beacon.min.js` and `…/beacon.min.js/` (any
+path under it), still nothing else from that host. `check-site` accepts exactly those two (#19).

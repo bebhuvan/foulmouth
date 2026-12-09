@@ -131,8 +131,12 @@ export function duplicates(map) {
     .map(([key, pages]) => `${key} (${pages.slice(0, 3).join(", ")})`);
 }
 
-/** The one outside script allowed: Cloudflare Web Analytics, by exact address (DECISIONS #19). */
+/**
+ * The one outside script allowed: Cloudflare Web Analytics, by exact address (DECISIONS #19), plus
+ * the versioned copies Cloudflare actually loads (beacon.min.js/v…, so the source ending in "/").
+ */
 export const BEACON = "https://static.cloudflareinsights.com/beacon.min.js";
+const BEACON_SOURCES = new Set([BEACON, `${BEACON}/`]);
 
 /** CSP sanity: scripts only from this origin and the analytics beacon; no inline or eval. */
 export function cspProblems(headersText) {
@@ -145,7 +149,7 @@ export function cspProblems(headersText) {
     // The beacon is allowed only by its full address; any other outside source fails.
     const outside = script
       .split(/\s+/)
-      .filter((source) => source !== BEACON)
+      .filter((source) => !BEACON_SOURCES.has(source))
       .join(" ");
     if (/'unsafe-inline'|'unsafe-eval'|\*|https?:/.test(outside))
       problems.push(`loose script-src: ${script.trim()}`);

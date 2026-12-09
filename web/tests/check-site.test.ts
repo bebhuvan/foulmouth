@@ -91,6 +91,12 @@ describe("CSP check", () => {
       "script-src 'self' https://static.cloudflareinsights.com/beacon.min.js",
     );
     expect(cspProblems(beacon)).toEqual([]);
+    // Cloudflare loads versioned copies (beacon.min.js/v…), allowed by the path ending in "/"
+    const versioned = beacon.replace(
+      "beacon.min.js",
+      "beacon.min.js https://static.cloudflareinsights.com/beacon.min.js/",
+    );
+    expect(cspProblems(versioned)).toEqual([]);
     const host = good.replace(
       "script-src 'self'",
       "script-src 'self' https://static.cloudflareinsights.com",
