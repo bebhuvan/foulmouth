@@ -60,13 +60,28 @@ slur entry against `pnpm serve` (mobile profile). The last results are in DECISI
 
 ## Deploy
 
-Not deployed yet. The target is Cloudflare static hosting (Pages or Workers static assets) serving
-`web/dist/`:
+Not deployed yet. Cloudflare work is done with Cloudflare's `cf` CLI (DECISIONS.md #20); install
+it from your system's packages (on Omarchy/Arch: `cloudflare-cli`) and sign in with
+`cf auth login`. The site goes out as prebuilt static files:
 
-1. Set `SITE_URL` to the real address (for example `https://foulmouth.example`) when building.
-   Canonical links, the sitemap, JSON-LD and `llms.txt` all use it.
-2. Build with `pnpm build` and upload `web/dist/`. `_headers` is applied by Cloudflare as is.
-3. Check `/robots.txt`, `/sitemap-index.xml`, `/llms.txt` and one slur page on the live site.
+1. Build with the real address, which canonical links, the sitemap, JSON-LD and `llms.txt` use:
+
+   ```bash
+   cd web
+   SITE_URL=https://foulmouth.example pnpm build
+   ```
+
+2. Check a dry run, then deploy. Cloudflare applies `web/public/_headers` as is.
+
+   ```bash
+   cf deploy dist --dry-run
+   cf deploy dist
+   ```
+
+3. Turn on Web Analytics with Cloudflare inserting the beacon (DECISIONS.md #19):
+   `cf rum site-info create --auto-install`. Run it with `--help` first for the fields it needs.
+4. Check `/robots.txt`, `/sitemap-index.xml`, `/llms.txt`, a search, and one slur page on the
+   live site.
 
 The research downloads must stay under Cloudflare's 25 MiB per file; the build stops if one does
 not (DECISIONS.md #11).

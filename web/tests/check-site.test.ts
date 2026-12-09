@@ -71,6 +71,21 @@ describe("CSP check", () => {
   const good =
     "/*\n  Content-Security-Policy: default-src 'self'; script-src 'self'; object-src 'none'; frame-ancestors 'none'\n  Strict-Transport-Security: x\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: x\n  Permissions-Policy: x\n";
 
+  it("allows the analytics beacon by its exact address, and nothing else from outside", () => {
+    const beacon = good.replace(
+      "script-src 'self'",
+      "script-src 'self' https://static.cloudflareinsights.com/beacon.min.js",
+    );
+    expect(cspProblems(beacon)).toEqual([]);
+    const host = good.replace(
+      "script-src 'self'",
+      "script-src 'self' https://static.cloudflareinsights.com",
+    );
+    expect(cspProblems(host)).toEqual([
+      "loose script-src: 'self' https://static.cloudflareinsights.com",
+    ]);
+  });
+
   it("passes a strict policy", () => {
     expect(cspProblems(good)).toEqual([]);
   });

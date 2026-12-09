@@ -119,7 +119,10 @@ export function duplicates(map) {
     .map(([key, pages]) => `${key} (${pages.slice(0, 3).join(", ")})`);
 }
 
-/** CSP sanity: scripts only from this origin, no inline or eval outside the search pages. */
+/** The one outside script allowed: Cloudflare Web Analytics, by exact address (DECISIONS #19). */
+export const BEACON = "https://static.cloudflareinsights.com/beacon.min.js";
+
+/** CSP sanity: scripts only from this origin and the analytics beacon; no inline or eval. */
 export function cspProblems(headersText) {
   const problems = [];
   const csps = [...headersText.matchAll(/Content-Security-Policy:\s*(.+)/g)].map((m) => m[1]);
@@ -127,7 +130,12 @@ export function cspProblems(headersText) {
   for (const csp of csps) {
     const script = csp.match(/script-src([^;]*)/)?.[1] ?? "";
     if (!script.includes("'self'")) problems.push("script-src without 'self'");
-    if (/'unsafe-inline'|'unsafe-eval'|\*|https?:/.test(script))
+    // The beacon is allowed only by its full address; any other outside source fails.
+    const outside = script
+      .split(/\s+/)
+      .filter((source) => source !== BEACON)
+      .join(" ");
+    if (/'unsafe-inline'|'unsafe-eval'|\*|https?:/.test(outside))
       problems.push(`loose script-src: ${script.trim()}`);
     if (!/default-src 'none'|default-src 'self'/.test(csp))
       problems.push("default-src is not 'none' or 'self'");

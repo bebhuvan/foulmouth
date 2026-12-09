@@ -216,3 +216,25 @@ was 4.1:1, under the 4.5:1 that WCAG AA needs for small text, and white text fai
 validator and secret scan as a local `pnpm verify`. CI (`.github/workflows/verify.yml`) uses two
 third-party actions, each pinned to a commit: `actions/checkout` and `jdx/mise-action`. It can only
 read the repository. A pre-commit hook (`.githooks/pre-commit`) runs gitleaks, format and lint.
+
+## 19. Cloudflare Web Analytics' beacon is allowed
+
+The owner asked for Cloudflare Web Analytics, December 2026. It is the one outside script the site
+allows. The Content-Security-Policy permits exactly
+`https://static.cloudflareinsights.com/beacon.min.js` (the file, not the whole host) and lets it
+report to `'self'` (when Cloudflare inserts the beacon itself) or `https://cloudflareinsights.com`
+(if the snippet is ever added by hand), as Cloudflare's own documentation lists. `check-site.mjs`
+accepts that one address and still fails any other outside script source.
+
+The beacon is not in the built pages. Turn it on when the site is deployed, with Cloudflare
+inserting it (`cf rum site-info create --auto-install`), so no site token is kept in this
+repository. Cloudflare describes it as cookieless, collecting page timings without tracking
+visitors across sites, which fits the aim of holding as little personal data as possible (DPDP).
+
+## 20. Cloudflare work goes through the `cf` CLI
+
+Deploys, analytics setup and other Cloudflare tasks use Cloudflare's `cf` CLI (general release
+1.0.0, December 2026), not Wrangler or the dashboard, so each step can be written down as a
+command. The site deploys as prebuilt static assets: `cf deploy web/dist`. Cloudflare's static
+assets honour `web/public/_headers`. Find a command with `cf cli search "<task>"`, keeping queries
+free of account names, domains and ids.
