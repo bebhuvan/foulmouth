@@ -129,3 +129,90 @@ Dependencies (all widely used and maintained):
 - Dev only: `typescript`, `@astrojs/check` (type checking), `eslint`, `typescript-eslint`,
   `eslint-plugin-astro` (lint), `prettier`, `prettier-plugin-astro` (format), `vitest` (tests),
   `html-validate` (HTML checks on the built site).
+
+## 11. Research downloads are gzipped, and the build stops before they outgrow the host
+
+The corpus files on `/data/` are gzipped (`web/scripts/corpus.mjs`) because Cloudflare serves at
+most 25 MiB per file. The full JSONL is about 21 MB gzipped at 6,700 entries, so it will pass the
+limit somewhere around 8,000 entries. The build then fails with a clear message rather than
+publishing a broken download. The fix at that point is the owner's call: split the file by tier or
+language, or host the downloads elsewhere (Cloudflare R2, Zenodo, GitHub releases).
+
+## 12. Content-Security-Policy: scripts strict, styles allow inline
+
+`web/public/_headers` allows scripts only from the site itself (`script-src 'self'`, no inline
+script at all; Astro is told never to inline scripts). Styles allow `'unsafe-inline'`, for two
+reasons: each page carries its own `@font-face` rules inline (6), and a few elements set their size
+or proportion in a `style` attribute (mood band shares, headword sizes). Inline styles cannot run
+code, so the risk is small. Search adds `'wasm-unsafe-eval'` on `/search/` and `/pagefind/` only,
+because Pagefind runs WebAssembly.
+
+Rejected: hashing every inline style. The font rules differ on every page, so each of 6,800 pages
+would need its own header.
+
+## 13. Entry pages carry one small script: the offline worker's registration
+
+The brief says no JavaScript on entry pages except the gate. Every page, entries included, loads
+`/register-sw.js` (about 300 bytes, deferred), because offline reading only works if the worker is
+registered from wherever someone lands. The gate itself uses no script (7). `check-site.mjs` fails
+the build if an entry page carries any other script.
+
+## 14. One social card for now; per-entry cards later
+
+Every page uses one card (`web/public/og/default.png`, from `web/brand/`). Generating a card per
+entry (6,800 images) needs either a headless browser in the build or an image library as a new
+dependency, and slows every build. Deferred until the owner wants it.
+
+## 15. Slurs are left out of A–Z and mood lists, and listed by who they target
+
+Browse-by-letter and mood pages list open and reclaimed words only. Each language page lists its
+slurs separately, labelled by kind and target, never mixed in with jokes and oaths. Slurs stay
+findable through search and their language page, and are indexed (8).
+
+## 16. The built site is checked against the brief on every verify
+
+`web/scripts/check-site.mjs` reads every built page and fails on:
+- a slur page that shows the word before the gate, plates, mood colour, a quotation block, or an example sentence from the data;
+- any entry page over 30 KB of HTML and CSS gzipped, or carrying a script other than JSON-LD and the worker registration;
+- home page JavaScript over 5 KB gzipped;
+- a broken internal link, a link with a scheme other than http, https or mailto, or an inline script;
+- a duplicate or missing title, description or canonical link;
+- a loose Content-Security-Policy or a missing security header.
+
+HTML validity (`html-validate`) is checked on a fixed sample of 18 page types. Inline `style`
+attributes and trailing spaces are allowed (12); ids may start with a digit, as HTML allows.
+
+Two entries can share a headword and variety (an infix use filed separately, or a duplicate
+waiting to be merged, such as `ru:akhuet` and `ru:okhuyet`). Their titles add the entry id so each
+page keeps a unique title.
+
+## 17. Lighthouse is measured by hand, not in CI
+
+The byte budgets above run in CI. Lighthouse scores and Core Web Vitals depend on the machine
+running them, so they are measured by hand before a release (README) rather than failing CI at
+random. Measured 9 December 2026 (mobile profile, local server with the real headers):
+
+| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS |
+|---|---|---|---|---|---|---|
+| Home | 100 | 100 | 100 | 100 | 0.8 s | 0.002 |
+| `/en/fuck/` | 100 | 100 | 100 | 100 | 0.8 s | 0 |
+| `/en/beaner/` (slur) | 100 | 100 | 100 | 100 | 0.8 s | 0 |
+| `/ja/kuso/` | 99 | 100 | 100 | 100 | 0.8 s | 0 |
+| `/hi/saala/` | 100 | 100 | 100 | 100 | 0.8 s | 0 |
+| `/ar-eg/yikhrib_beitak/` | 100 | 100 | 100 | 100 | 0.8 s | 0.012 |
+
+The brief asks for CLS 0. The two non-zero pages shift by about a pixel when a second font fills in
+characters the first lacks (Arabic, IPA symbols, accented Latin). Both are far under the 0.1 that
+counts as good. The fallback fonts carry metrics measured against the real fonts, which is what
+brought every other page to 0.
+
+The design's shock blue was nudged from `#2f6bff` to `#4478ff`. Black label text on the old blue
+was 4.1:1, under the 4.5:1 that WCAG AA needs for small text, and white text fails as well
+(4.497:1). Headword plates keep the original deep blue.
+
+## 18. Tool versions for CI and the Python checks
+
+`web/mise.toml` also pins Python 3.14.10 and gitleaks 8.30.1, so CI runs the same Python tests,
+validator and secret scan as a local `pnpm verify`. CI (`.github/workflows/verify.yml`) uses two
+third-party actions, each pinned to a commit: `actions/checkout` and `jdx/mise-action`. It can only
+read the repository. A pre-commit hook (`.githooks/pre-commit`) runs gitleaks, format and lint.

@@ -1,0 +1,112 @@
+import { describe, expect, it } from "vitest";
+import {
+  cspProblems,
+  gatedProblems,
+  inlineScripts,
+  localRefs,
+  badSchemes,
+} from "../scripts/check-site.mjs";
+import { entryDescription, entryTitles } from "../src/lexicon/describe";
+import type { Word } from "../src/lexicon/dictionary";
+import { makeEntry } from "./fixtures";
+
+const slur = makeEntry([["dehumanizing_slur"]], { tier: "gated_slur", id: "en:test" });
+
+const page = (gate: string, entry: string) =>
+  `<html><head><title>t</title></head><body><main id="main"><section class="gate">${gate}</section><article id="entry" class="gated-entry">${entry}</article></main></body></html>`;
+
+describe("gated page rules", () => {
+  it("passes a gate that names the harm but not the word", () => {
+    expect(
+      gatedProblems(page("<h1>This entry records a slur.</h1>", "<h1>test</h1>"), slur),
+    ).toEqual([]);
+  });
+
+  it("catches the word shown before the gate is opened", () => {
+    expect(gatedProblems(page("<h1>test</h1>", ""), slur)).toContain(
+      "the word is visible before the gate is opened",
+    );
+  });
+
+  it("does not count the word inside a longer word, or in an attribute", () => {
+    expect(gatedProblems(page('<p data-term="test">testing contested</p>', ""), slur)).toEqual([]);
+  });
+
+  it("catches plates, mood colour, mood bands and quotations", () => {
+    const html = page(
+      "",
+      '<h1 class="plate a m-heat">x</h1><div class="ring"></div><blockquote>q</blockquote>',
+    );
+    expect(gatedProblems(html, slur)).toEqual([
+      "has headword plates",
+      "uses mood colour",
+      "has a mood band",
+      "has a quotation block",
+    ]);
+  });
+
+  it("catches an example sentence from the data", () => {
+    expect(gatedProblems(page("", "<p>An example.</p>"), slur)).toEqual([
+      "shows an example: An example.",
+    ]);
+  });
+});
+
+describe("page rules", () => {
+  it("allows JSON-LD and external scripts but not inline code", () => {
+    const html =
+      '<script type="application/ld+json">{}</script><script src="/a.js"></script><script>alert(1)</script>';
+    expect(inlineScripts(html)).toEqual(["<script>alert(1)</script>"]);
+  });
+
+  it("finds local links and rejects schemes other than http, https and mailto", () => {
+    const html =
+      '<a href="/en/fuck/#x">a</a><img src="/i.png"><a href="//cdn.x/y">b</a><a href="javascript:alert(1)">c</a><a href="https://x">d</a>';
+    expect(localRefs(html)).toEqual(["/en/fuck/", "/i.png"]);
+    expect(badSchemes(html)).toEqual(["javascript"]);
+  });
+});
+
+describe("CSP check", () => {
+  const good =
+    "/*\n  Content-Security-Policy: default-src 'self'; script-src 'self'; object-src 'none'; frame-ancestors 'none'\n  Strict-Transport-Security: x\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: x\n  Permissions-Policy: x\n";
+
+  it("passes a strict policy", () => {
+    expect(cspProblems(good)).toEqual([]);
+  });
+
+  it("fails inline scripts and missing headers", () => {
+    const bad = good
+      .replace("script-src 'self'", "script-src 'self' 'unsafe-inline'")
+      .replace(/ {2}Referrer-Policy: x\n/, "");
+    expect(cspProblems(bad)).toEqual([
+      "loose script-src: 'self' 'unsafe-inline'",
+      "missing Referrer-Policy",
+    ]);
+  });
+});
+
+describe("titles and descriptions", () => {
+  const word = (id: string, tier: "open" | "gated_slur" = "open"): Word =>
+    ({
+      entry: makeEntry([["literal"]], { id, tier }),
+      names: { language: "English", variety: "British English" },
+    }) as unknown as Word;
+
+  it("adds the entry id only when two words would share a title", () => {
+    const titles = entryTitles([word("en-GB:a"), word("en-GB:b"), word("en-GB:c", "gated_slur")]);
+    expect(titles.get("en-GB:a")).toBe(
+      "test: meaning and use (British English, en-GB:a) · Foul Mouth",
+    );
+    expect(titles.get("en-GB:b")).toBe(
+      "test: meaning and use (British English, en-GB:b) · Foul Mouth",
+    );
+    expect(titles.get("en-GB:c")).toMatch(/^test: .*slur \(British English\) · Foul Mouth$/);
+  });
+
+  it("names the variety in a slur description, so the same word in two languages differs", () => {
+    expect(entryDescription(word("en-GB:c", "gated_slur"))).toMatch(
+      /^test \(British English\) is a slur used against/,
+    );
+  });
+});

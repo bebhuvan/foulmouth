@@ -1,3 +1,6 @@
+# Exact tool versions for the site, the Python checks it runs, and the secret scan.
 [tools]
 node = "26.14.0"
 pnpm = "11.28.9"
+python = "3.14.10"
+gitleaks = "8.30.1"

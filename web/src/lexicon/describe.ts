@@ -10,16 +10,37 @@ function clip(text: string, max = 158): string {
   return `${cut.slice(0, Math.max(cut.lastIndexOf(" "), max / 2))}…`;
 }
 
-export function entryTitle(w: Word): string {
-  const { lemma } = w.entry.headword;
+function kindOf(w: Word): string {
   switch (w.entry.safety.access_tier) {
     case "gated_slur":
-      return `${lemma}: ${slurKind(w.entry)} (${w.names.variety}) · ${SITE_NAME}`;
+      return slurKind(w.entry);
     case "contextual_reclaimed":
-      return `${lemma}: reclaimed word and slur (${w.names.variety}) · ${SITE_NAME}`;
+      return "reclaimed word and slur";
     case "open":
-      return `${lemma}: meaning and use (${w.names.variety}) · ${SITE_NAME}`;
+      return "meaning and use";
   }
+}
+
+const titleCache = new WeakMap<readonly Word[], Map<string, string>>();
+
+/**
+ * Page titles for every word. Two entries can share a headword and variety (an infix use filed
+ * apart from the word, or a duplicate awaiting merge); those titles add the entry id so each page
+ * has its own.
+ */
+export function entryTitles(words: readonly Word[]): Map<string, string> {
+  const cached = titleCache.get(words);
+  if (cached) return cached;
+  const base = (w: Word) => `${w.entry.headword.lemma}: ${kindOf(w)} (${w.names.variety}`;
+  const seen = new Map<string, number>();
+  for (const w of words) seen.set(base(w), (seen.get(base(w)) ?? 0) + 1);
+  const titles = new Map<string, string>();
+  for (const w of words) {
+    const clash = (seen.get(base(w)) ?? 0) > 1 ? `, ${w.entry.id}` : "";
+    titles.set(w.entry.id, `${base(w)}${clash}) · ${SITE_NAME}`);
+  }
+  titleCache.set(words, titles);
+  return titles;
 }
 
 export function entryDescription(w: Word): string {
@@ -27,7 +48,7 @@ export function entryDescription(w: Word): string {
   if (e.safety.access_tier === "gated_slur") {
     const who = targets(e);
     return clip(
-      `${e.headword.lemma} is a slur used against ${who || "a group of people"}. How it harms, where it came from, and why it is recorded. No examples of use.`,
+      `${e.headword.lemma} (${w.names.variety}) is a slur used against ${who || "a group of people"}. How it harms, where it came from, and why it is recorded. No examples of use.`,
     );
   }
   return clip(e.upfront.one_liner);

@@ -4,7 +4,7 @@ import OpenEntry from "../../../components/OpenEntry.astro";
 import GatedEntry from "../../../components/GatedEntry.astro";
 import Cite from "../../../components/Cite.astro";
 import { dictionary, type Word } from "../../../lexicon/dictionary";
-import { entryDescription, entryJsonLd, entryTitle } from "../../../lexicon/describe";
+import { entryDescription, entryJsonLd, entryTitles } from "../../../lexicon/describe";
 import { LICENSE_URL } from "../../../site";
 
 export function getStaticPaths() {
@@ -38,10 +38,12 @@ interface Props {
 
 const { word, hreflang } = Astro.props;
 const site = Astro.site ?? new URL("http://localhost:4321");
+const title = entryTitles(dictionary().words).get(word.entry.id);
+if (!title) throw new Error(`no title for ${word.entry.id}`);
 ---
 
 <Base
-  title={entryTitle(word)}
+  title={title}
   description={entryDescription(word)}
   jsonAlternate={word.jsonPath}
   jsonLd={entryJsonLd(word, site)}

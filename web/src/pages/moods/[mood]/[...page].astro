@@ -29,7 +29,7 @@ const suffix = page.currentPage > 1 ? `, page ${page.currentPage}` : "";
 
 <Base
   title={`${Name}: ${MOOD_GLOSS[mood]}${suffix} · ${SITE_NAME}`}
-  description={`${page.total.toLocaleString("en")} swear words and slang terms whose main mood is ${mood}: ${MOOD_GLOSS[mood]}.`}
+  description={`${page.total.toLocaleString("en")} swear words and slang terms whose main mood is ${mood}: ${MOOD_GLOSS[mood]}.${page.lastPage > 1 ? ` Page ${page.currentPage} of ${page.lastPage}.` : ""}`}
 >
   <main class="wrap" id="main">
     <header class="page-head">
