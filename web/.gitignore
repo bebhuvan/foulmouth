@@ -5,3 +5,4 @@ public/fonts/
 release/
 src/fonts/manifest.json
 .corpus/
+.cloudflare/

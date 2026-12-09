@@ -6,7 +6,7 @@ changes.
 
 ## 1. The public site is called Foul Mouth, and lives in `web/` inside this repo
 
-December 2026. The dictionary project and its files keep the working name *Vulgar Tongue*, and the
+December 2026. The dictionary project and its files keep the working name _Vulgar Tongue_, and the
 Python package stays `vulgartongue`. The public website is **Foul Mouth**. The name appears in one
 place in the site code (`web/src/site.ts`), so a later rename is a one-line change.
 
@@ -32,6 +32,7 @@ never writes to them.
 the corpus downloads and the JSON API.
 
 Rejected:
+
 - Keep extending `site.py`. It is one 1,600-line file of HTML in Python strings. The approved
   design needs reusable parts (headword, mood band, gate) and a CSS design system, which a
   component framework handles more legibly.
@@ -51,19 +52,19 @@ and runs first in `verify`.
 The design colours words by five moods (heat, warmth, shock, body, shrug). The entries don't store
 moods; they store register tags per sense. `web/src/lexicon/moods.ts` maps them:
 
-| Tag | Mood |
-|---|---|
-| hostile | heat |
+| Tag                                                               | Mood   |
+| ----------------------------------------------------------------- | ------ |
+| hostile                                                           | heat   |
 | warm_affectionate, solidarity_banter, reclaimed_insider, humorous | warmth |
-| exclamatory_awe_or_pain | shock |
-| literal, erotic | body |
-| emphatic_intensifier, dismissive_apathy, self_deprecating | shrug |
-| historical_archaic, dehumanizing_slur | none |
+| exclamatory_awe_or_pain                                           | shock  |
+| literal, erotic                                                   | body   |
+| emphatic_intensifier, dismissive_apathy, self_deprecating         | shrug  |
+| historical_archaic, dehumanizing_slur                             | none   |
 
 A sense's mood is its first tag that has one (writers list the main register first). The band is
 sized by how many senses carry each mood. The headword's two plates are the two strongest moods,
 the paler on plate A (up-left) and the deeper on plate B (down-right). Gated slurs get no moods.
-On *fuck* this reproduces the mock's sense colours exactly. The mock's plates (shrug and heat) were
+On _fuck_ this reproduces the mock's sense colours exactly. The mock's plates (shrug and heat) were
 chosen by eye; the data gives shrug and body, and the data wins.
 
 Rejected: adding a `moods` field to the schema. It would duplicate what the tags already say, and
@@ -172,6 +173,7 @@ findable through search and their language page, and are indexed (8).
 ## 16. The built site is checked against the brief on every verify
 
 `web/scripts/check-site.mjs` reads every built page and fails on:
+
 - a slur page that shows the word before the gate, plates, mood colour, a quotation block, or an example sentence from the data;
 - any entry page over 30 KB of HTML and CSS gzipped, or carrying a script other than JSON-LD and the worker registration;
 - home page JavaScript over 5 KB gzipped;
@@ -192,14 +194,14 @@ The byte budgets above run in CI. Lighthouse scores and Core Web Vitals depend o
 running them, so they are measured by hand before a release (README) rather than failing CI at
 random. Measured 9 December 2026 (mobile profile, local server with the real headers):
 
-| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS |
-|---|---|---|---|---|---|---|
-| Home | 100 | 100 | 100 | 100 | 0.8 s | 0.002 |
-| `/en/fuck/` | 100 | 100 | 100 | 100 | 0.8 s | 0 |
-| `/en/beaner/` (slur) | 100 | 100 | 100 | 100 | 0.8 s | 0 |
-| `/ja/kuso/` | 99 | 100 | 100 | 100 | 0.8 s | 0 |
-| `/hi/saala/` | 100 | 100 | 100 | 100 | 0.8 s | 0 |
-| `/ar-eg/yikhrib_beitak/` | 100 | 100 | 100 | 100 | 0.8 s | 0.012 |
+| Page                     | Performance | Accessibility | Best practices | SEO | LCP   | CLS   |
+| ------------------------ | ----------- | ------------- | -------------- | --- | ----- | ----- |
+| Home                     | 100         | 100           | 100            | 100 | 0.8 s | 0.002 |
+| `/en/fuck/`              | 100         | 100           | 100            | 100 | 0.8 s | 0     |
+| `/en/beaner/` (slur)     | 100         | 100           | 100            | 100 | 0.8 s | 0     |
+| `/ja/kuso/`              | 99          | 100           | 100            | 100 | 0.8 s | 0     |
+| `/hi/saala/`             | 100         | 100           | 100            | 100 | 0.8 s | 0     |
+| `/ar-eg/yikhrib_beitak/` | 100         | 100           | 100            | 100 | 0.8 s | 0.012 |
 
 The brief asks for CLS 0. The two non-zero pages shift by about a pixel when a second font fills in
 characters the first lacks (Arabic, IPA symbols, accented Latin). Both are far under the 0.1 that
@@ -243,6 +245,7 @@ free of account names, domains and ids.
 
 An independent review (`docs/reviews/2026-12-09-foul-mouth-site.md`) found three serious problems,
 all fixed:
+
 - `docs/METHODOLOGY.md` named two slurs as examples in its tier table, and the site publishes it
   at `/method/` with no gate. The table now describes the tier without naming words.
   `check-site` scans every prose page and both `llms` files for slur headwords. It skips word
@@ -258,6 +261,7 @@ all fixed:
   headless Chrome at 360 and 375 px on every verify.
 
 Also changed:
+
 - A build without `SITE_URL` stops instead of writing `localhost` into canonical links.
 - The slur entry is marked `hidden` in the HTML as well as by CSS, so it fails closed if the
   stylesheet does not load. The offline worker keeps an older version's CSS when it updates, so
@@ -267,6 +271,7 @@ Also changed:
   language's varieties on `/languages/` (26px, one per line).
 
 Left as they are:
+
 - Critical CSS is not inlined. The one stylesheet is about 6 KB gzipped and cached once for all
   6,800 pages; inlining it would add it to every page. LCP is already 0.8 s (#17).
 - Slur pages have the word in their URL (`/en/beaner/`). People search for the word they were
@@ -300,3 +305,17 @@ the same way, and it reads as a word ("foulmouthed"). It replaces "Foul Mouth" (
 The one repository holds everything: entries, pipeline and site. It is public, because the corpus
 is published as its release files (#22). The footer of every page links it ("Source on GitHub"), and
 `/data/` links its releases.
+
+## 24. Live on foulmouth.org as an assets-only Cloudflare Worker
+
+The owner bought foulmouth.org (registered with Cloudflare) and asked to take the site live. It is
+deployed with `cf deploy dist` as a Worker named `foulmouth` that has no code, only the built files,
+on the custom domains `foulmouth.org` and `www.foulmouth.org`. `web/cloudflare.config.ts` sets the
+name, domains, the 404 page and trailing-slash handling. It is a plain object: the `cf` npm package
+only adds types to it, and `cf migrate` would also have added Wrangler as a dependency, so neither is
+installed. The account is on Workers Paid, which allows 100,000 files per version; the first deploy
+had 26,823 (about three per entry: page, JSON, search fragment), room for roughly 30,000 entries.
+
+Both hostnames serve the same pages; canonical links all point to `https://foulmouth.org`, so
+search engines treat the apex as the one address. A redirect from `www` can be added later.
+Web Analytics is on for the zone, beacon inserted by Cloudflare (#19).

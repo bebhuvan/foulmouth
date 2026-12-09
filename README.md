@@ -1,7 +1,7 @@
 # Vulgar Tongue · Foulmouth
 
 An open, multilingual dictionary of swearing, slang and slurs, written clean-room and dedicated to
-the public domain (CC0). *Vulgar Tongue* is the project's working name; the public website is
+the public domain (CC0). _Vulgar Tongue_ is the project's working name; the public website is
 **Foulmouth**. Read [INTENT.md](INTENT.md) for why it exists and [AGENTS.md](AGENTS.md) for how
 entries are written and checked.
 
@@ -49,6 +49,7 @@ pnpm verify
 ```
 
 This runs, in order:
+
 - the Python tests and the entry validator;
 - formatting, lint, type checks and unit tests;
 - a full build;
@@ -65,15 +66,17 @@ slur entry against `pnpm serve` (mobile profile). The last results are in DECISI
 
 ## Deploy
 
-Not deployed yet. Cloudflare work is done with Cloudflare's `cf` CLI (DECISIONS.md #20); install
-it from your system's packages (on Omarchy/Arch: `cloudflare-cli`) and sign in with
-`cf auth login`. The site goes out as prebuilt static files:
+Live at <https://foulmouth.org> (and `www.`), served by a Cloudflare Worker named `foulmouth` that
+holds only static files. Cloudflare work is done with Cloudflare's `cf` CLI (DECISIONS.md #20);
+install it from your system's packages (on Omarchy/Arch: `cloudflare-cli`) and sign in with
+`cf auth login`. The Worker's name, domains and 404 handling are in `web/cloudflare.config.ts`
+(DECISIONS.md #24). To publish a new version:
 
 1. Build with the real address, which canonical links, the sitemap, JSON-LD and `llms.txt` use:
 
    ```bash
    cd web
-   SITE_URL=https://foulmouth.example pnpm build
+   SITE_URL=https://foulmouth.org pnpm build
    ```
 
 2. Check a dry run, then deploy. Cloudflare applies `web/public/_headers` as is.
@@ -83,10 +86,11 @@ it from your system's packages (on Omarchy/Arch: `cloudflare-cli`) and sign in w
    cf deploy dist
    ```
 
-3. Turn on Web Analytics with Cloudflare inserting the beacon (DECISIONS.md #19):
-   `cf rum site-info create --auto-install`. Run it with `--help` first for the fields it needs.
-4. Check `/robots.txt`, `/sitemap-index.xml`, `/llms.txt`, a search, and one slur page on the
+3. Check `/robots.txt`, `/sitemap-index.xml`, `/llms.txt`, a search, and one slur page on the
    live site.
+
+Web Analytics is already on for the domain, with Cloudflare inserting the beacon (DECISIONS.md
+#19); it was set up once with `cf rum site-info create --auto-install --zone-tag <zone id>`.
 
 The full corpus is not on the website. It is published as GitHub release files by the
 `release-data` workflow (run it from the Actions tab after entries change); `pnpm corpus` builds the
