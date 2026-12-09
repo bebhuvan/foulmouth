@@ -8,7 +8,7 @@ import MoodBand from "../components/MoodBand.astro";
 import { dictionary, type Word } from "../lexicon/dictionary";
 import { MOODS, MOOD_GLOSS } from "../lexicon/moods";
 import { shortGloss } from "../lexicon/labels";
-import { scriptClass } from "../lexicon/scripts";
+import { letterCount, scriptClass } from "../lexicon/scripts";
 import { SITE_NAME, SITE_TAGLINE, SLURS_POLICY_PATH } from "../site";
 
 const dict = dictionary();
@@ -212,7 +212,7 @@ function firstMood(w: Word): string {
                 w.entry.headword.script === "Arab" && "arab",
                 w.entry.headword.script === "Deva" && "deva",
                 ["Jpan", "Hans", "Hant", "Kore"].includes(w.entry.headword.script) && "cjk",
-                [...w.entry.headword.lemma].length > 9 && "long",
+                letterCount(w.entry.headword.lemma) > 9 && "long",
               ]}
               lang={w.entry.headword.bcp47}
               dir={w.dir}

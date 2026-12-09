@@ -27,10 +27,14 @@ export function scriptClass(script: string): string {
 
 const graphemes = new Intl.Segmenter("und", { granularity: "grapheme" });
 
+/** What a reader sees as letters: a Devanagari syllable with its marks counts once. */
+export function letterCount(text: string): number {
+  return [...graphemes.segment(text)].length;
+}
+
 /** Headwords run from "af" to 37-character phrases; long ones step down so they fit the column. */
 export function lengthClass(lemma: string): string {
-  // Count what a reader sees as letters: a Devanagari syllable with its marks counts once.
-  const n = [...graphemes.segment(lemma)].length;
+  const n = letterCount(lemma);
   if (n <= 7) return "";
   if (n <= 11) return "len-m";
   if (n <= 18) return "len-l";
