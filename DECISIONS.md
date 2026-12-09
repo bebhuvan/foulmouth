@@ -289,3 +289,14 @@ The build no longer exports the corpus, which also makes it faster. `SOURCE_REPO
 `web/src/site.ts` holds the repository address; a build for a real address stops without it.
 Rejected: splitting the files by tier or language to stay under the limit (only delays it), and
 Cloudflare R2 or Zenodo (another account and upload step; GitHub is where the code already lives).
+
+## 23. The site is called Foulmouth, and its source is github.com/bebhuvan/foulmouth
+
+The owner named the GitHub repository `foulmouth` and asked for a recommendation on the site's
+name. One word, **Foulmouth**, so the name, the repository and the future web address are spelled
+the same way, and it reads as a word ("foulmouthed"). It replaces "Foul Mouth" (#1) in
+`web/src/site.ts`, the web manifest and the share card; the Python package stays `vulgartongue`.
+
+The one repository holds everything: entries, pipeline and site. It is public, because the corpus
+is published as its release files (#22). The footer of every page links it ("Source on GitHub"), and
+`/data/` links its releases.

@@ -1,4 +1,4 @@
-// Foul Mouth offline worker. Small on purpose: cache the shell, keep pages people read, and show
+// Foulmouth offline worker. Small on purpose: cache the shell, keep pages people read, and show
 // an offline page listing them. Filled in by scripts/sw.mjs at build time.
 const VERSION = "__VERSION__";
 const SHELL = __SHELL__;

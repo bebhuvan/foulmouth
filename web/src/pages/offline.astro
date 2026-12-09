@@ -20,6 +20,8 @@ import { SITE_NAME } from "../site";
 </Base>
 
 <script>
+  import { SITE_NAME } from "../site";
+
   async function list() {
     const out = document.getElementById("saved");
     if (!out || !("caches" in window)) return;
@@ -51,7 +53,7 @@ import { SITE_NAME } from "../site";
       const li = document.createElement("li");
       const a = document.createElement("a");
       a.href = i.href;
-      a.textContent = i.title.replace(/ · Foul Mouth$/, "");
+      a.textContent = i.title.replace(` · ${SITE_NAME}`, "");
       li.append(a);
       out.append(li);
     }

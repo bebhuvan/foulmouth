@@ -1,15 +1,15 @@
-# Vulgar Tongue · Foul Mouth
+# Vulgar Tongue · Foulmouth
 
 An open, multilingual dictionary of swearing, slang and slurs, written clean-room and dedicated to
 the public domain (CC0). *Vulgar Tongue* is the project's working name; the public website is
-**Foul Mouth**. Read [INTENT.md](INTENT.md) for why it exists and [AGENTS.md](AGENTS.md) for how
+**Foulmouth**. Read [INTENT.md](INTENT.md) for why it exists and [AGENTS.md](AGENTS.md) for how
 entries are written and checked.
 
 ## What's here
 
 - `entries/`: the dictionary, one JSON file per word, in three tiers (open, reclaimed, gated slurs).
 - `src/vulgartongue/`: the Python pipeline that drafts, audits, validates and exports entries.
-- `web/`: the Foul Mouth website, an Astro static site built from `entries/`.
+- `web/`: the Foulmouth website, an Astro static site built from `entries/`.
 - `DECISIONS.md`: why things are the way they are.
 
 ## Run the website locally

@@ -125,12 +125,12 @@ describe("titles and descriptions", () => {
   it("adds the entry id only when two words would share a title", () => {
     const titles = entryTitles([word("en-GB:a"), word("en-GB:b"), word("en-GB:c", "gated_slur")]);
     expect(titles.get("en-GB:a")).toBe(
-      "test: meaning and use (British English, en-GB:a) · Foul Mouth",
+      "test: meaning and use (British English, en-GB:a) · Foulmouth",
     );
     expect(titles.get("en-GB:b")).toBe(
-      "test: meaning and use (British English, en-GB:b) · Foul Mouth",
+      "test: meaning and use (British English, en-GB:b) · Foulmouth",
     );
-    expect(titles.get("en-GB:c")).toMatch(/^test: .*slur \(British English\) · Foul Mouth$/);
+    expect(titles.get("en-GB:c")).toMatch(/^test: .*slur \(British English\) · Foulmouth$/);
   });
 
   it("names the variety in a slur description, so the same word in two languages differs", () => {

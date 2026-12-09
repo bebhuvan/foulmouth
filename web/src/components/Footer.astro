@@ -1,5 +1,5 @@
 ---
-import { LICENSE_URL, SLURS_POLICY_PATH } from "../site";
+import { LICENSE_URL, SLURS_POLICY_PATH, SOURCE_REPO } from "../site";
 ---
 
 <footer class="foot">
@@ -14,6 +14,7 @@ import { LICENSE_URL, SLURS_POLICY_PATH } from "../site";
       <a href="/method/">Method</a>
       <a href="/data/">Download the data</a>
       <a href={SLURS_POLICY_PATH}>Slurs policy</a>
+      {SOURCE_REPO && <a href={SOURCE_REPO}>Source on GitHub</a>}
     </nav>
   </div>
 </footer>

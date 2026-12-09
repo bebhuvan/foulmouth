@@ -63,11 +63,11 @@ Vulgar Tongue/
 │   ├── contextual/<lang>/<slug>.json   # Tier 2: Reclaimed / dual-life insider-vs-slur terms
 │   └── gated/<lang>/<slug>.json        # Tier 3: Dehumanizing slurs (click-through gated)
 ├── src/vulgartongue/               # Pure Python 3.12+ stdlib CLI, validator, providers, exporter (+ legacy site.py)
-├── web/                            # Foul Mouth, the public website: Astro static site that reads entries/ at build time
+├── web/                            # Foulmouth, the public website: Astro static site that reads entries/ at build time
 ├── tests/                          # Deterministic schema, provider-payload, and site/export unit tests
 └── dist/                           # Gitignored compiled outputs:
     ├── corpus/                     # Researcher JSONL splits, metadata.csv, datapackage.json (published as GitHub release files, not on the website)
     └── site/                       # Legacy stdlib site output (site.py), kept until web/ matches it
 ```
 
-The public website (**Foul Mouth**) is built by the Astro project in `web/` (DECISIONS.md #1–#2). It reads `entries/` and `data/languages.json` read-only at build time; the Python pipeline remains the single source of data. See `README.md` for how to run and deploy it.
+The public website (**Foulmouth**, source at https://github.com/bebhuvan/foulmouth) is built by the Astro project in `web/` (DECISIONS.md #1–#2). It reads `entries/` and `data/languages.json` read-only at build time; the Python pipeline remains the single source of data. See `README.md` for how to run and deploy it.
