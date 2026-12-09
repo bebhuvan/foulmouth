@@ -144,7 +144,13 @@ a:hover {
   max-width: 460px;
   display: flex;
   border: 2px solid var(--ink);
-  height: 40px;
+  height: 44px;
+}
+/* the search boxes draw their focus ring on the whole box, since the input inside has none */
+.find:focus-within,
+.bigfind:focus-within {
+  outline: 3px solid var(--shock);
+  outline-offset: 2px;
 }
 .find input {
   flex: 1;
@@ -216,6 +222,8 @@ a:hover {
 .over {
   position: relative;
   display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   isolation: isolate;
   padding-top: 0.06em;
   font: 900 168px/0.84 var(--display);
@@ -265,13 +273,17 @@ a:hover {
 .pb-shrug {
   --over-b: var(--p-shrug);
 }
+/* The plates fill the word's own box and wrap the same way it does, so a headword that breaks over
+   two lines on a phone keeps its overprint in register and never runs off the screen. */
 .over::before,
 .over::after {
   content: attr(data-w);
   position: absolute;
   left: 0;
+  right: 0;
   top: 0.06em;
-  white-space: nowrap;
+  white-space: inherit;
+  overflow-wrap: inherit;
   z-index: -1;
 }
 .over::before {
@@ -1041,7 +1053,7 @@ a:hover {
 
 .ladder {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--rungs, 5), minmax(0, 1fr));
   gap: 8px;
   align-items: end;
   margin-top: 8px;
@@ -1057,6 +1069,8 @@ a:hover {
 .rung .x {
   font: 800 17px/1.15 var(--display);
   font-stretch: 75%;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 .rung .n {
   font: 850 22px/1 var(--display);
@@ -1064,7 +1078,7 @@ a:hover {
 }
 .ladder-vibes {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--rungs, 5), minmax(0, 1fr));
   gap: 8px;
   margin-top: 8px;
   font: 500 13px/1.35 var(--ui);
@@ -1136,6 +1150,7 @@ a:hover {
 .cousins b {
   font: 850 28px/1 var(--display);
   font-stretch: 62%;
+  overflow-wrap: anywhere;
 }
 .cousins span {
   font-size: 17px;
@@ -1346,7 +1361,8 @@ body.gated .over {
   padding: 16px 18px;
   font-size: 17px;
 }
-[hidden] {
+/* The slur entry is the exception: it is hidden in the HTML, and only its own :target rule shows it. */
+[hidden]:not(.gated-entry) {
   display: none !important;
 }
 
@@ -1432,7 +1448,8 @@ body.gated .over {
   .gate,
   .ehead,
   .ebody {
-    grid-template-columns: 1fr;
+    /* minmax(0, …): a long word or list must not widen the column past the screen */
+    grid-template-columns: minmax(0, 1fr);
   }
   .door,
   .door + .door {
@@ -1494,7 +1511,14 @@ body.gated .over {
   }
   .ladder,
   .ladder-vibes {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .cousins {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px 0;
+  }
+  .cousins span {
+    margin-bottom: 12px;
   }
   .ladder-vibes {
     display: none;
@@ -1575,11 +1599,15 @@ body.gated .over {
   font-stretch: 100%;
   font-weight: 800;
 }
+.mark,
 .nav a,
 .foot a,
 .more,
 .btn,
-.deck-nav button {
+.deck-nav button,
+.pager a,
+.reset,
+.quotes figcaption a {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
@@ -1624,6 +1652,8 @@ body.gated .over {
   column-gap: 32px;
 }
 .listing li {
+  position: relative;
+  min-height: 44px;
   break-inside: avoid;
   padding: 6px 0;
   border-top: 1.5px solid var(--hair);
@@ -1634,6 +1664,12 @@ body.gated .over {
   font: 750 19px var(--display);
   font-stretch: 75%;
   text-decoration: none;
+}
+/* the whole row (word and gloss, about 50px) is the tap target, not just the word */
+.listing li > a:first-child::after {
+  content: "";
+  position: absolute;
+  inset: 0;
 }
 .listing a:hover {
   text-decoration: underline;
@@ -1735,9 +1771,13 @@ body.gated .over {
     font-size: 46px;
   }
 }
-/* gated entries: the entry shows only once the reader follows "Show the entry" (#entry) */
+/* gated entries: the entry shows only once the reader follows "Show the entry" (#entry). It is
+   marked hidden in the HTML too, so if this stylesheet ever fails to load the word stays hidden. */
 .gated-entry:not(:target) {
   display: none;
+}
+.gated-entry:target {
+  display: block;
 }
 main:has(.gated-entry:target) .gate {
   display: none;
@@ -1763,4 +1803,31 @@ main:has(.gated-entry:target) .gate {
 input[type="search"] {
   appearance: none;
   border-radius: 0;
+}
+
+/* Long paths, field names and the citation URL may break anywhere; wide tables scroll inside their own box. */
+main code,
+.cite {
+  overflow-wrap: anywhere;
+}
+.prose table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+/* Small links set in a line of text (breadcrumbs, a language's varieties) get extra tap height
+   without changing the line: padding that does not push neighbours apart. */
+.label a {
+  position: relative;
+  display: inline-block;
+  padding: 8px 0;
+  margin: -8px 0;
+}
+/* a language's varieties sit one per line; each line is tall enough to be a 26px target */
+.listing small:has(a) {
+  line-height: 26px;
+}
+.listing small a {
+  display: inline-block;
 }

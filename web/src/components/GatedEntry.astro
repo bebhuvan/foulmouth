@@ -89,7 +89,7 @@ const era =
   </dl>
 </section>
 
-<article id="entry" class="gated-entry" aria-label={`Entry: ${e.headword.lemma}`}>
+<article id="entry" class="gated-entry" hidden aria-label={`Entry: ${e.headword.lemma}`}>
   <section class="ehead" style="align-items:start">
     <div>
       <div class="label" style="margin-bottom:14px">
@@ -197,4 +197,10 @@ const era =
     </aside>
   </div>
   <Cite word={word} />
+  <p class="cite">
+    The raw entry, as data:{" "}
+    <a href={word.jsonPath} type="application/json">
+      JSON
+    </a>
+  </p>
 </article>

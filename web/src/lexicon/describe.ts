@@ -65,9 +65,14 @@ export function entryJsonLd(w: Word, site: URL): object {
     inLanguage: w.entry.headword.bcp47,
     description: entryDescription(w),
     url,
-    license: LICENSE_URL,
-    isAccessibleForFree: true,
-    dateModified: w.entry.provenance.updated_at,
+    // Licence and dates belong to the page (a CreativeWork), not to the term itself.
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": url,
+      license: LICENSE_URL,
+      isAccessibleForFree: true,
+      dateModified: w.entry.provenance.updated_at,
+    },
     inDefinedTermSet: {
       "@type": "DefinedTermSet",
       "@id": new URL("/", site).href,
@@ -78,6 +83,7 @@ export function entryJsonLd(w: Word, site: URL): object {
       "@type": "DataDownload",
       encodingFormat: "application/json",
       contentUrl: new URL(w.jsonPath, site).href,
+      license: LICENSE_URL,
     },
   };
 }

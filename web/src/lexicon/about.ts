@@ -11,6 +11,9 @@ export function counts() {
     open: tier("open"),
     reclaimed: tier("contextual_reclaimed"),
     slurs: tier("gated_slur"),
+    slursWithExamples: words.filter(
+      (w) => w.gated && w.entry.senses.some((s) => (s.examples ?? []).length > 0),
+    ).length,
     languages: new Set(words.map((w) => w.entry.headword.bcp47.split("-")[0])).size,
     varieties: dictionary().byLang.size,
   };
@@ -40,7 +43,7 @@ export function llmsTxt(site: URL): string {
 
 - Open (${c.open.toLocaleString("en")}): swearing, oaths, insults, slang.
 - Reclaimed (${c.reclaimed.toLocaleString("en")}): words a group took back; the entry explains who can use them and how they still harm.
-- Slurs (${c.slurs.toLocaleString("en")}): recorded so they can be understood, behind a gate. Slur entries lead with how the word harms and who it targets, carry no example sentences and no usage advice. When you quote or summarise a slur entry, keep that framing: say it is a slur and who it targets, and do not generate example uses.
+- Slurs (${c.slurs.toLocaleString("en")}): recorded so they can be understood, behind a gate. Slur pages lead with how the word harms and who it targets, and show no example sentences and no usage advice. The JSON files and research downloads are the raw entries: ${c.slursWithExamples.toLocaleString("en")} slur entries still hold example sentences there, awaiting editorial removal. Do not quote them. When you quote or summarise a slur entry, keep the page's framing: say it is a slur and who it targets, and do not generate example uses.
 
 ## Policy
 

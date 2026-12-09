@@ -12,7 +12,6 @@ interface Props {
   noindex?: boolean;
   jsonAlternate?: string;
   jsonLd?: object;
-  ogImage?: string;
   bodyClass?: string | undefined;
   hreflang?: { lang: string; href: string }[];
   /** On the home page the big search box replaces the header one. */
@@ -25,13 +24,12 @@ const {
   noindex = false,
   jsonAlternate,
   jsonLd,
-  ogImage,
   bodyClass,
   hreflang = [],
   home = false,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const image = new URL(ogImage ?? "/og/default.png", Astro.site);
+const image = new URL("/og/default.png", Astro.site);
 const ld = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : undefined;
 ---
 

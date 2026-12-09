@@ -15,6 +15,22 @@ export function getStaticPaths() {
     const key = `${w.entry.headword.bcp47.split("-")[0]}|${w.entry.headword.lemma.toLowerCase()}`;
     siblings.set(key, [...(siblings.get(key) ?? []), w]);
   }
+  // Search engines accept language and region only (en-GB), not variants (en-GB-scotland) or private
+  // use (en-US-x-aave); a value two pages would share is left out rather than guessed.
+  const hreflangOf = (bcp47: string) =>
+    bcp47
+      .split("-x-")[0]
+      ?.split("-")
+      .filter((part, i) => i === 0 || /^([A-Za-z]{2}|\d{3})$/.test(part))
+      .slice(0, 2)
+      .join("-") ?? bcp47;
+  const alternates = (group: Word[]) => {
+    const tags = group.map((w) => hreflangOf(w.entry.headword.bcp47));
+    const links = group
+      .map((w, i) => ({ lang: tags[i] ?? "", href: w.path }))
+      .filter((l) => tags.filter((t) => t === l.lang).length === 1);
+    return links.length > 1 ? links : [];
+  };
   return words.map((word) => {
     const key = `${word.entry.headword.bcp47.split("-")[0]}|${word.entry.headword.lemma.toLowerCase()}`;
     const group = siblings.get(key) ?? [];
@@ -22,10 +38,8 @@ export function getStaticPaths() {
       params: { lang: word.lang, slug: word.slug },
       props: {
         word,
-        hreflang:
-          group.length > 1
-            ? group.map((w) => ({ lang: w.entry.headword.bcp47, href: w.path }))
-            : [],
+        // a page whose own tag was left out cannot be in a valid set, so it gets none
+        hreflang: alternates(group).some((l) => l.href === word.path) ? alternates(group) : [],
       },
     };
   });
@@ -55,10 +69,18 @@ if (!title) throw new Error(`no title for ${word.entry.id}`);
     {!word.gated && <Cite word={word} />}
   </main>
   <span slot="foot">
-    {word.gated ? "Slur entry" : `Entry ${word.entry.id}`} ·{" "}
-    <a href={LICENSE_URL}>public domain (CC0)</a> · <a href="#cite">cite</a> ·
-    <a href={word.jsonPath} type="application/json">
-      JSON
-    </a>
+    {word.gated ? (
+      <>
+        Slur entry · <a href={LICENSE_URL}>public domain (CC0)</a>
+      </>
+    ) : (
+      <>
+        Entry {word.entry.id} · <a href={LICENSE_URL}>public domain (CC0)</a> ·{" "}
+        <a href="#cite">cite</a> ·{" "}
+        <a href={word.jsonPath} type="application/json">
+          JSON
+        </a>
+      </>
+    )}
   </span>
 </Base>

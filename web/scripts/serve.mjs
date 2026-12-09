@@ -63,7 +63,13 @@ export function headersFor(rules, path) {
 const rules = parseHeaders(readFileSync(join(dist, "_headers"), "utf8"));
 
 function resolve(urlPath) {
-  const clean = normalize(decodeURIComponent(urlPath)).replace(/^(\.\.[/\\])+/, "");
+  let decoded;
+  try {
+    decoded = decodeURIComponent(urlPath);
+  } catch {
+    return undefined; // a malformed address such as /%E0%A4%A is simply not found
+  }
+  const clean = normalize(decoded).replace(/^(\.\.[/\\])+/, "");
   let file = join(dist, clean);
   if (!file.startsWith(dist)) return undefined;
   if (existsSync(file) && statSync(file).isDirectory()) file = join(file, "index.html");

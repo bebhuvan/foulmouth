@@ -69,11 +69,6 @@ export function plates(entry: Entry): Plates | null {
   return { a, b };
 }
 
-export function plateClasses(entry: Entry): string {
-  const p = plates(entry);
-  return p ? `pa-${p.a} pb-${p.b}` : "";
-}
-
 export const MOOD_GLOSS: Record<Mood, string> = {
   heat: "anger, thrown at someone",
   warmth: "affection too big for polite words",

@@ -15,16 +15,27 @@ self.addEventListener("install", (event) => {
   );
 });
 
+// Pages saved under an older version still point at that version's hashed CSS and scripts, so
+// those move to the long-lived assets cache before the old shell is deleted. Otherwise a saved
+// page would open offline without its styles.
+async function retire(name) {
+  const old = await caches.open(name);
+  const assets = await caches.open(ASSETS);
+  for (const req of await old.keys()) {
+    if (new URL(req.url).pathname.startsWith("/_astro/")) {
+      const res = await old.match(req);
+      if (res) await assets.put(req, res);
+    }
+  }
+  await caches.delete(name);
+}
+
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches
       .keys()
       .then((keys) =>
-        Promise.all(
-          keys
-            .filter((k) => k.startsWith("shell-") && k !== SHELL_CACHE)
-            .map((k) => caches.delete(k)),
-        ),
+        Promise.all(keys.filter((k) => k.startsWith("shell-") && k !== SHELL_CACHE).map(retire)),
       )
       .then(() => self.clients.claim()),
   );

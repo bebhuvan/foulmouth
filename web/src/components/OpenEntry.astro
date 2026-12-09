@@ -118,7 +118,7 @@ const tierLabel = contextual ? "reclaimed entry" : "open entry";
     {ladder.length >= 2 && (
       <>
         <h2>Turn it up</h2>
-        <div class="ladder" style={`grid-template-columns:repeat(${ladder.length},minmax(0,1fr))`}>
+        <div class="ladder" style={`--rungs:${ladder.length}`}>
           {ladder.map((r, i) => (
             <div
               class="rung"
@@ -131,10 +131,7 @@ const tierLabel = contextual ? "reclaimed entry" : "open entry";
             </div>
           ))}
         </div>
-        <div
-          class="ladder-vibes"
-          style={`grid-template-columns:repeat(${ladder.length},minmax(0,1fr))`}
-        >
+        <div class="ladder-vibes" style={`--rungs:${ladder.length}`}>
           {ladder.map((r) => (
             <span>{r.vibe}</span>
           ))}

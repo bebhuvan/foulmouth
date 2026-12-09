@@ -2,8 +2,14 @@
 import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 
-// The public address. Canonical links, the sitemap and social cards need it absolute.
-// It must be set for a real deploy; locally it falls back to the dev server.
+// The public address. Canonical links, the sitemap, JSON-LD, llms.txt and social cards all use it.
+// A build without it would quietly point them all at localhost, so `astro build` refuses to run.
+// `pnpm verify` passes a local address on purpose; a deploy passes the real one (README).
+const building = process.argv.includes("build");
+if (building && !process.env.SITE_URL)
+  throw new Error(
+    "Set SITE_URL to the site's public address, e.g. SITE_URL=https://example.org pnpm build",
+  );
 const site = process.env.SITE_URL ?? "http://localhost:4321";
 
 export default defineConfig({

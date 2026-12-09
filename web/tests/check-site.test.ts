@@ -5,6 +5,7 @@ import {
   inlineScripts,
   localRefs,
   badSchemes,
+  ungatedSlurs,
 } from "../scripts/check-site.mjs";
 import { entryDescription, entryTitles } from "../src/lexicon/describe";
 import type { Word } from "../src/lexicon/dictionary";
@@ -13,13 +14,20 @@ import { makeEntry } from "./fixtures";
 const slur = makeEntry([["dehumanizing_slur"]], { tier: "gated_slur", id: "en:test" });
 
 const page = (gate: string, entry: string) =>
-  `<html><head><title>t</title></head><body><main id="main"><section class="gate">${gate}</section><article id="entry" class="gated-entry">${entry}</article></main></body></html>`;
+  `<html><head><title>t</title></head><body><main id="main"><section class="gate">${gate}</section><article id="entry" class="gated-entry" hidden>${entry}</article></main></body></html>`;
 
 describe("gated page rules", () => {
   it("passes a gate that names the harm but not the word", () => {
     expect(
       gatedProblems(page("<h1>This entry records a slur.</h1>", "<h1>test</h1>"), slur),
     ).toEqual([]);
+  });
+
+  it("catches an entry that is not marked hidden in the HTML", () => {
+    const open = page("<h1>A slur.</h1>", "<h1>test</h1>").replace(" hidden>", ">");
+    expect(gatedProblems(open, slur)).toEqual([
+      "the entry is not marked hidden, so it shows if the CSS fails to load",
+    ]);
   });
 
   it("catches the word shown before the gate is opened", () => {
@@ -35,7 +43,7 @@ describe("gated page rules", () => {
   it("catches plates, mood colour, mood bands and quotations", () => {
     const html = page(
       "",
-      '<h1 class="plate a m-heat">x</h1><div class="ring"></div><blockquote>q</blockquote>',
+      '<h1 class="over pa-shrug pb-heat" data-w="x">x</h1><i class="m-heat">heat</i><div class="ring"></div><blockquote>q</blockquote>',
     );
     expect(gatedProblems(html, slur)).toEqual([
       "has headword plates",
@@ -53,6 +61,12 @@ describe("gated page rules", () => {
 });
 
 describe("page rules", () => {
+  it("finds a slur headword printed on a page with no gate, as a whole word only", () => {
+    const words = new Set(["test"]);
+    expect(ungatedSlurs("<td>examples (<em>test</em>, others)</td>", words)).toEqual(["test"]);
+    expect(ungatedSlurs('<p data-term="test">contested testing</p>', words)).toEqual([]);
+  });
+
   it("allows JSON-LD and external scripts but not inline code", () => {
     const html =
       '<script type="application/ld+json">{}</script><script src="/a.js"></script><script>alert(1)</script>';

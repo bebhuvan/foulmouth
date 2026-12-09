@@ -98,9 +98,12 @@ export function gatedProblems(html, entry) {
   const main = html.slice(html.indexOf("<main"), html.indexOf("</main>"));
   const gateEnd = main.indexOf('id="entry"');
   if (gateEnd < 0) return ["no #entry section"];
+  if (!/<article\b[^>]*\bid="entry"[^>]*\bhidden\b/.test(main))
+    problems.push("the entry is not marked hidden, so it shows if the CSS fails to load");
   if (mentions(textOf(main.slice(0, gateEnd)), entry.headword.lemma))
     problems.push("the word is visible before the gate is opened");
-  if (/class="[^"]*\bplate/.test(main)) problems.push("has headword plates");
+  // Plates are the overprint classes the Headword component uses: over, pa-<mood>, pb-<mood>.
+  if (/class="[^"]*\b(over|pa-[a-z]+|pb-[a-z]+)\b/.test(main)) problems.push("has headword plates");
   if (/class="[^"]*\bm-(heat|warmth|shock|body|shrug)\b/.test(main))
     problems.push("uses mood colour");
   if (/class="ring"/.test(main)) problems.push("has a mood band");
@@ -111,6 +114,15 @@ export function gatedProblems(html, entry) {
       if (ex.text.trim().length > 3 && body.includes(ex.text.trim()))
         problems.push(`shows an example: ${ex.text.slice(0, 40)}`);
   return problems;
+}
+
+/**
+ * Slur headwords that appear in a page that is not an entry (and so has no gate): docs, listings,
+ * agent files. Matches whole words only, ignoring tags and attributes.
+ */
+export function ungatedSlurs(html, words) {
+  const text = textOf(html);
+  return [...words].filter((w) => mentions(text, w));
 }
 
 export function duplicates(map) {
@@ -186,6 +198,9 @@ function main() {
   let entries = 0;
   let gated = 0;
   let largest = 0;
+  const slurWords = new Set();
+  const otherWords = new Set();
+  const otherPages = [];
 
   for (const file of htmlFiles(dist)) {
     pages += 1;
@@ -216,7 +231,12 @@ function main() {
     const json = html.match(
       /<link rel="alternate" type="application\/json" href="(\/api\/entries\/[^"]+)"/,
     )?.[1];
-    if (!json) continue;
+    if (!json) {
+      // Word lists carry other entries' headwords, and multi-word ones ("shut your trap") contain
+      // words that are also slurs; prose pages (docs, home, data, search) should name none.
+      if (!html.includes('class="listing"')) otherPages.push([page, html]);
+      continue;
+    }
     entries += 1;
     const size = gz(html) + stylesheets(html).reduce((n, href) => n + cssGzip(href), 0);
     largest = Math.max(largest, size);
@@ -226,13 +246,26 @@ function main() {
       if (!ENTRY_SCRIPTS_ALLOWED.includes(tag))
         fail(page, `script not allowed on entry pages: ${tag}`);
     const entry = JSON.parse(readFileSync(join(dist, json), "utf8"));
+    if (entry.safety.access_tier !== "gated_slur")
+      otherWords.add(entry.headword.lemma.toLowerCase());
     if (entry.safety.access_tier === "gated_slur") {
       gated += 1;
+      slurWords.add(entry.headword.lemma);
       for (const p of gatedProblems(html, entry)) fail(page, p);
       const title = titleOf(html) ?? "";
       if (!/\bslur\b/.test(title)) fail(page, "slur page title does not say slur");
     }
   }
+
+  // A slur spelled like an ordinary entry ("bender", "trap") is that entry's word on listing pages.
+  const slurOnly = new Set([...slurWords].filter((w) => !otherWords.has(w.toLowerCase())));
+  for (const [page, text] of [
+    ...otherPages,
+    ["/llms.txt", readFileSync(join(dist, "llms.txt"), "utf8")],
+    ["/llms-full.txt", readFileSync(join(dist, "llms-full.txt"), "utf8")],
+  ])
+    for (const word of ungatedSlurs(text, slurOnly))
+      fail(page, `prints the slur "${word}" with no gate`);
 
   for (const d of duplicates(titles)) failures.push(`duplicate title: ${d}`);
   for (const d of duplicates(canonicals)) failures.push(`duplicate canonical: ${d}`);

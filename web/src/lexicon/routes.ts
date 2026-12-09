@@ -29,8 +29,8 @@ export function languagePath(bcp47: string): string {
   return `/${bcp47.toLowerCase()}/`;
 }
 
-export function moodPath(mood: string, page = 1): string {
-  return page === 1 ? `/moods/${mood}/` : `/moods/${mood}/${page}/`;
+export function moodPath(mood: string): string {
+  return `/moods/${mood}/`;
 }
 
 export function browsePath(script: string, letter?: string): string {

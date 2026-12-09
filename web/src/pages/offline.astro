@@ -29,16 +29,19 @@ import { SITE_NAME } from "../site";
       requests.map(async (req) => {
         const res = await cache.match(req);
         const html = res ? await res.text() : "";
-        const title = /<title>([^<]*)<\/title>/.exec(html)?.[1] ?? new URL(req.url).pathname;
+        const raw = /<title>([^<]*)<\/title>/.exec(html)?.[1] ?? new URL(req.url).pathname;
+        const title = new DOMParser().parseFromString(raw, "text/html").body.textContent ?? "";
+        // A saved slur page is listed by what it is ("A racial slur (English)"), never by the word:
+        // this page has no gate.
+        const gated = /<body class="gated"/.test(html);
         return {
           href: new URL(req.url).pathname,
-          title: new DOMParser().parseFromString(title, "text/html").body.textContent ?? "",
+          entry: html.includes('type="application/json" href="/api/entries/'),
+          title: gated ? `A ${title.slice(title.indexOf(": ") + 2)}` : title,
         };
       }),
     );
-    const entries = items.filter(
-      (i) => /^\/[a-z0-9-]+\/[^/]+\/$/.test(i.href) && !i.href.startsWith("/moods/"),
-    );
+    const entries = items.filter((i) => i.entry);
     if (entries.length === 0) {
       const li = document.createElement("li");
       li.textContent = "Nothing saved yet. Entries you open while online are kept here.";
