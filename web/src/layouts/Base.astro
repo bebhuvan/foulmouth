@@ -3,7 +3,7 @@
 import "../styles/site.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import { SITE_NAME } from "../site";
+import { SITE_NAME, SITE_TAGLINE } from "../site";
 
 interface Props {
   title: string;
@@ -16,6 +16,8 @@ interface Props {
   hreflang?: { lang: string; href: string }[];
   /** On the home page the big search box replaces the header one. */
   home?: boolean;
+  /** An entry's own social card (made by scripts/og.mjs) and its text alternative. */
+  og?: { image: string; alt: string };
 }
 
 const {
@@ -27,9 +29,11 @@ const {
   bodyClass,
   hreflang = [],
   home = false,
+  og,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const image = new URL("/og/default.png", Astro.site);
+const image = new URL(og?.image ?? "/og/default.png", Astro.site);
+const imageAlt = og?.alt ?? `${SITE_NAME}: ${SITE_TAGLINE}`;
 const ld = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : undefined;
 ---
 
@@ -57,6 +61,9 @@ const ld = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : undefined;
     <meta property="og:url" content={canonical} />
     <meta property="og:type" content="website" />
     <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     {ld && <script type="application/ld+json" set:html={ld} />}
     <script is:inline src="/register-sw.js" defer></script>

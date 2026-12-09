@@ -1,0 +1,138 @@
+---
+// The source of each entry's social card (1200×630). scripts/og.mjs photographs these pages into
+// dist/og/{lang}/{slug}.png and then deletes them, so they are never published (DECISIONS #26).
+// A slur's card never shows the word: a link preview is seen before anyone chooses to open the gate.
+import "../../../styles/site.css";
+import Headword from "../../../components/Headword.astro";
+import MoodBand from "../../../components/MoodBand.astro";
+import { dictionary, type Word } from "../../../lexicon/dictionary";
+import { capitalise, slurKind, targets } from "../../../lexicon/labels";
+import { SITE_NAME } from "../../../site";
+
+export function getStaticPaths() {
+  return dictionary().words.map((word) => ({
+    params: { lang: word.lang, slug: word.slug },
+    props: { word },
+  }));
+}
+
+interface Props {
+  word: Word;
+}
+
+const { word } = Astro.props;
+const e = word.entry;
+const reclaimed = e.safety.access_tier === "contextual_reclaimed";
+const aimedAt = word.gated ? targets(e) : undefined;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <meta name="og-entry" content={word.jsonPath} />
+    <title>card</title>
+    <meta name="fm-faces" />
+    <style is:inline>
+      html,
+      body {
+        margin: 0;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        background: #fff;
+      }
+      .card {
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: column;
+        width: 1200px;
+        height: 630px;
+        padding: 44px 72px 70px;
+        border-bottom: 16px solid var(--ink);
+      }
+      .card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        font: 700 22px/1 var(--ui);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #555;
+      }
+      .brand {
+        font: 800 30px/1 var(--display);
+        font-stretch: 75%;
+        letter-spacing: 0;
+        color: var(--ink);
+      }
+      /* h1.w.over beats the site's .over, which lets long words break anywhere: on a card a word
+         shrinks to fit instead, and phrases wrap only between words */
+      h1.w.over {
+        display: block;
+        width: 100%;
+        margin: 64px 0 0;
+        font-size: 200px;
+        line-height: 0.9;
+        white-space: normal;
+        overflow-wrap: normal;
+        word-break: keep-all;
+      }
+      .plain {
+        margin: 40px 0 0;
+        font: 800 96px/0.95 var(--display);
+        font-stretch: 75%;
+        color: var(--ink);
+      }
+      .one {
+        margin: 30px 0 0;
+        max-width: 960px;
+        font: 400 34px/1.32 var(--text);
+        color: var(--ink);
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        overflow: hidden;
+      }
+      /* Indic and other tall scripts hang marks below the line, into the sentence underneath */
+      h1.tall + .one {
+        margin-top: 64px;
+      }
+      .plain + .one {
+        -webkit-line-clamp: 3;
+      }
+      .card .ring {
+        margin-top: auto;
+        width: 640px;
+        height: 30px;
+        font-size: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="card-top">
+        <span class="brand">{SITE_NAME.toUpperCase()}</span>
+        <span>
+          {word.names.variety}
+          {word.gated ? " · slur" : reclaimed ? " · reclaimed word" : ""}
+        </span>
+      </div>
+      {word.gated ? (
+        <>
+          <h1 class="plain">{capitalise(slurKind(e))}</h1>
+          <p class="one">
+            {aimedAt ? `Aimed at ${aimedAt}. ` : ""}Documented so it can be understood.
+          </p>
+        </>
+      ) : (
+        <>
+          <Headword word={word} tag="h1" class="w" />
+          <p class="one">{e.upfront.one_liner}</p>
+          <MoodBand band={word.band} />
+        </>
+      )}
+    </div>
+  </body>
+</html>

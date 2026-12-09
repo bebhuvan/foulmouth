@@ -6,6 +6,7 @@ import {
   localRefs,
   badSchemes,
   ungatedSlurs,
+  ogImageOf,
 } from "../scripts/check-site.mjs";
 import { entryDescription, entryTitles } from "../src/lexicon/describe";
 import type { Word } from "../src/lexicon/dictionary";
@@ -65,6 +66,13 @@ describe("page rules", () => {
     const words = new Set(["test"]);
     expect(ungatedSlurs("<td>examples (<em>test</em>, others)</td>", words)).toEqual(["test"]);
     expect(ungatedSlurs('<p data-term="test">contested testing</p>', words)).toEqual([]);
+  });
+
+  it("reads the path of a page's card from its og:image", () => {
+    expect(
+      ogImageOf('<meta property="og:image" content="https://foulmouth.org/og/en/fuck.png">'),
+    ).toBe("/og/en/fuck.png");
+    expect(ogImageOf("<title>t</title>")).toBeUndefined();
   });
 
   it("allows JSON-LD and external scripts but not inline code", () => {

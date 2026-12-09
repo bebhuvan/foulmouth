@@ -53,6 +53,12 @@ export function titleOf(html) {
   return html.match(/<title>([^<]*)<\/title>/)?.[1];
 }
 
+/** The path of a page's social card image, from its og:image address. */
+export function ogImageOf(html) {
+  const url = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+  return url ? new URL(url).pathname : undefined;
+}
+
 export function canonicalOf(html) {
   return html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
 }
@@ -250,6 +256,10 @@ function main() {
       if (!ENTRY_SCRIPTS_ALLOWED.includes(tag))
         fail(page, `script not allowed on entry pages: ${tag}`);
     const entry = JSON.parse(readFileSync(join(dist, json), "utf8"));
+    const card = ogImageOf(html);
+    if (!card?.startsWith("/og/") || card === "/og/default.png")
+      fail(page, `has no card of its own (og:image ${card ?? "missing"})`);
+    else if (!existsSync(join(dist, card))) fail(page, `card ${card} was not made`);
     if (entry.safety.access_tier !== "gated_slur")
       otherWords.add(entry.headword.lemma.toLowerCase());
     if (entry.safety.access_tier === "gated_slur") {

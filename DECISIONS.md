@@ -326,3 +326,24 @@ On the live site the CSP blocked Cloudflare's beacon: Cloudflare inserts it as
 `https://static.cloudflareinsights.com/beacon.min.js/v<version>`, and a CSP source without a trailing
 slash matches one exact file. `script-src` now lists `…/beacon.min.js` and `…/beacon.min.js/` (any
 path under it), still nothing else from that host. `check-site` accepts exactly those two (#19).
+
+## 26. Every entry has its own social card (replaces #14)
+
+The owner asked for a share card per word. `src/pages/og-card/` lays out each entry's card at
+1200×630 with the site's own fonts, plates and mood band; `scripts/og.mjs` photographs them in
+headless Chrome (the same no-package driver as `check-layout`, now in `scripts/chrome.mjs`) into
+`dist/og/{lang}/{slug}.png`, then deletes the source pages so they are never published. The
+headword is shrunk until its letters fit: one line, or two for phrases, and a word is never broken
+in the middle.
+
+A slur's card never shows the word, because a link preview is seen before anyone chooses to open
+the gate: it says what kind of slur it is, in which language, and who it targets, in the plain style
+of slur pages. `og.mjs` stops the build if a slur card contains the word, and `check-site` fails an
+entry page whose card is missing.
+
+Visitors download nothing extra: only apps that preview a shared link fetch the image. Drawing all
+cards takes minutes, so pictures are cached in `web/.og-cache/` by a hash of each card's HTML (which
+names the stylesheet by content hash and holds the page's font rules) and only changed cards are
+redrawn; CI keeps the cache between runs with `actions/cache`. Rejected: an image library such as
+Satori or resvg (a new dependency, and weak on Indic and Arabic shaping), and drawing cards on
+request in a Worker (server code and per-view cost).

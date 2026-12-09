@@ -4,7 +4,7 @@ import { defineConfig } from "eslint/config";
 import astro from "eslint-plugin-astro";
 
 export default defineConfig(
-  { ignores: ["dist/", ".astro/", ".cloudflare/", "node_modules/", "public/"] },
+  { ignores: ["dist/", ".astro/", ".cloudflare/", ".og-cache/", "node_modules/", "public/"] },
   ...tseslint.configs.strictTypeChecked,
   ...astro.configs.recommended,
   {

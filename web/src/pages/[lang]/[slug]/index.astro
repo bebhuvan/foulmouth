@@ -5,7 +5,8 @@ import GatedEntry from "../../../components/GatedEntry.astro";
 import Cite from "../../../components/Cite.astro";
 import { dictionary, type Word } from "../../../lexicon/dictionary";
 import { entryDescription, entryJsonLd, entryTitles } from "../../../lexicon/describe";
-import { LICENSE_URL } from "../../../site";
+import { capitalise, slurKind } from "../../../lexicon/labels";
+import { LICENSE_URL, SITE_NAME } from "../../../site";
 
 export function getStaticPaths() {
   const { words } = dictionary();
@@ -63,6 +64,13 @@ if (!title) throw new Error(`no title for ${word.entry.id}`);
   jsonLd={entryJsonLd(word, site)}
   bodyClass={word.gated ? "gated" : undefined}
   hreflang={hreflang}
+  og={{
+    image: `/og/${word.lang}/${word.slug}.png`,
+    // a slur's card shows the kind of slur, never the word, and so does its description
+    alt: word.gated
+      ? `${capitalise(slurKind(word.entry))} (${word.names.variety}), documented on ${SITE_NAME}`
+      : `${word.entry.headword.lemma} (${word.names.variety}): ${word.entry.upfront.one_liner}`,
+  }}
 >
   <main class="wrap" id="main" data-pagefind-body={word.gated ? undefined : ""}>
     {word.gated ? <GatedEntry word={word} /> : <OpenEntry word={word} />}

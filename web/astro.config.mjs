@@ -24,7 +24,10 @@ export default defineConfig({
   vite: { build: { assetsInlineLimit: 0 } },
   integrations: [
     sitemap({
-      filter: (page) => !/\/(offline|search)\/$/.test(page) && !page.endsWith("/404/"),
+      filter: (page) =>
+        !/\/(offline|search)\/$/.test(page) &&
+        !page.endsWith("/404/") &&
+        !page.includes("/og-card/"),
     }),
   ],
 });

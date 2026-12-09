@@ -6,3 +6,4 @@ release/
 src/fonts/manifest.json
 .corpus/
 .cloudflare/
+.og-cache/

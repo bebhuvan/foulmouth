@@ -20,7 +20,7 @@ You need [mise](https://mise.jdx.dev). It installs the pinned Node, pnpm, Python
 cd web
 mise install
 pnpm install --frozen-lockfile
-SITE_URL=http://localhost:4321 pnpm build   # every page into web/dist/ (about a minute)
+SITE_URL=http://localhost:4321 pnpm build   # every page and social card into web/dist/
 pnpm preview    # serves web/dist/ at http://localhost:4321
 ```
 
@@ -31,6 +31,11 @@ Lighthouse; `pnpm preview` ignores those headers.
 A build needs `SITE_URL`, the address the site will be served from, and a public one also needs
 `SOURCE_REPO` (below). Without it the build stops,
 because every canonical link, the sitemap and `llms.txt` are written with it.
+
+The build also draws each entry's social card in headless Chrome (Chrome or Chromium must be
+installed, or `CHROME_PATH` set). The first build draws all of them and takes several minutes;
+later builds redraw only cards whose entry changed, from the cache in `web/.og-cache/` (DECISIONS.md
+#26).
 
 `pnpm dev` runs a live-reloading server. Run a build once first, so the fonts exist.
 
