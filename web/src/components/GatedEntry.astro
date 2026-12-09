@@ -14,6 +14,7 @@ import {
   slurKind,
   targets,
   VITALITY,
+  capitalise,
 } from "../lexicon/labels";
 import { SLURS_POLICY_PATH } from "../site";
 
@@ -38,7 +39,7 @@ const era =
   id="gate"
   aria-labelledby="gate-title"
   data-pagefind-body
-  data-pagefind-meta={`title:${slurKind(e)[0]?.toUpperCase() ?? ""}${slurKind(e).slice(1)}${aimedAt ? `, aimed at ${aimedAt}` : ""}`}
+  data-pagefind-meta={`title:${capitalise(slurKind(e))}${aimedAt ? `, aimed at ${aimedAt}` : ""}`}
 >
   <span
     data-pagefind-index-attrs="data-term"

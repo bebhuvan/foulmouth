@@ -7,7 +7,7 @@ import Headword from "../components/Headword.astro";
 import MoodBand from "../components/MoodBand.astro";
 import { dictionary, type Word } from "../lexicon/dictionary";
 import { MOODS, MOOD_GLOSS } from "../lexicon/moods";
-import { shortGloss } from "../lexicon/labels";
+import { shortGloss, capitalise } from "../lexicon/labels";
 import { letterCount, scriptClass } from "../lexicon/scripts";
 import { SITE_NAME, SITE_TAGLINE, SLURS_POLICY_PATH } from "../site";
 import { datasetJsonLd } from "../lexicon/about";
@@ -180,11 +180,7 @@ function firstMood(w: Word): string {
       <ul class="legend">
         {MOODS.map((m) => (
           <li class={`m-${m}`}>
-            <b>
-              {m[0]?.toUpperCase()}
-              {m.slice(1)}
-            </b>{" "}
-            {MOOD_GLOSS[m]}
+            <b>{capitalise(m)}</b> {MOOD_GLOSS[m]}
           </li>
         ))}
       </ul>

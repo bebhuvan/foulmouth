@@ -1,7 +1,7 @@
 ---
 // Gated entries, listed by what they are and who they target. The word itself is behind the gate.
 import type { Word } from "../lexicon/dictionary";
-import { slurKind, targets } from "../lexicon/labels";
+import { slurKind, targets, capitalise } from "../lexicon/labels";
 import { SLURS_POLICY_PATH } from "../site";
 
 interface Props {
@@ -26,8 +26,7 @@ const { words } = Astro.props;
         return (
           <li>
             <a href={w.path} style="font: 600 16px var(--ui)">
-              {kind[0]?.toUpperCase()}
-              {kind.slice(1)}
+              {capitalise(kind)}
             </a>
             <small>{who ? `aimed at ${who}` : w.names.variety}</small>
           </li>

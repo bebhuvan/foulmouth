@@ -71,6 +71,13 @@ import { SITE_NAME } from "../site";
     pagefind ??= (await import(/* @vite-ignore */ PAGEFIND_URL)) as Pagefind;
     const found = await pagefind.search(q);
     const top = await Promise.all(found.results.slice(0, 30).map((r) => r.data()));
+    // Pagefind ranks by relevance, which can put "merdinha" above "merde"; the word itself goes first.
+    const wanted = q.trim().toLocaleLowerCase();
+    top.sort(
+      (x, y) =>
+        Number((y.meta.title ?? "").toLocaleLowerCase() === wanted) -
+        Number((x.meta.title ?? "").toLocaleLowerCase() === wanted),
+    );
     status.textContent =
       found.results.length === 0 ? "Nothing found." : `${found.results.length} found`;
     for (const r of top) {

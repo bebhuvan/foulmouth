@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { entryJsonPath, entryKey, entryPath } from "../src/lexicon/routes";
 import { chooseFaces, codepointsOf, parseRange, visibleText, type Face } from "../src/fonts/faces";
 import { nameLanguage } from "../src/lexicon/languages";
-import { slurKind, listOf } from "../src/lexicon/labels";
+import { capitalise, slurKind, listOf } from "../src/lexicon/labels";
 import { makeEntry } from "./fixtures";
 
 describe("routes", () => {
@@ -102,5 +102,12 @@ describe("short glosses", () => {
     expect(shortGloss("tabernacle (the locked receptacle on an altar)")).toBe("tabernacle");
     expect(shortGloss("to copulate; by extension an all-purpose verb")).toBe("to copulate");
     expect(shortGloss("(only an aside)")).toBe("(only an aside)");
+  });
+});
+
+describe("capitalise", () => {
+  it("returns one joined string, so templates cannot put a space after the first letter", () => {
+    expect(capitalise("heat")).toBe("Heat");
+    expect(capitalise("")).toBe("");
   });
 });

@@ -98,3 +98,8 @@ export function waysHeading(count: number): string {
   const n = NUMBER_WORDS[count] ?? String(count);
   return count === 1 ? "One way to use it" : `${n} ways to use it`;
 }
+
+/** First letter upper-cased, as one string (two template expressions would gain a space between). */
+export function capitalise(text: string): string {
+  return `${text[0]?.toUpperCase() ?? ""}${text.slice(1)}`;
+}

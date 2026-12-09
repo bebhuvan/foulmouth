@@ -1,4 +1,5 @@
 ---
+import { capitalise } from "../../lexicon/labels";
 import Base from "../../layouts/Base.astro";
 import { dictionary } from "../../lexicon/dictionary";
 import { MOODS, MOOD_GLOSS } from "../../lexicon/moods";
@@ -29,8 +30,7 @@ const count = (m: string) => words.filter((w) => strongestMood(w) === m).length;
           <div class="sw" />
           <p class="n">
             <a href={moodPath(m)} style="text-decoration:none">
-              {m[0]?.toUpperCase()}
-              {m.slice(1)}
+              {capitalise(m)}
             </a>
           </p>
           <p>{MOOD_GLOSS[m]}</p>

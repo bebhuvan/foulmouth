@@ -1,4 +1,5 @@
 ---
+import { capitalise } from "../../../lexicon/labels";
 import type { GetStaticPaths, Page } from "astro";
 import Base from "../../../layouts/Base.astro";
 import WordList from "../../../components/WordList.astro";
@@ -23,7 +24,7 @@ interface Props {
 }
 
 const { page, mood } = Astro.props;
-const Name = `${mood[0]?.toUpperCase() ?? ""}${mood.slice(1)}`;
+const Name = capitalise(mood);
 const suffix = page.currentPage > 1 ? `, page ${page.currentPage}` : "";
 ---
 
