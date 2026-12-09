@@ -1,0 +1,22 @@
+---
+// A word's moods as one thick labelled band, each part sized by how many senses carry it.
+import type { MoodShare } from "../lexicon/moods";
+
+interface Props {
+  band: MoodShare[];
+}
+
+const { band } = Astro.props;
+const total = band.reduce((n, m) => n + m.senses, 0);
+const label = band.map((m) => `${m.mood} in ${m.senses} of ${total} senses`).join(", ");
+---
+
+{band.length > 0 && (
+  <div class="ring" role="img" aria-label={`Moods: ${label}`}>
+    {band.map((m) => (
+      <i class={`m-${m.mood}`} style={`flex:${m.senses}`}>
+        {m.mood}
+      </i>
+    ))}
+  </div>
+)}

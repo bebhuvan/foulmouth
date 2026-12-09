@@ -1,0 +1,79 @@
+---
+// Every page's frame: head, header, footer. The font faces are added per page by src/middleware.ts.
+import "../styles/site.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { SITE_NAME } from "../site";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Leave robots alone unless a page must stay out of search. */
+  noindex?: boolean;
+  jsonAlternate?: string;
+  jsonLd?: object;
+  ogImage?: string;
+  bodyClass?: string | undefined;
+  hreflang?: { lang: string; href: string }[];
+  /** On the home page the big search box replaces the header one. */
+  home?: boolean;
+}
+
+const {
+  title,
+  description,
+  noindex = false,
+  jsonAlternate,
+  jsonLd,
+  ogImage,
+  bodyClass,
+  hreflang = [],
+  home = false,
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = new URL(ogImage ?? "/og/default.png", Astro.site);
+const ld = jsonLd ? JSON.stringify(jsonLd).replace(/</g, "\\u003c") : undefined;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {hreflang.map((h) => (
+      <link rel="alternate" hreflang={h.lang} href={new URL(h.href, Astro.site)} />
+    ))}
+    {jsonAlternate && <link rel="alternate" type="application/json" href={jsonAlternate} />}
+    <meta name="fm-faces" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/icon-180.png" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {ld && <script type="application/ld+json" set:html={ld} />}
+  </head>
+  <body class:list={[bodyClass, home && "home"]}>
+    <a class="skip" href="#main">
+      Skip to the content
+    </a>
+    <Header />
+    <slot />
+    {Astro.slots.has("foot") ? (
+      <Footer>
+        <slot name="foot" />
+      </Footer>
+    ) : (
+      <Footer />
+    )}
+  </body>
+</html>

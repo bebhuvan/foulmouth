@@ -1,0 +1,19 @@
+---
+import { LICENSE_URL, SLURS_POLICY_PATH } from "../site";
+---
+
+<footer class="foot">
+  <div class="wrap">
+    <span>
+      <slot>
+        All entries <a href={LICENSE_URL}>public domain (CC0)</a>. Written without copying any other
+        dictionary.
+      </slot>
+    </span>
+    <nav aria-label="About">
+      <a href="/method/">Method</a>
+      <a href="/data/">Download the data</a>
+      <a href={SLURS_POLICY_PATH}>Slurs policy</a>
+    </nav>
+  </div>
+</footer>

@@ -1,0 +1,29 @@
+---
+// The one loud thing on a page: a black word with two slipped plates in its two strongest moods.
+// Gated slurs never get plates.
+import type { Word } from "../lexicon/dictionary";
+import { lengthClass, scriptClass } from "../lexicon/scripts";
+
+interface Props {
+  word: Word;
+  tag?: "h1" | "h2" | "span";
+  class?: string;
+  /** Size steps for long words only make sense at entry-page size. */
+  sized?: boolean;
+}
+
+const { word, tag: Tag = "h1", class: extra, sized = false } = Astro.props;
+const { lemma, bcp47, script } = word.entry.headword;
+const p = word.plates;
+const classes = [
+  word.gated ? "plain-head" : "over",
+  !word.gated && p ? `pa-${p.a} pb-${p.b}` : "",
+  scriptClass(script),
+  sized ? lengthClass(lemma) : "",
+  extra,
+];
+---
+
+<Tag class:list={classes} data-w={word.gated ? undefined : lemma} lang={bcp47} dir={word.dir}>
+  {lemma}
+</Tag>

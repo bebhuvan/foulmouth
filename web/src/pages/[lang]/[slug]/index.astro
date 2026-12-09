@@ -1,0 +1,63 @@
+---
+import Base from "../../../layouts/Base.astro";
+import OpenEntry from "../../../components/OpenEntry.astro";
+import GatedEntry from "../../../components/GatedEntry.astro";
+import Cite from "../../../components/Cite.astro";
+import { dictionary, type Word } from "../../../lexicon/dictionary";
+import { entryDescription, entryJsonLd, entryTitle } from "../../../lexicon/describe";
+import { LICENSE_URL } from "../../../site";
+
+export function getStaticPaths() {
+  const { words } = dictionary();
+  // Same headword in several varieties of one language (en-GB, en-AU…) links them with hreflang.
+  const siblings = new Map<string, Word[]>();
+  for (const w of words) {
+    const key = `${w.entry.headword.bcp47.split("-")[0]}|${w.entry.headword.lemma.toLowerCase()}`;
+    siblings.set(key, [...(siblings.get(key) ?? []), w]);
+  }
+  return words.map((word) => {
+    const key = `${word.entry.headword.bcp47.split("-")[0]}|${word.entry.headword.lemma.toLowerCase()}`;
+    const group = siblings.get(key) ?? [];
+    return {
+      params: { lang: word.lang, slug: word.slug },
+      props: {
+        word,
+        hreflang:
+          group.length > 1
+            ? group.map((w) => ({ lang: w.entry.headword.bcp47, href: w.path }))
+            : [],
+      },
+    };
+  });
+}
+
+interface Props {
+  word: Word;
+  hreflang: { lang: string; href: string }[];
+}
+
+const { word, hreflang } = Astro.props;
+const site = Astro.site ?? new URL("http://localhost:4321");
+---
+
+<Base
+  title={entryTitle(word)}
+  description={entryDescription(word)}
+  jsonAlternate={word.jsonPath}
+  jsonLd={entryJsonLd(word, site)}
+  ogImage={`/og${word.path.replace(/\/$/, "")}.png`}
+  bodyClass={word.gated ? "gated" : undefined}
+  hreflang={hreflang}
+>
+  <main class="wrap" id="main">
+    {word.gated ? <GatedEntry word={word} /> : <OpenEntry word={word} />}
+    {!word.gated && <Cite word={word} />}
+  </main>
+  <span slot="foot">
+    {word.gated ? "Slur entry" : `Entry ${word.entry.id}`} ·{" "}
+    <a href={LICENSE_URL}>public domain (CC0)</a> · <a href="#cite">cite</a> ·
+    <a href={word.jsonPath} type="application/json">
+      JSON
+    </a>
+  </span>
+</Base>

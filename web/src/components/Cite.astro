@@ -1,0 +1,16 @@
+---
+import type { Word } from "../lexicon/dictionary";
+import { SITE_NAME } from "../site";
+
+interface Props {
+  word: Word;
+}
+
+const { word } = Astro.props;
+const url = new URL(word.path, Astro.site ?? "http://localhost:4321").href;
+---
+
+<p class="cite" id="cite" style="margin-top:56px">
+  Cite: {word.entry.headword.lemma}. In <i>{SITE_NAME}</i>, entry {word.entry.id}, updated{" "}
+  {word.entry.provenance.updated_at.slice(0, 10)}. {url}. Public domain (CC0).
+</p>

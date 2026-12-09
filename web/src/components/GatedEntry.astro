@@ -1,0 +1,188 @@
+---
+// A gated slur. The page goes quiet: no plates, no mood colour, no examples, no field guide.
+// A grey gate says who the word targets before the word is shown. The gate needs no JavaScript:
+// "Show the entry" links to #entry, and CSS shows the entry only when it is the link target.
+import Headword from "./Headword.astro";
+import Cite from "./Cite.astro";
+import type { Word } from "../lexicon/dictionary";
+import { dictionary } from "../lexicon/dictionary";
+import {
+  axisNouns,
+  paragraphs,
+  RECLAIMED,
+  shortGloss,
+  slurKind,
+  targets,
+  VITALITY,
+} from "../lexicon/labels";
+import { SLURS_POLICY_PATH } from "../site";
+
+interface Props {
+  word: Word;
+}
+
+const { word } = Astro.props;
+const e = word.entry;
+const dict = dictionary();
+const harm = e.harm_and_marginalization;
+const stages = e.status_trajectory?.stages ?? [];
+const aimedAt = targets(e);
+const era =
+  stages.length > 0
+    ? `${stages[0]?.era ?? ""}${stages.length > 1 ? ` to ${stages.at(-1)?.era ?? ""}` : ""}`
+    : undefined;
+---
+
+<section class="gate" id="gate" aria-labelledby="gate-title">
+  <div>
+    <div class="label">{word.names.variety} · slur</div>
+    <h1 id="gate-title">This entry records {slurKind(e)}.</h1>
+    <p>
+      It is here so the word can be understood: what it does, who it is used against, and where it
+      came from. The word is printed in full inside. There are no jokes and no examples of it being
+      used.
+    </p>
+    <a class="btn" href="#entry">
+      Show the entry
+    </a>
+    <a class="btn ghost" href={SLURS_POLICY_PATH}>
+      Why we include slurs
+    </a>
+  </div>
+  <dl>
+    {aimedAt && (
+      <div>
+        <dt>Aimed at</dt>
+        <dd>{aimedAt}</dd>
+      </div>
+    )}
+    {axisNouns(e) && (
+      <div>
+        <dt>Basis</dt>
+        <dd>{axisNouns(e)}</dd>
+      </div>
+    )}
+    <div>
+      <dt>Reclaimed?</dt>
+      <dd>
+        {RECLAIMED[e.safety.reclamation_status ?? "not_applicable"] ?? e.safety.reclamation_status}
+      </dd>
+    </div>
+    {era && (
+      <div>
+        <dt>In use</dt>
+        <dd>{era}</dd>
+      </div>
+    )}
+  </dl>
+</section>
+
+<article id="entry" class="gated-entry" aria-label={`Entry: ${e.headword.lemma}`}>
+  <section class="ehead" style="align-items:start">
+    <div>
+      <div class="label" style="margin-bottom:14px">
+        {word.names.variety} · slur{aimedAt && ` · aimed at ${aimedAt}`}
+      </div>
+      <Headword word={word} tag="h2" />
+    </div>
+    <div>
+      <div class="gram">
+        {e.grammar_and_pronunciation.parts_of_speech.join(", ")} · literally “
+        {shortGloss(e.headword.literal_gloss)}”
+      </div>
+      <p class="one" style="font-size:24px">
+        {e.upfront.one_liner}
+      </p>
+    </div>
+  </section>
+
+  <div class="ebody">
+    <div class="read">
+      {harm && (
+        <>
+          <h2>How it harms</h2>
+          <div class="harm">
+            <div>
+              <b>What it does</b>
+              <p>{harm.mechanism_of_harm}</p>
+            </div>
+            <div>
+              <b>Where it was used</b>
+              <p>{harm.historical_and_institutional_use}</p>
+            </div>
+            <div>
+              <b>Where it is now</b>
+              <p>{harm.contemporary_manifestations}</p>
+            </div>
+          </div>
+        </>
+      )}
+
+      <h2>What it means</h2>
+      {e.senses.map((s, i) => (
+        <p>
+          <b>{i + 1}.</b> {s.definition}
+        </p>
+      ))}
+
+      <h2>Where it came from</h2>
+      {paragraphs(e.etymology_and_history.story).map((p) => (
+        <p>{p}</p>
+      ))}
+
+      {stages.length > 0 && (
+        <>
+          <h2>How it changed</h2>
+          <ol class="timeline">
+            {stages.map((st) => (
+              <li>
+                <span class="when">{st.era}</span>
+                <p>
+                  <b>{st.status}.</b> {st.note}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </>
+      )}
+
+      {(e.regional_notes ?? []).length > 0 && (
+        <>
+          <h2>Around the map</h2>
+          {(e.regional_notes ?? []).map((r) => (
+            <p>
+              <b>{dict.nameOf(r.bcp47).variety}.</b> {r.note}
+            </p>
+          ))}
+        </>
+      )}
+
+      <h2>Language field guide</h2>
+      <p class="nofield">Not given for slurs. There is no right way to use this word at someone.</p>
+    </div>
+    <aside class="side">
+      <div class="card">
+        <h2 class="h3">Record</h2>
+        <dl class="factlist">
+          <div>
+            <dt>Access</dt>
+            <dd>gated</dd>
+          </div>
+          <div>
+            <dt>Literally</dt>
+            <dd>{shortGloss(e.headword.literal_gloss)}</dd>
+          </div>
+          <div>
+            <dt>Status</dt>
+            <dd>{VITALITY[e.classification.vitality] ?? e.classification.vitality}</dd>
+          </div>
+          <div>
+            <dt>Language</dt>
+            <dd>{word.names.variety}</dd>
+          </div>
+        </dl>
+      </div>
+    </aside>
+  </div>
+  <Cite word={word} />
+</article>

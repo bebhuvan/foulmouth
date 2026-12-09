@@ -1,0 +1,5 @@
+# Supply-chain rules (owner's standard): only install releases at least 7 days old,
+# and run no package install scripts unless named here.
+minimumReleaseAge: 10080
+onlyBuiltDependencies: []
+strictDepBuilds: true

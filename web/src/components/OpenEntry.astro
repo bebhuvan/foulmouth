@@ -1,0 +1,335 @@
+---
+// An open or reclaimed entry, laid out as the approved mock's entry page.
+// Entry text is always inserted as text (Astro escapes it); nothing from the data is raw HTML.
+import Headword from "./Headword.astro";
+import MoodBand from "./MoodBand.astro";
+import type { Word } from "../lexicon/dictionary";
+import { dictionary } from "../lexicon/dictionary";
+import { whoCanHear } from "../lexicon/hearing";
+import { senseMood } from "../lexicon/moods";
+import { paragraphs, shortGloss, targets, VITALITY, waysHeading } from "../lexicon/labels";
+import { SLURS_POLICY_PATH } from "../site";
+
+interface Props {
+  word: Word;
+}
+
+const { word } = Astro.props;
+const e = word.entry;
+const dict = dictionary();
+const contextual = e.safety.access_tier === "contextual_reclaimed";
+const hearing = whoCanHear(e);
+const pron = e.grammar_and_pronunciation.pronunciations ?? [];
+const ladder = [...(e.escalation_ladder ?? [])].sort((a, b) => a.rung - b.rung);
+const stages = e.status_trajectory?.stages ?? [];
+const expressions = e.expressions_and_innovations ?? [];
+const cousins = (e.cross_linguistic_cousins ?? []).map((c) => {
+  const target = c.target_entry_id ? dict.byId.get(c.target_entry_id) : undefined;
+  return {
+    term: c.term,
+    bcp47: c.bcp47,
+    dir: target?.dir ?? (/[\u0590-\u08ff]/.test(c.term) ? "rtl" : "ltr"),
+    href: target?.path,
+    romanization: c.romanization,
+    language: dict.nameOf(c.bcp47).variety,
+    gloss: c.literal_gloss,
+    note: c.contrast_note,
+  };
+});
+const swerve = e.field_guide?.emergency_swerve;
+const foreign = !e.headword.bcp47.startsWith("en");
+const lang = e.headword.bcp47;
+const dir = word.dir;
+const tierLabel = contextual ? "reclaimed entry" : "open entry";
+---
+
+<section class="ehead">
+  <div>
+    <div class="label" style="margin-bottom:14px">
+      {word.names.variety} · {tierLabel}
+    </div>
+    <Headword word={word} sized />
+  </div>
+  <div>
+    <div class="gram">
+      {pron.slice(0, 2).map((p, i) => (
+        <>
+          {i > 0 && ` · ${p.region.replace(/\s*\([^)]*\)/g, "")} `}
+          <b>{p.ipa}</b> {p.say_it}
+        </>
+      ))}
+      {pron.length > 0 && <br />}
+      {e.headword.romanization && `${e.headword.romanization} · `}
+      {e.grammar_and_pronunciation.parts_of_speech.join(", ")}
+    </div>
+    <p class="one">{e.upfront.one_liner}</p>
+    <MoodBand band={word.band} />
+  </div>
+</section>
+
+<div class="ebody">
+  <article class="read">
+    {contextual && (
+      <div class="banner">
+        <b>Who says it matters</b>
+        Used inside the group it names, this word can carry pride or solidarity. From outsiders
+        aimed at {targets(e) || "that group"}, it is still a slur.{" "}
+        <a href={SLURS_POLICY_PATH}>Why we include it</a>
+      </div>
+    )}
+    <h2>In the room</h2>
+    {paragraphs(e.upfront.plain_english).map((p) => (
+      <p>{p}</p>
+    ))}
+
+    <h2>{waysHeading(e.senses.length)}</h2>
+    <ol class="senses">
+      {e.senses.map((s, i) => {
+        const mood = senseMood(s);
+        const ex = s.examples?.[0];
+        return (
+          <li class:list={["sense", mood && `m-${mood}`]}>
+            <div class="hd">
+              <span class="num">{i + 1}</span>
+              {mood && <span class="mood-n">{mood}</span>}
+              <span class="pos">{s.pos}</span>
+            </div>
+            <p class="def">{s.definition}</p>
+            {ex && (
+              <>
+                <blockquote lang={lang} dir={dir}>
+                  “{ex.text}”
+                </blockquote>
+                {(ex.romanization || ex.english_gloss) && (
+                  <div class="note">
+                    {ex.romanization && <i>{ex.romanization}</i>}
+                    {ex.romanization && ex.english_gloss && " · "}
+                    {ex.english_gloss && <>“{ex.english_gloss}”</>}
+                  </div>
+                )}
+                {ex.tone_note && <div class="note">{ex.tone_note}</div>}
+              </>
+            )}
+          </li>
+        );
+      })}
+    </ol>
+
+    {ladder.length >= 2 && (
+      <>
+        <h2>Turn it up</h2>
+        <div class="ladder" style={`grid-template-columns:repeat(${ladder.length},minmax(0,1fr))`}>
+          {ladder.map((r, i) => (
+            <div
+              class="rung"
+              style={`--p:${Math.round(8 + (80 * i) / Math.max(1, ladder.length - 1))}%;height:${84 + i * 23}px`}
+            >
+              <span class="x" lang={lang} dir={dir}>
+                {r.expression}
+              </span>
+              <span class="n">{r.rung}</span>
+            </div>
+          ))}
+        </div>
+        <div
+          class="ladder-vibes"
+          style={`grid-template-columns:repeat(${ladder.length},minmax(0,1fr))`}
+        >
+          {ladder.map((r) => (
+            <span>{r.vibe}</span>
+          ))}
+        </div>
+        <ol class="vh">
+          {ladder.map((r) => (
+            <li>
+              Rung {r.rung}: {r.expression}
+              {r.romanization && ` (${r.romanization})`}. {r.vibe}
+            </li>
+          ))}
+        </ol>
+      </>
+    )}
+
+    {e.social_life_and_register && (
+      <>
+        <h2>Who says it, and where</h2>
+        {paragraphs(e.social_life_and_register).map((p) => (
+          <p>{p}</p>
+        ))}
+      </>
+    )}
+
+    {e.field_guide && (
+      <>
+        <h2>Field guide</h2>
+        <h3 class="h3">How to pull it off</h3>
+        {paragraphs(e.field_guide.how_to_pull_it_off).map((p) => (
+          <p>{p}</p>
+        ))}
+        <h3 class="h3">How to get punched</h3>
+        {paragraphs(e.field_guide.how_to_get_punched).map((p) => (
+          <p>{p}</p>
+        ))}
+      </>
+    )}
+
+    {stages.length > 0 && (
+      <>
+        <h2>How it changed</h2>
+        {e.status_trajectory?.summary && <p>{e.status_trajectory.summary}</p>}
+        <ol class="timeline">
+          {stages.map((st) => (
+            <li>
+              <span class="when">{st.era}</span>
+              <p>
+                <b>{st.status}.</b> {st.note}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </>
+    )}
+
+    <h2>Where it came from</h2>
+    {paragraphs(e.etymology_and_history.story).map((p) => (
+      <p>{p}</p>
+    ))}
+    <p>
+      <b>First seen:</b> {e.etymology_and_history.earliest_attestation}
+    </p>
+
+    {expressions.length > 0 && (
+      <>
+        <h2>Built from it</h2>
+        <div class="cousins">
+          {expressions.map((x) => (
+            <>
+              <b lang={lang} dir={dir}>
+                {x.expression}
+              </b>
+              <span>
+                {(x.romanization || x.literal_gloss) && (
+                  <small>
+                    {[x.romanization, x.literal_gloss && `“${x.literal_gloss}”`]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </small>
+                )}
+                {x.meaning_and_craft}
+              </span>
+            </>
+          ))}
+        </div>
+      </>
+    )}
+
+    {(e.regional_notes ?? []).length > 0 && (
+      <>
+        <h2>Around the map</h2>
+        <dl class="cousins">
+          {(e.regional_notes ?? []).map((r) => (
+            <>
+              <dt>
+                <small>{dict.nameOf(r.bcp47).variety}</small>
+              </dt>
+              <dd style="margin:0">{r.note}</dd>
+            </>
+          ))}
+        </dl>
+      </>
+    )}
+
+    {cousins.length > 0 && (
+      <>
+        <h2>Cousins</h2>
+        <div class="cousins">
+          {cousins.map((c) => (
+            <>
+              <b lang={c.bcp47} dir={c.dir}>
+                {c.href ? <a href={c.href}>{c.term}</a> : c.term}
+              </b>
+              <span>
+                <small>
+                  {[c.romanization, c.language, c.gloss && `“${c.gloss}”`]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </small>
+                {c.note}
+              </span>
+            </>
+          ))}
+        </div>
+      </>
+    )}
+  </article>
+
+  <aside class="side">
+    <div class="card">
+      <h2 class="h3">Swear facts</h2>
+      <dl class="factlist">
+        <div>
+          <dt>Taboo</dt>
+          <dd>
+            <span class="taboo" aria-hidden="true">
+              {[1, 2, 3, 4, 5].map((n) => (
+                <i class:list={[n <= e.classification.taboo_score && "on"]} />
+              ))}
+            </span>
+            {e.classification.taboo_score} of 5
+          </dd>
+        </div>
+        <div>
+          <dt>Literally</dt>
+          <dd>{shortGloss(e.headword.literal_gloss)}</dd>
+        </div>
+        <div>
+          <dt>Status</dt>
+          <dd>{VITALITY[e.classification.vitality] ?? e.classification.vitality}</dd>
+        </div>
+        <div>
+          <dt>Language</dt>
+          <dd>{word.names.variety}</dd>
+        </div>
+        {foreign && e.headword.romanization && (
+          <div>
+            <dt>Say it</dt>
+            <dd>{e.headword.romanization}</dd>
+          </div>
+        )}
+      </dl>
+    </div>
+    {(hearing || swerve) && (
+      <div class="card sticky">
+        {hearing && (
+          <>
+            <h2 class="h3">Who can hear it?</h2>
+            <dl class="hear">
+              {hearing.map((h) => (
+                <div>
+                  <dt>{h.audience}</dt>
+                  <dd>
+                    <span class="sig" role="img" aria-label={`${h.bars} of 4`}>
+                      {[1, 2, 3, 4].map((n) => (
+                        <i class:list={[n <= h.bars && "on"]} />
+                      ))}
+                    </span>
+                    <b>{h.verdict}</b>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <p class="hear-note">A rough guide, read from the taboo score.</p>
+          </>
+        )}
+        {swerve && (
+          <>
+            <h2 class="h3" style="margin-top:20px">
+              Emergency swerve
+            </h2>
+            <p class="swerve">{swerve}</p>
+          </>
+        )}
+      </div>
+    )}
+  </aside>
+</div>

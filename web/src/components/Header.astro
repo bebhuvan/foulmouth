@@ -1,0 +1,20 @@
+---
+import { SITE_NAME, SLURS_POLICY_PATH } from "../site";
+---
+
+<header class="top">
+  <div class="wrap">
+    <a class="mark" href="/">
+      {SITE_NAME}
+    </a>
+    <form class="find" role="search" action="/search/" method="get">
+      <input name="q" aria-label="Look up a word" placeholder="Look up a word, in any script" />
+    </form>
+    <nav class="nav" aria-label="Main">
+      <a href="/browse/">Browse</a>
+      <a href="/languages/">Languages</a>
+      <a href="/moods/">Moods</a>
+      <a href={SLURS_POLICY_PATH}>Why slurs</a>
+    </nav>
+  </div>
+</header>
