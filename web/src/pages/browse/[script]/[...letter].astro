@@ -7,14 +7,26 @@ import { LETTERS, letterOf, letterSlug, readable, scriptName } from "../../../le
 import { browsePath } from "../../../lexicon/routes";
 import { SITE_NAME } from "../../../site";
 
-export function getStaticPaths() {
+interface Props {
+  script: string;
+  words: Word[];
+  letter: string | undefined;
+  present: string[];
+}
+
+interface Path {
+  params: { script: string; letter: string | undefined };
+  props: Props;
+}
+
+export function getStaticPaths(): Path[] {
   const byScript = new Map<string, Word[]>();
   for (const w of readable(dictionary().words)) {
     const list = byScript.get(w.entry.headword.script) ?? [];
     list.push(w);
     byScript.set(w.entry.headword.script, list);
   }
-  return [...byScript.entries()].flatMap(([script, words]) => {
+  return [...byScript.entries()].flatMap(([script, words]): Path[] => {
     const slug = script.toLowerCase();
     if (script !== "Latn")
       return [
@@ -36,13 +48,6 @@ export function getStaticPaths() {
       },
     }));
   });
-}
-
-interface Props {
-  script: string;
-  words: Word[];
-  letter: string | undefined;
-  present: string[];
 }
 
 const { script, words, letter, present } = Astro.props;

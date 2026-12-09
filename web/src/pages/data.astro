@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import Base from "../layouts/Base.astro";
 import { LICENSE_URL, SITE_NAME } from "../site";
+import { datasetJsonLd } from "../lexicon/about";
 
 interface Downloads {
   counts: Record<string, number>;
@@ -28,6 +29,7 @@ const WHAT: Record<string, string> = {
 <Base
   title={`Download the data · ${SITE_NAME}`}
   description="The whole dictionary as JSON Lines and CSV, public domain (CC0). Split by tier so slurs can be left out."
+  jsonLd={datasetJsonLd(Astro.site ?? new URL("http://localhost:4321"))}
 >
   <main class="wrap" id="main">
     <article class="prose page-head">

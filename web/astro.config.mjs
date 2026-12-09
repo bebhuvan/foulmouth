@@ -18,7 +18,7 @@ export default defineConfig({
   vite: { build: { assetsInlineLimit: 0 } },
   integrations: [
     sitemap({
-      filter: (page) => !page.includes("/offline/"),
+      filter: (page) => !/\/(offline|search)\/$/.test(page) && !page.endsWith("/404/"),
     }),
   ],
 });

@@ -1,0 +1,57 @@
+---
+// Shown by the service worker when there is no connection. Lists the pages already saved.
+import Base from "../layouts/Base.astro";
+import { SITE_NAME } from "../site";
+---
+
+<Base
+  title={`Offline · ${SITE_NAME}`}
+  description="You are offline. Entries you have read are still here."
+  noindex
+>
+  <main class="wrap" id="main">
+    <header class="page-head prose">
+      <div class="label">Offline</div>
+      <h1>No signal</h1>
+      <p>You are offline. These entries were saved when you read them:</p>
+    </header>
+    <ul class="listing" id="saved"></ul>
+  </main>
+</Base>
+
+<script>
+  async function list() {
+    const out = document.getElementById("saved");
+    if (!out || !("caches" in window)) return;
+    const cache = await caches.open("pages-v1");
+    const requests = await cache.keys();
+    const items = await Promise.all(
+      requests.map(async (req) => {
+        const res = await cache.match(req);
+        const html = res ? await res.text() : "";
+        const title = /<title>([^<]*)<\/title>/.exec(html)?.[1] ?? new URL(req.url).pathname;
+        return {
+          href: new URL(req.url).pathname,
+          title: new DOMParser().parseFromString(title, "text/html").body.textContent ?? "",
+        };
+      }),
+    );
+    const entries = items.filter(
+      (i) => /^\/[a-z0-9-]+\/[^/]+\/$/.test(i.href) && !i.href.startsWith("/moods/"),
+    );
+    if (entries.length === 0) {
+      const li = document.createElement("li");
+      li.textContent = "Nothing saved yet. Entries you open while online are kept here.";
+      out.append(li);
+    }
+    for (const i of entries) {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = i.href;
+      a.textContent = i.title.replace(/ · Foul Mouth$/, "");
+      li.append(a);
+      out.append(li);
+    }
+  }
+  void list();
+</script>

@@ -1,0 +1,48 @@
+# Cloudflare headers for every response. See DECISIONS.md (security headers, caching).
+# Scripts: only our own files. Styles: our file plus the per-page font rules, which are inline.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Search runs Pagefind's WebAssembly, which needs one extra permission, on the search page and in
+# Pagefind's own files (its worker takes the policy of the file it is loaded from).
+/search/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+# File names carry a content hash, so they can be cached forever.
+/_astro/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+/fonts/*
+  ! Cache-Control
+  Cache-Control: public, max-age=31536000, immutable
+
+# The worker must always be fresh, or a deploy could keep serving old CSS.
+/sw.js
+  ! Cache-Control
+  Cache-Control: no-cache
+
+/pagefind/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
+
+# The data is CC0: any site or agent may fetch it.
+/api/*
+  ! Cache-Control
+  Cache-Control: public, max-age=3600
+  Access-Control-Allow-Origin: *
+/corpus/*
+  ! Cache-Control
+  Cache-Control: public, max-age=86400
+  Access-Control-Allow-Origin: *
+/llms*
+  Access-Control-Allow-Origin: *

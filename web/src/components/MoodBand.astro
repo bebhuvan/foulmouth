@@ -12,7 +12,7 @@ const label = band.map((m) => `${m.mood} in ${m.senses} of ${total} senses`).joi
 ---
 
 {band.length > 0 && (
-  <div class="ring" role="img" aria-label={`Moods: ${label}`}>
+  <div class="ring" role="img" data-pagefind-ignore aria-label={`Moods: ${label}`}>
     {band.map((m) => (
       <i class={`m-${m.mood}`} style={`flex:${m.senses}`}>
         {m.mood}

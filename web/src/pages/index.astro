@@ -10,6 +10,7 @@ import { MOODS, MOOD_GLOSS } from "../lexicon/moods";
 import { shortGloss } from "../lexicon/labels";
 import { letterCount, scriptClass } from "../lexicon/scripts";
 import { SITE_NAME, SITE_TAGLINE, SLURS_POLICY_PATH } from "../site";
+import { datasetJsonLd } from "../lexicon/about";
 
 const dict = dictionary();
 
@@ -92,6 +93,7 @@ function firstMood(w: Word): string {
 <Base
   title={`${SITE_NAME}: ${SITE_TAGLINE}`}
   description={`Swearing, slang and slurs from ${languages} languages, each written up like a real dictionary entry: what it means, how it feels in the room, and where it came from. Free to read and to reuse.`}
+  jsonLd={datasetJsonLd(Astro.site ?? new URL("http://localhost:4321"))}
   home
 >
   <main class="wrap" id="main">

@@ -1,0 +1,108 @@
+<!doctype html>
+<!-- Source for the icons and the default social card. Rendered to PNG by brand/render.sh. -->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: A;
+        src: url(../public/fonts/anybody-latin-standard-normal.041c675622.woff2);
+        font-weight: 100 900;
+        font-stretch: 50% 150%;
+      }
+      @font-face {
+        font-family: N;
+        src: url(../public/fonts/newsreader-latin-wght-normal.62981321d9.woff2);
+        font-weight: 200 800;
+      }
+      html,
+      body {
+        margin: 0;
+        background: #fff;
+      }
+      .over {
+        position: relative;
+        display: inline-block;
+        isolation: isolate;
+        font: 900 1em/0.84 A;
+        font-stretch: 58%;
+        color: #141414;
+        text-shadow:
+          1.5px 0 #fff,
+          -1.5px 0 #fff,
+          0 1.5px #fff,
+          0 -1.5px #fff;
+      }
+      .over::before,
+      .over::after {
+        content: attr(data-w);
+        position: absolute;
+        left: 0;
+        top: 0;
+        z-index: -1;
+      }
+      .over::before {
+        color: #ffbf00;
+        transform: translate(-0.035em, -0.035em);
+      }
+      .over::after {
+        color: #ff2f92;
+        transform: translate(0.04em, 0.04em);
+      }
+      .icon {
+        width: 512px;
+        height: 512px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 330px;
+        letter-spacing: -0.02em;
+      }
+      .icon.mask {
+        font-size: 250px;
+      }
+      .og {
+        width: 1200px;
+        height: 630px;
+        box-sizing: border-box;
+        padding: 64px 72px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border-bottom: 16px solid #141414;
+      }
+      .og .over {
+        font-size: 230px;
+        text-transform: uppercase;
+      }
+      .og p {
+        font: 400 40px/1.3 N;
+        margin: 0;
+        max-width: 30ch;
+        color: #141414;
+      }
+      .og .bar {
+        display: flex;
+        height: 22px;
+        border: 3px solid #141414;
+        width: 520px;
+      }
+      .og .bar i {
+        flex: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="icon" class="icon"><span class="over" data-w="FM">FM</span></div>
+    <div id="mask" class="icon mask"><span class="over" data-w="FM">FM</span></div>
+    <div id="og" class="og">
+      <span class="over" data-w="Foul Mouth">Foul Mouth</span>
+      <p>An open dictionary of swearing, slang and slurs from around the world. Public domain.</p>
+      <div class="bar">
+        <i style="background: #ff2f92"></i><i style="background: #ffd60a"></i
+        ><i style="background: #2f6bff"></i><i style="background: #ff7a1a"></i
+        ><i style="background: #8fdcb8"></i>
+      </div>
+    </div>
+  </body>
+</html>

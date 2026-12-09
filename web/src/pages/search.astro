@@ -57,6 +57,9 @@ import { SITE_NAME } from "../site";
     });
   }
 
+  // Built by pagefind after astro, so it is loaded by URL at run time, not bundled.
+  const PAGEFIND_URL: string = "/pagefind/pagefind.js";
+
   async function run(q: string) {
     if (!status || !list) return;
     list.replaceChildren();
@@ -65,7 +68,7 @@ import { SITE_NAME } from "../site";
       return;
     }
     status.textContent = "Searching…";
-    pagefind ??= (await import(/* @vite-ignore */ "/pagefind/pagefind.js")) as Pagefind;
+    pagefind ??= (await import(/* @vite-ignore */ PAGEFIND_URL)) as Pagefind;
     const found = await pagefind.search(q);
     const top = await Promise.all(found.results.slice(0, 30).map((r) => r.data()));
     status.textContent =

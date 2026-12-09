@@ -45,7 +45,6 @@ const site = Astro.site ?? new URL("http://localhost:4321");
   description={entryDescription(word)}
   jsonAlternate={word.jsonPath}
   jsonLd={entryJsonLd(word, site)}
-  ogImage={`/og${word.path.replace(/\/$/, "")}.png`}
   bodyClass={word.gated ? "gated" : undefined}
   hreflang={hreflang}
 >
