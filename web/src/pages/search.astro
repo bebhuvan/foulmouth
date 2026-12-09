@@ -1,0 +1,96 @@
+---
+// Search runs in the browser over Pagefind's static index, which loads only on this page.
+import Base from "../layouts/Base.astro";
+import { SITE_NAME } from "../site";
+---
+
+<Base title={`Search · ${SITE_NAME}`} description="Look up a word in any script." noindex>
+  <main class="wrap" id="main">
+    <header class="page-head">
+      <div class="label">Search</div>
+      <h1>Look it up</h1>
+      <form class="bigfind" role="search" action="/search/" method="get" id="search-form">
+        <label class="label" for="search-q">
+          Word, in any script
+        </label>
+        <input id="search-q" name="q" autocomplete="off" />
+        <button type="submit">Search</button>
+      </form>
+      <noscript>
+        <p class="dek" style="margin-top:20px">
+          Search needs JavaScript. You can <a href="/browse/">browse A to Z</a> or by{" "}
+          <a href="/languages/">language</a> instead.
+        </p>
+      </noscript>
+    </header>
+    <p class="label" id="search-status" aria-live="polite"></p>
+    <ul class="listing" id="search-results" style="columns:1;max-width:66ch"></ul>
+  </main>
+</Base>
+
+<script>
+  interface Result {
+    url: string;
+    meta: { title?: string };
+    excerpt: string;
+  }
+  interface Pagefind {
+    search: (q: string) => Promise<{ results: { data: () => Promise<Result> }[] }>;
+  }
+
+  const form = document.getElementById("search-form") as HTMLFormElement | null;
+  const input = document.getElementById("search-q") as HTMLInputElement | null;
+  const status = document.getElementById("search-status");
+  const list = document.getElementById("search-results");
+  let pagefind: Pagefind | undefined;
+
+  // Pagefind marks matches with <mark>; everything else in an excerpt is shown as plain text.
+  function excerptNodes(excerpt: string): Node[] {
+    return excerpt.split(/(<mark>.*?<\/mark>)/g).map((part) => {
+      const m = /^<mark>(.*)<\/mark>$/.exec(part);
+      if (m) {
+        const el = document.createElement("mark");
+        el.textContent = m[1] ?? "";
+        return el;
+      }
+      return document.createTextNode(part.replace(/<[^>]*>/g, ""));
+    });
+  }
+
+  async function run(q: string) {
+    if (!status || !list) return;
+    list.replaceChildren();
+    if (!q.trim()) {
+      status.textContent = "";
+      return;
+    }
+    status.textContent = "Searching…";
+    pagefind ??= (await import(/* @vite-ignore */ "/pagefind/pagefind.js")) as Pagefind;
+    const found = await pagefind.search(q);
+    const top = await Promise.all(found.results.slice(0, 30).map((r) => r.data()));
+    status.textContent =
+      found.results.length === 0 ? "Nothing found." : `${found.results.length} found`;
+    for (const r of top) {
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = r.url;
+      a.textContent = r.meta.title ?? r.url;
+      const small = document.createElement("small");
+      // A gated entry's result says what it is and who it targets; its text is never excerpted.
+      if (!r.url.includes("#") && !(r.meta.title ?? "").includes("slur"))
+        small.append(...excerptNodes(r.excerpt));
+      li.append(a, small);
+      list.append(li);
+    }
+  }
+
+  const q = new URLSearchParams(location.search).get("q") ?? "";
+  if (input) input.value = q;
+  void run(q);
+  form?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const value = input?.value ?? "";
+    history.replaceState(null, "", `?q=${encodeURIComponent(value)}`);
+    void run(value);
+  });
+</script>

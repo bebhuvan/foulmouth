@@ -1,0 +1,46 @@
+---
+import Base from "../../layouts/Base.astro";
+import WordList from "../../components/WordList.astro";
+import SlurList from "../../components/SlurList.astro";
+import { dictionary, type Word } from "../../lexicon/dictionary";
+import { RESERVED, readable } from "../../lexicon/listing";
+import { SITE_NAME } from "../../site";
+
+export function getStaticPaths() {
+  return [...dictionary().byLang.entries()].map(([lang, words]) => {
+    if (RESERVED.has(lang)) throw new Error(`Language tag ${lang} clashes with a site page`);
+    return { params: { lang }, props: { words } };
+  });
+}
+
+interface Props {
+  words: Word[];
+}
+
+const { words } = Astro.props;
+const first = words[0];
+if (!first) throw new Error("Language page with no words");
+const variety = first.names.variety;
+const open = readable(words);
+const gated = words.filter((w) => w.gated);
+---
+
+<Base
+  title={`${variety} swearing and slang: ${words.length} entries · ${SITE_NAME}`}
+  description={`${words.length} ${variety} words, from everyday swearing to slurs, each with its meaning, feel and history. Public domain.`}
+>
+  <main class="wrap" id="main">
+    <header class="page-head">
+      <div class="label">
+        <a href="/languages/">Languages</a> · {first.entry.headword.bcp47}
+      </div>
+      <h1>{variety}</h1>
+      <p class="dek">
+        {open.length} words to read freely
+        {gated.length > 0 && `, and ${gated.length} slurs behind a gate`}.
+      </p>
+    </header>
+    <WordList words={open} showLanguage={false} />
+    <SlurList words={gated} />
+  </main>
+</Base>

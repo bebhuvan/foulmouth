@@ -1,0 +1,75 @@
+---
+// Researcher downloads. scripts/corpus.mjs makes the files and their checksums before the build.
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import Base from "../layouts/Base.astro";
+import { LICENSE_URL, SITE_NAME } from "../site";
+
+interface Downloads {
+  counts: Record<string, number>;
+  created: string;
+  files: { name: string; bytes: number; unpacked: number; sha256: string }[];
+}
+
+const downloads = JSON.parse(
+  readFileSync(join(process.cwd(), "public", "corpus", "downloads.json"), "utf8"),
+) as Downloads;
+const mb = (n: number) => `${(n / 1_048_576).toFixed(1)} MB`;
+const WHAT: Record<string, string> = {
+  "vulgar-tongue-full.jsonl.gz": "Every entry, one JSON object per line.",
+  "vulgar-tongue-open.jsonl.gz": "Open entries only.",
+  "vulgar-tongue-contextual.jsonl.gz": "Reclaimed words only.",
+  "vulgar-tongue-gated.jsonl.gz": "Slurs only, kept apart so they can be left out.",
+  "vulgar-tongue-metadata.csv.gz":
+    "One row per entry: language, tier, categories, taboo score and more. No prose.",
+};
+---
+
+<Base
+  title={`Download the data · ${SITE_NAME}`}
+  description="The whole dictionary as JSON Lines and CSV, public domain (CC0). Split by tier so slurs can be left out."
+>
+  <main class="wrap" id="main">
+    <article class="prose page-head">
+      <div class="label">Data</div>
+      <h1>Take it all</h1>
+      <p>
+        Every entry is public domain under <a href={LICENSE_URL}>CC0</a>: copy it, translate it,
+        train on it, print it. No permission needed and no credit required, though a link back is
+        kind.
+      </p>
+      <p>
+        {downloads.counts["total"]?.toLocaleString("en")} entries, built{" "}
+        {downloads.created.slice(0, 10)}. Files are gzipped; most tools open them directly. The
+        field-by-field description is in <a href="/corpus/datapackage.json">datapackage.json</a>
+        (Frictionless Data format), and the full schema is <code>schemas/entry.schema.json</code> in
+        the source.
+      </p>
+      <h2>Files</h2>
+      <dl class="factlist">
+        {downloads.files.map((f) => (
+          <div style="display:block">
+            <dt>
+              <a href={`/corpus/${f.name}`} style="font-weight:700;color:var(--ink)" download>
+                {f.name}
+              </a>{" "}
+              · {mb(f.bytes)} ({mb(f.unpacked)} unpacked)
+            </dt>
+            <dd style="text-align:left;font-weight:400">
+              {WHAT[f.name] ?? ""} <br />
+              <small style="word-break:break-all">sha256 {f.sha256}</small>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <h2>One entry at a time</h2>
+      <p>
+        Each entry page links its JSON, at{" "}
+        <code>/api/entries/&lbrace;language&rbrace;_&lbrace;word&rbrace;.json</code>. For example:{" "}
+        <a href="/api/entries/en_fuck.json">/api/entries/en_fuck.json</a>. A plain-text guide for AI
+        agents is at
+        <a href="/llms.txt">/llms.txt</a>.
+      </p>
+    </article>
+  </main>
+</Base>

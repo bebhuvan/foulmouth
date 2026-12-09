@@ -1,0 +1,51 @@
+---
+import Base from "../layouts/Base.astro";
+import { dictionary } from "../lexicon/dictionary";
+import { languagePath } from "../lexicon/routes";
+import { SITE_NAME } from "../site";
+
+const dict = dictionary();
+// Group varieties (en-GB, en-AU…) under their language.
+const groups = new Map<
+  string,
+  { name: string; varieties: { tag: string; name: string; count: number }[] }
+>();
+for (const [lang, words] of dict.byLang) {
+  const w = words[0];
+  if (!w) continue;
+  const base = w.entry.headword.bcp47.split("-")[0] ?? lang;
+  const g = groups.get(base) ?? { name: w.names.language, varieties: [] };
+  g.varieties.push({ tag: w.entry.headword.bcp47, name: w.names.variety, count: words.length });
+  groups.set(base, g);
+}
+const sorted = [...groups.values()].sort((a, b) => a.name.localeCompare(b.name, "en"));
+for (const g of sorted) g.varieties.sort((a, b) => b.count - a.count);
+---
+
+<Base
+  title={`Languages · ${SITE_NAME}`}
+  description={`Swearing, slang and slurs in ${sorted.length} languages and ${dict.byLang.size} regional varieties.`}
+>
+  <main class="wrap" id="main">
+    <header class="page-head">
+      <div class="label">Browse</div>
+      <h1>{sorted.length} languages</h1>
+      <p class="dek">{dict.byLang.size} regional varieties, from Glasgow to Chennai.</p>
+    </header>
+    <ul class="listing">
+      {sorted.map((g) => (
+        <li>
+          <span style="font: 750 19px var(--display); font-stretch: 75%">{g.name}</span>
+          {g.varieties.map((v) => (
+            <small>
+              <a href={languagePath(v.tag)} style="font: inherit">
+                {v.name}
+              </a>{" "}
+              · {v.count}
+            </small>
+          ))}
+        </li>
+      ))}
+    </ul>
+  </main>
+</Base>

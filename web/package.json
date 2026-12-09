@@ -9,7 +9,7 @@
   "scripts": {
     "fonts": "node scripts/fonts.mjs",
     "dev": "node scripts/fonts.mjs && astro dev",
-    "build": "node scripts/fonts.mjs && astro build",
+    "build": "node scripts/fonts.mjs && node scripts/corpus.mjs && astro build && pagefind --site dist --force-language en --quiet",
     "preview": "astro preview",
     "check": "astro check",
     "test": "vitest run",

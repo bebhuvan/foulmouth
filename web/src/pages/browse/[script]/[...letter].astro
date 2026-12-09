@@ -1,0 +1,83 @@
+---
+// A–Z by script. Latin is split by first letter (thousands of words); other scripts fit one page.
+import Base from "../../../layouts/Base.astro";
+import WordList from "../../../components/WordList.astro";
+import { dictionary, type Word } from "../../../lexicon/dictionary";
+import { LETTERS, letterOf, letterSlug, readable, scriptName } from "../../../lexicon/listing";
+import { browsePath } from "../../../lexicon/routes";
+import { SITE_NAME } from "../../../site";
+
+export function getStaticPaths() {
+  const byScript = new Map<string, Word[]>();
+  for (const w of readable(dictionary().words)) {
+    const list = byScript.get(w.entry.headword.script) ?? [];
+    list.push(w);
+    byScript.set(w.entry.headword.script, list);
+  }
+  return [...byScript.entries()].flatMap(([script, words]) => {
+    const slug = script.toLowerCase();
+    if (script !== "Latn")
+      return [
+        {
+          params: { script: slug, letter: undefined },
+          props: { script, words, letter: undefined, present: [] },
+        },
+      ];
+    const present = LETTERS.filter((l) =>
+      words.some((w) => letterOf(w.entry.headword.lemma) === l),
+    );
+    return present.map((letter, i) => ({
+      params: { script: slug, letter: i === 0 ? undefined : letterSlug(letter) },
+      props: {
+        script,
+        letter,
+        present,
+        words: words.filter((w) => letterOf(w.entry.headword.lemma) === letter),
+      },
+    }));
+  });
+}
+
+interface Props {
+  script: string;
+  words: Word[];
+  letter: string | undefined;
+  present: string[];
+}
+
+const { script, words, letter, present } = Astro.props;
+const name = scriptName(script);
+const first = present[0];
+const hrefFor = (l: string) =>
+  l === first ? browsePath(script) : browsePath(script, letterSlug(l));
+---
+
+<Base
+  title={`${name} script${letter ? `, ${letter}` : ""}: A–Z · ${SITE_NAME}`}
+  description={`${words.length} swear words and slang terms written in ${name} script${letter ? `, starting with ${letter}` : ""}.`}
+>
+  <main class="wrap" id="main">
+    <header class="page-head">
+      <div class="label">
+        <a href="/browse/">Browse</a> · {name}
+      </div>
+      <h1>{letter ?? name}</h1>
+    </header>
+    {present.length > 0 && (
+      <ul class="letters" aria-label="Letters">
+        {present.map((l) =>
+          l === letter ? (
+            <li>
+              <span aria-current="page">{l}</span>
+            </li>
+          ) : (
+            <li>
+              <a href={hrefFor(l)}>{l}</a>
+            </li>
+          ),
+        )}
+      </ul>
+    )}
+    <WordList words={words} />
+  </main>
+</Base>

@@ -1,0 +1,18 @@
+---
+// The methodology, rendered from the project's one copy of it (docs/METHODOLOGY.md).
+import Base from "../layouts/Base.astro";
+import { Content } from "../../../docs/METHODOLOGY.md";
+import { SITE_NAME } from "../site";
+---
+
+<Base
+  title={`Method · ${SITE_NAME}`}
+  description="How the entries are written and checked: clean-room drafting with no copied dictionaries, cross-family review, three access tiers, and full provenance. Public domain (CC0)."
+>
+  <main class="wrap" id="main">
+    <article class="prose page-head">
+      <p class="label">{SITE_NAME} is the public site of the Vulgar Tongue dictionary project.</p>
+      <Content />
+    </article>
+  </main>
+</Base>

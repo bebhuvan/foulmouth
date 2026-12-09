@@ -49,7 +49,7 @@ const site = Astro.site ?? new URL("http://localhost:4321");
   bodyClass={word.gated ? "gated" : undefined}
   hreflang={hreflang}
 >
-  <main class="wrap" id="main">
+  <main class="wrap" id="main" data-pagefind-body={word.gated ? undefined : ""}>
     {word.gated ? <GatedEntry word={word} /> : <OpenEntry word={word} />}
     {!word.gated && <Cite word={word} />}
   </main>

@@ -1,0 +1,37 @@
+---
+import Base from "../../layouts/Base.astro";
+import { dictionary } from "../../lexicon/dictionary";
+import { readable, scriptName } from "../../lexicon/listing";
+import { browsePath } from "../../lexicon/routes";
+import { SITE_NAME } from "../../site";
+
+const words = readable(dictionary().words);
+const counts = new Map<string, number>();
+for (const w of words)
+  counts.set(w.entry.headword.script, (counts.get(w.entry.headword.script) ?? 0) + 1);
+const scripts = [...counts.entries()].sort((a, b) => b[1] - a[1]);
+---
+
+<Base
+  title={`Browse A–Z · ${SITE_NAME}`}
+  description={`Every word, A to Z, in ${scripts.length} writing systems.`}
+>
+  <main class="wrap" id="main">
+    <header class="page-head">
+      <div class="label">Browse</div>
+      <h1>A to Z, in {scripts.length} scripts</h1>
+      <p class="dek">
+        Slurs are not listed here; find them on each <a href="/languages/">language</a>'s page,
+        behind a gate.
+      </p>
+    </header>
+    <ul class="listing">
+      {scripts.map(([code, n]) => (
+        <li>
+          <a href={browsePath(code)}>{scriptName(code)}</a>
+          <small>{n.toLocaleString("en")} words</small>
+        </li>
+      ))}
+    </ul>
+  </main>
+</Base>

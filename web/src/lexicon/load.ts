@@ -20,10 +20,11 @@ function jsonFilesUnder(dir: string): string[] {
   return out.sort();
 }
 
-function readEntry(path: string): Entry {
+function readEntry(path: string): { entry: Entry; text: string } {
+  const text = readFileSync(path, "utf8");
   let raw: unknown;
   try {
-    raw = JSON.parse(readFileSync(path, "utf8"));
+    raw = JSON.parse(text);
   } catch (err) {
     throw new Error(`${path} is not valid JSON: ${String(err)}`, { cause: err });
   }
@@ -35,23 +36,32 @@ function readEntry(path: string): Entry {
       .join("; ");
     throw new Error(`${path} does not match the entry shape the site needs: ${issues}`);
   }
-  return parsed.data;
+  return { entry: parsed.data, text };
 }
 
-let cache: { entries: Entry[]; languages: LanguageRegistry } | undefined;
+export interface Loaded {
+  entries: Entry[];
+  /** Each entry's file exactly as stored, for the JSON API: the site's schema keeps only what it reads. */
+  files: Map<string, string>;
+  languages: LanguageRegistry;
+}
 
-export function loadDictionary(): { entries: Entry[]; languages: LanguageRegistry } {
+let cache: Loaded | undefined;
+
+export function loadDictionary(): Loaded {
   if (cache) return cache;
   const root = repoRoot();
   const languages = languagesSchema.parse(
     JSON.parse(readFileSync(join(root, "data", "languages.json"), "utf8")),
   ).languages;
-  const entries = jsonFilesUnder(join(root, "entries")).map(readEntry);
-  const seen = new Set<string>();
-  for (const e of entries) {
-    if (seen.has(e.id)) throw new Error(`Duplicate entry id ${e.id}`);
-    seen.add(e.id);
+  const entries: Entry[] = [];
+  const files = new Map<string, string>();
+  for (const path of jsonFilesUnder(join(root, "entries"))) {
+    const { entry, text } = readEntry(path);
+    if (files.has(entry.id)) throw new Error(`Duplicate entry id ${entry.id} (${path})`);
+    files.set(entry.id, text);
+    entries.push(entry);
   }
-  cache = { entries, languages };
+  cache = { entries, files, languages };
   return cache;
 }

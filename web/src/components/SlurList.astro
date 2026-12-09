@@ -1,0 +1,38 @@
+---
+// Gated entries, listed by what they are and who they target. The word itself is behind the gate.
+import type { Word } from "../lexicon/dictionary";
+import { slurKind, targets } from "../lexicon/labels";
+import { SLURS_POLICY_PATH } from "../site";
+
+interface Props {
+  words: Word[];
+}
+
+const { words } = Astro.props;
+---
+
+{words.length > 0 && (
+  <section class="section">
+    <h2 class="h2">Slurs</h2>
+    <p class="dek">
+      {words.length === 1 ? "One entry records a slur" : `${words.length} entries record slurs`}.
+      Each opens on a gate that says who the word targets before it is shown.{" "}
+      <a href={SLURS_POLICY_PATH}>Why we include them</a>
+    </p>
+    <ul class="listing">
+      {words.map((w) => {
+        const who = targets(w.entry);
+        const kind = slurKind(w.entry);
+        return (
+          <li>
+            <a href={w.path} style="font: 600 16px var(--ui)">
+              {kind[0]?.toUpperCase()}
+              {kind.slice(1)}
+            </a>
+            <small>{who ? `aimed at ${who}` : w.names.variety}</small>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+)}

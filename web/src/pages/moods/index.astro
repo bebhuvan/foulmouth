@@ -1,0 +1,42 @@
+---
+import Base from "../../layouts/Base.astro";
+import { dictionary } from "../../lexicon/dictionary";
+import { MOODS, MOOD_GLOSS } from "../../lexicon/moods";
+import { readable, strongestMood } from "../../lexicon/listing";
+import { moodPath } from "../../lexicon/routes";
+import { SITE_NAME } from "../../site";
+
+const words = readable(dictionary().words);
+const count = (m: string) => words.filter((w) => strongestMood(w) === m).length;
+---
+
+<Base
+  title={`Moods · ${SITE_NAME}`}
+  description="Five moods a swear word can carry: heat, warmth, shock, body and shrug. Browse words by the feeling they carry most."
+>
+  <main class="wrap" id="main">
+    <header class="page-head">
+      <div class="label">Browse</div>
+      <h1>Five moods</h1>
+      <p class="dek">
+        A swear word is mostly a feeling. Each word here is filed under the mood most of its senses
+        carry. Colour on this site only ever means one of these.
+      </p>
+    </header>
+    <div class="moods" style="margin-bottom:56px">
+      {MOODS.map((m) => (
+        <div class={`mood m-${m}`}>
+          <div class="sw" />
+          <p class="n">
+            <a href={moodPath(m)} style="text-decoration:none">
+              {m[0]?.toUpperCase()}
+              {m.slice(1)}
+            </a>
+          </p>
+          <p>{MOOD_GLOSS[m]}</p>
+          <div class="ex">{count(m).toLocaleString("en")} words</div>
+        </div>
+      ))}
+    </div>
+  </main>
+</Base>

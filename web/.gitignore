@@ -4,3 +4,4 @@ dist/
 public/fonts/
 public/corpus/
 src/fonts/manifest.json
+.corpus/

@@ -33,7 +33,18 @@ const era =
     : undefined;
 ---
 
-<section class="gate" id="gate" aria-labelledby="gate-title">
+<section
+  class="gate"
+  id="gate"
+  aria-labelledby="gate-title"
+  data-pagefind-body
+  data-pagefind-meta={`title:${slurKind(e)[0]?.toUpperCase() ?? ""}${slurKind(e).slice(1)}${aimedAt ? `, aimed at ${aimedAt}` : ""}`}
+>
+  <span
+    data-pagefind-index-attrs="data-term"
+    data-term={e.headword.lemma}
+    data-pagefind-weight="10"
+  ></span>
   <div>
     <div class="label">{word.names.variety} · slur</div>
     <h1 id="gate-title">This entry records {slurKind(e)}.</h1>

@@ -51,7 +51,7 @@ const tierLabel = contextual ? "reclaimed entry" : "open entry";
     <Headword word={word} sized />
   </div>
   <div>
-    <div class="gram">
+    <div class="gram" data-pagefind-ignore>
       {pron.slice(0, 2).map((p, i) => (
         <>
           {i > 0 && ` · ${p.region.replace(/\s*\([^)]*\)/g, "")} `}

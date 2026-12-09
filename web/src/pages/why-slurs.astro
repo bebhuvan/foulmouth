@@ -1,0 +1,18 @@
+---
+// The slur policy, rendered from the project's one copy of it (docs/EDITORIAL_SLURS_NOTE.md).
+import Base from "../layouts/Base.astro";
+import { Content } from "../../../docs/EDITORIAL_SLURS_NOTE.md";
+import { SITE_NAME } from "../site";
+---
+
+<Base
+  title={`Why we document slurs · ${SITE_NAME}`}
+  description="Why this dictionary records slurs and group epithets, how slur entries differ from other entries, and why they sit behind a gate."
+>
+  <main class="wrap" id="main">
+    <article class="prose page-head">
+      <p class="label">{SITE_NAME} is the public site of the Vulgar Tongue dictionary project.</p>
+      <Content />
+    </article>
+  </main>
+</Base>

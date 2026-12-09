@@ -1,0 +1,56 @@
+---
+import type { GetStaticPaths, Page } from "astro";
+import Base from "../../../layouts/Base.astro";
+import WordList from "../../../components/WordList.astro";
+import { dictionary, type Word } from "../../../lexicon/dictionary";
+import { MOODS, MOOD_GLOSS, type Mood } from "../../../lexicon/moods";
+import { readable, strongestMood } from "../../../lexicon/listing";
+import { SITE_NAME } from "../../../site";
+
+export const getStaticPaths = (({ paginate }) => {
+  const words = readable(dictionary().words);
+  return MOODS.flatMap((mood) =>
+    paginate(
+      words.filter((w) => strongestMood(w) === mood),
+      { params: { mood }, props: { mood }, pageSize: 300 },
+    ),
+  );
+}) satisfies GetStaticPaths;
+
+interface Props {
+  page: Page<Word>;
+  mood: Mood;
+}
+
+const { page, mood } = Astro.props;
+const Name = `${mood[0]?.toUpperCase() ?? ""}${mood.slice(1)}`;
+const suffix = page.currentPage > 1 ? `, page ${page.currentPage}` : "";
+---
+
+<Base
+  title={`${Name}: ${MOOD_GLOSS[mood]}${suffix} · ${SITE_NAME}`}
+  description={`${page.total.toLocaleString("en")} swear words and slang terms whose main mood is ${mood}: ${MOOD_GLOSS[mood]}.`}
+>
+  <main class="wrap" id="main">
+    <header class="page-head">
+      <div class="label">
+        <a href="/moods/">Moods</a> · {page.total.toLocaleString("en")} words{suffix}
+      </div>
+      <h1 class={`m-${mood}`}>
+        <span class="taboo" aria-hidden="true">
+          <i class="on" style="background:var(--c);width:28px;height:28px;border-width:2px"></i>
+        </span>
+        {Name}
+      </h1>
+      <p class="dek">{MOOD_GLOSS[mood]}.</p>
+    </header>
+    <WordList words={page.data} />
+    <nav class="pager" aria-label="Pages">
+      {page.url.prev && <a href={page.url.prev}>← Previous</a>}
+      <span>
+        Page {page.currentPage} of {page.lastPage}
+      </span>
+      {page.url.next && <a href={page.url.next}>Next →</a>}
+    </nav>
+  </main>
+</Base>

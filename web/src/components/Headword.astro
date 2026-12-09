@@ -24,6 +24,12 @@ const classes = [
 ];
 ---
 
-<Tag class:list={classes} data-w={word.gated ? undefined : lemma} lang={bcp47} dir={word.dir}>
+<Tag
+  class:list={classes}
+  data-pagefind-weight="10"
+  data-w={word.gated ? undefined : lemma}
+  lang={bcp47}
+  dir={word.dir}
+>
   {lemma}
 </Tag>

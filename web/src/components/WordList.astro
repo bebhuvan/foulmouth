@@ -1,0 +1,26 @@
+---
+import type { Word } from "../lexicon/dictionary";
+
+interface Props {
+  words: Word[];
+  /** Show the language under each word (off on a language's own page). */
+  showLanguage?: boolean;
+}
+
+const { words, showLanguage = true } = Astro.props;
+---
+
+<ul class="listing">
+  {words.map((w) => (
+    <li>
+      <a href={w.path} lang={w.entry.headword.bcp47} dir={w.dir}>
+        {w.entry.headword.lemma}
+      </a>
+      <small>
+        {[w.entry.headword.romanization, showLanguage && w.names.variety]
+          .filter(Boolean)
+          .join(" · ")}
+      </small>
+    </li>
+  ))}
+</ul>

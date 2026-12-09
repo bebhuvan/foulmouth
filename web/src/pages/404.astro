@@ -1,0 +1,17 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE_NAME } from "../site";
+---
+
+<Base title={`Not found · ${SITE_NAME}`} description="This page does not exist." noindex>
+  <main class="wrap" id="main">
+    <header class="page-head prose">
+      <div class="label">404</div>
+      <h1>Well, shit.</h1>
+      <p>
+        There is nothing at this address. Try the search box above, or{" "}
+        <a href="/browse/">browse A to Z</a>.
+      </p>
+    </header>
+  </main>
+</Base>
