@@ -8,7 +8,15 @@ import { SITE_NAME, SLURS_POLICY_PATH } from "../site";
       {SITE_NAME}
     </a>
     <form class="find" role="search" action="/search/" method="get">
-      <input name="q" aria-label="Look up a word" placeholder="Look up a word, in any script" />
+      <input
+        name="q"
+        type="search"
+        aria-label="Look up a word"
+        placeholder="Look up a word, in any script"
+      />
+      <button class="vh" type="submit">
+        Search
+      </button>
     </form>
     <nav class="nav" aria-label="Main">
       <a href="/browse/">Browse</a>

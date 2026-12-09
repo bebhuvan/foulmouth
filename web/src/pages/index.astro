@@ -111,7 +111,7 @@ function firstMood(w: Word): string {
           <label class="label" for="q">
             Look it up
           </label>
-          <input id="q" name="q" placeholder="merde, साला, くそ, güey…" />
+          <input id="q" name="q" type="search" placeholder="merde, साला, くそ, güey…" />
           <button type="submit">Search</button>
         </form>
         <p class="facts">
@@ -129,6 +129,7 @@ function firstMood(w: Word): string {
             class="card-slide"
             data-slide={i}
             hidden={i > 0}
+            role="group"
             aria-roledescription="slide"
             aria-label={`${i + 1} of ${deck.length}`}
           >

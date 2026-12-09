@@ -6,22 +6,38 @@
 /* Stand-ins while the web fonts load, scaled so text keeps roughly its size and nothing jumps. */
 @font-face {
   font-family: "Anybody fallback";
+  /* Arial Bold and its metric twins. Headlines are Anybody at about 60% width, which runs 75% as
+     wide as Arial Bold; the overrides are Anybody's ascent 0.80 and descent 0.24 over 0.75. The
+     weight and width ranges stop the browser from faking bold or condensed on top. */
   src:
-    local("Arial Narrow Bold"), local("Liberation Sans Narrow Bold"), local("Arial Bold"),
-    local("Arial");
-  size-adjust: 74%;
-  ascent-override: 118%;
-  descent-override: 30%;
+    local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold"), local("Arimo Bold"),
+    local("Helvetica Bold");
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+  size-adjust: 75%;
+  ascent-override: 106.7%;
+  descent-override: 32%;
+  line-gap-override: 0%;
 }
+/* Metrics measured against the real fonts (Anybody UI at 85% width, Newsreader), using system
+   faces that share Arial's and Times's metrics, so text does not move when the web font arrives. */
 @font-face {
   font-family: "Anybody UI fallback";
-  src: local("Arial"), local("Liberation Sans"), local("Helvetica");
-  size-adjust: 92%;
+  src: local("Arial"), local("Liberation Sans"), local("Arimo"), local("Helvetica");
+  font-weight: 100 900;
+  size-adjust: 88.8%;
+  ascent-override: 90.1%;
+  descent-override: 27%;
+  line-gap-override: 0%;
 }
 @font-face {
   font-family: "Newsreader fallback";
-  src: local("Georgia"), local("Liberation Serif"), local("Times New Roman");
-  size-adjust: 96%;
+  src: local("Times New Roman"), local("Liberation Serif"), local("Tinos"), local("Times");
+  font-weight: 100 900;
+  size-adjust: 104.2%;
+  ascent-override: 71%;
+  descent-override: 25.9%;
+  line-gap-override: 0%;
 }
 
 :root {
@@ -32,7 +48,7 @@
   /* the five moods; nothing else on the site is coloured */
   --heat: #ff2f92;
   --warmth: #ffd60a;
-  --shock: #2f6bff;
+  --shock: #4478ff; /* the mock's #2f6bff, a shade lighter so black label text passes AA */
   --body: #ff7a1a;
   --shrug: #8fdcb8;
   /* headwords: black letter, two plates in the word's own moods.
@@ -54,7 +70,7 @@
     "FM Cyrl", "FM Arab", "FM Deva", "FM Beng", "FM Guru", "FM Taml", "FM Telu", "FM Knda",
     "FM Mlym", "FM Hebr", "FM Jpan", "FM Hans", "FM Hant", "FM Kore";
   --display: "Anybody", var(--scripts), "Anybody fallback", sans-serif;
-  --text: "Newsreader", var(--scripts), "Newsreader fallback", Georgia, serif;
+  --text: "Newsreader", var(--scripts), "Newsreader fallback", serif;
   --ui: "Anybody UI", var(--scripts), "Anybody UI fallback", system-ui, sans-serif;
   --deva: "FM Deva", sans-serif;
   --arab: "FM Arab", sans-serif;
@@ -331,7 +347,7 @@ a:hover {
 /* ---------- home ---------- */
 .intro {
   display: grid;
-  grid-template-columns: 1.35fr 1fr;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
   gap: 64px;
   padding: 56px 0 52px;
   align-items: start;
@@ -384,6 +400,8 @@ a:hover {
   justify-content: space-between;
   align-items: center;
   gap: 12px;
+  /* the arrows (44px tap targets) appear once the script runs; keep their room so nothing moves */
+  min-height: 44px;
 }
 .deck-nav {
   display: flex;
@@ -1739,4 +1757,10 @@ main:has(.gated-entry:target) .gate {
 }
 .card-slide .more {
   margin-top: auto;
+}
+
+/* Search boxes keep the hard edges: no rounded native search styling. */
+input[type="search"] {
+  appearance: none;
+  border-radius: 0;
 }
