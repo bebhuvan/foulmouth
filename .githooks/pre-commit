@@ -1,0 +1,8 @@
+#!/bin/sh
+# Blocks a commit that contains a secret, or that breaks the web site's format or lint checks.
+# Enable once per clone:  git config core.hooksPath .githooks
+set -e
+gitleaks git --pre-commit --staged --no-banner --redact
+if git diff --cached --name-only | grep -q '^web/'; then
+  (cd web && pnpm --silent format:check && pnpm --silent lint)
+fi

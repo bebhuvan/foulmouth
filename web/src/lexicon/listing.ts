@@ -17,7 +17,7 @@ export function letterOf(lemma: string): string {
   return /^[A-Z]$/.test(first) ? first : "#";
 }
 
-export const LETTERS = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ", "#"];
+export const LETTERS = [...Array.from({ length: 26 }, (_, i) => String.fromCharCode(65 + i)), "#"];
 
 /** URL segment for a letter: "#" becomes "other". */
 export function letterSlug(letter: string): string {
